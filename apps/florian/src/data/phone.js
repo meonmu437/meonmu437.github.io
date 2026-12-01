@@ -55,7 +55,7 @@ const survival = {
 			tone: 'burgundy',
 			tile: '📌 머틀 기본 정보',
 			title: 'MYRTLE AVENUE HIGH SCHOOL',
-			body: '신입생이라면 이것부터. 정문 안쪽 보안검색부터 하루가 시작되고, 마지막 종은 오후 2시 반쯤 울린다.',
+			body: '신입생이면 이것부터 봐 📌 아침은 정문 보안검색부터 시작, 마지막 종은 2시 반쯤.',
 			list: SCHOOL_FACTS.map((f) => `${f.label}: ${f.value}`),
 			likes: 311,
 			time: '고정됨',
@@ -70,12 +70,13 @@ const survival = {
 				tag: s.tag,
 				body: s.text,
 				hint: s.hint,
+				special: s.special,
 				likes: 40 + ((i * 37 + z.id.length * 13) % 160),
 				time: z.tab,
 				comments: [{ user: 'florian_nowak', en: s.note.en, ko: s.note.ko }],
 			})),
 			...(z.ladder
-				? [{ id: `${z.id}-ladder`, group: z.id, tone: 'pink', tile: z.ladder.title, title: z.ladder.title, list: z.ladder.steps.map((step, n) => `${n + 1}단계: ${step}`), body: '벌은 한 번에 오지 않는다. 대기석에 앉을 때마다 한 단계씩 올라간다.', likes: 207, time: z.tab, comments: [{ user: 'florian_nowak', en: 'Been to step three. Twice. ✌️', ko: '3단계까지 가 봤어. 두 번.' }] }]
+				? [{ id: `${z.id}-ladder`, group: z.id, tone: 'pink', tile: z.ladder.title, title: z.ladder.title, list: z.ladder.steps.map((step, n) => `${n + 1}단계: ${step}`), body: '벌은 한 방에 안 옴. 대기석 앉을 때마다 한 칸씩 올라감 ⚠️', likes: 207, time: z.tab, comments: [{ user: 'florian_nowak', en: 'Been to step three. Twice. ✌️', ko: '3단계까지 가 봤어. 두 번.' }] }]
 				: []),
 		]),
 	],

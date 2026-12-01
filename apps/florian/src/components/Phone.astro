@@ -152,11 +152,37 @@ const navLabels = Object.fromEntries(ACCOUNTS.map((a) => [a.id, a.nav]));
 								<span>{a.id}</span>
 							</button>
 
-							<div class={`ph-media ph-tone-${p.tone}`} role="img" aria-label={p.tile}>
-								<p>{p.tile}</p>
-								{p.tag && <span class="ph-stamp">{p.tag}</span>}
-								{p.video && <span class="ph-media-play" aria-hidden="true" set:html={playFill} />}
-							</div>
+							{p.special === 'cafeteria' ? (
+								<figure class="ph-caf" aria-label="카페테리아 자리 배치도">
+									<div class="ph-caf-plan">
+										<span class="ph-caf-vend ph-caf-v1">자판기 🥤</span>
+										<span class="ph-caf-vend ph-caf-v2">자판기 🍫</span>
+										<span class="ph-caf-band ph-caf-t1">밴드부</span>
+										<span class="ph-caf-band ph-caf-t2">밴드부</span>
+										<span class="ph-caf-serve">배식대<small>도로시 아주머니 🍟</small></span>
+										<span class="ph-caf-jock ph-caf-t3">운동부</span>
+										<span class="ph-caf-jock ph-caf-t4">운동부</span>
+										<span class="ph-caf-etc ph-caf-t5">나머지 무리</span>
+										<span class="ph-caf-etc ph-caf-t6">나머지 무리</span>
+										<span class="ph-caf-monitor" aria-hidden="true">📣</span>
+										<span class="ph-caf-stairs">계단<small>금요일 피자 줄 ↑</small></span>
+										<span class="ph-caf-skate">스케이터 🛹</span>
+										<span class="ph-caf-exit">EXIT</span>
+									</div>
+									<figcaption class="ph-caf-legend">
+										<span><i class="ph-caf-key ph-caf-key-band" />자판기 옆: 밴드부</span>
+										<span><i class="ph-caf-key ph-caf-key-jock" />한가운데: 운동부</span>
+										<span><i class="ph-caf-key ph-caf-key-skate" />비상구 옆 맨 끝: 스케이터</span>
+										<span>📣 호루라기 든 급식 감시원 순찰 중</span>
+									</figcaption>
+								</figure>
+							) : (
+								<div class={`ph-media ph-tone-${p.tone}`} role="img" aria-label={p.tile}>
+									<p>{p.tile}</p>
+									{p.tag && <span class="ph-stamp">{p.tag}</span>}
+									{p.video && <span class="ph-media-play" aria-hidden="true" set:html={playFill} />}
+								</div>
+							)}
 
 							<div class="ph-post-row">
 								<button type="button" class="ph-like" data-like={p.likes} aria-pressed="false" aria-label="좋아요">
@@ -1183,6 +1209,103 @@ const navLabels = Object.fromEntries(ACCOUNTS.map((a) => [a.id, a.nav]));
 		font-style: normal;
 		font-size: 0.8rem;
 		color: var(--fl-muted);
+	}
+
+	/* cafeteria seating plan: vending machines on top, serving line on the right, exit at the far end */
+	/* 카페테리아 게시물은 사진 자리에 배치도가 들어간다 */
+	.ph-caf {
+		margin-inline: -1rem;
+		padding: 0.9rem 1rem 0.8rem;
+		background: var(--fl-surface-2);
+	}
+
+	.ph-caf-plan {
+		position: relative;
+		display: grid;
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		grid-template-rows: 2.3rem 2.4rem 2.4rem 2.4rem 2.4rem 2.7rem;
+		gap: 0.35rem;
+		padding: 0.6rem;
+		border: 2px solid var(--fl-line);
+		border-radius: 0.5rem;
+		background:
+			repeating-linear-gradient(0deg, transparent 0 13px, rgba(128, 128, 150, 0.12) 13px 14px),
+			repeating-linear-gradient(90deg, transparent 0 13px, rgba(128, 128, 150, 0.12) 13px 14px),
+			var(--fl-surface);
+	}
+
+	.ph-caf-plan > span {
+		display: grid;
+		place-items: center;
+		align-content: center;
+		border-radius: 0.35rem;
+		font-size: 0.7rem;
+		font-weight: 700;
+		line-height: 1.15;
+		text-align: center;
+	}
+
+	.ph-caf-plan small {
+		display: block;
+		font-size: 0.6rem;
+		font-weight: 500;
+		opacity: 0.85;
+	}
+
+	.ph-caf-vend { background: var(--fl-char); color: #f0efe8; box-shadow: inset 0 -4px 0 rgba(255, 255, 255, 0.12); }
+	.ph-caf-v1 { grid-area: 1 / 1 / 2 / 3; }
+	.ph-caf-v2 { grid-area: 1 / 3 / 2 / 5; }
+	.ph-caf-serve { grid-area: 1 / 5 / 4 / 7; background: var(--fl-burgundy); color: #f8eef1; }
+	.ph-caf-band { background: var(--fl-pink); color: #17050f; }
+	.ph-caf-t1 { grid-area: 2 / 1 / 3 / 3; }
+	.ph-caf-t2 { grid-area: 2 / 3 / 3 / 5; }
+	.ph-caf-jock { background: #eceae0; color: #14141c; border: 1.5px solid #14141c; }
+	.ph-caf-t3 { grid-area: 3 / 2 / 4 / 4; }
+	.ph-caf-t4 { grid-area: 4 / 2 / 5 / 4; }
+	.ph-caf-etc { border: 1.5px dashed var(--fl-muted); color: var(--fl-muted); }
+	.ph-caf-t5 { grid-area: 4 / 5 / 5 / 7; }
+	.ph-caf-t6 { grid-area: 5 / 1 / 6 / 3; }
+	.ph-caf-stairs { grid-area: 6 / 1 / 7 / 3; border: 1.5px solid var(--fl-page-ink); }
+	.ph-caf-skate { grid-area: 6 / 4 / 7 / 6; background: var(--fl-lime); color: #101408; box-shadow: 0 0 0 2px var(--fl-surface), 0 0 0 4px var(--fl-lime); }
+	.ph-caf-exit { grid-area: 6 / 6 / 7 / 7; background: #d93636; color: #fff; letter-spacing: 0.05em; }
+
+	.ph-caf-monitor {
+		grid-area: 5 / 4 / 6 / 5;
+		font-size: 1.1rem !important;
+		animation: ph-patrol 3.2s ease-in-out infinite;
+	}
+
+	@keyframes ph-patrol {
+		50% { transform: translateX(170%); }
+	}
+
+	.ph-caf-legend {
+		display: grid;
+		gap: 0.25rem;
+		margin-top: 0.6rem;
+		font-size: 0.78rem;
+		color: var(--fl-muted);
+	}
+
+	.ph-caf-legend span {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+	}
+
+	.ph-caf-key {
+		display: inline-block;
+		width: 0.75rem;
+		height: 0.75rem;
+		border-radius: 0.2rem;
+	}
+
+	.ph-caf-key-band { background: var(--fl-pink); }
+	.ph-caf-key-jock { background: #eceae0; border: 1px solid #14141c; }
+	.ph-caf-key-skate { background: var(--fl-lime); }
+
+	@media (prefers-reduced-motion: reduce) {
+		.ph-caf-monitor { animation: none; }
 	}
 
 	/* boombox */
