@@ -5,6 +5,7 @@ const cardThemes = {
  plain:{label:'무늬 없는 기본 카드',heading:'"Noto Sans KR",sans-serif'},
  julian:{label:'무지개 테이프의 영화 자막 카드',heading:'Georgia,serif'},
  jude:{label:'벨윅 호텔 투숙객 리뷰',heading:'Georgia,serif'},
+ florian:{label:'퀸스 뒷골목 벽의 스프레이 태그',heading:'"Black Han Sans",sans-serif'},
  seungmin:{label:'개발자의 터미널',heading:'monospace'},
  willow:{label:'레인폴 대학교 학생 기록',heading:'"Noto Sans KR",sans-serif'},
  '1997':{label:'미대생의 연필 스케치북',heading:'"Noto Serif KR",serif'},
@@ -20,6 +21,7 @@ const darkAccents={julian:'#8bbcff',jude:'#d5b67b',seungmin:'#2dd280',willow:'#d
 function themePalette(p,mode){
  const dark=mode==='dark';
  if(p.theme.startsWith('yuuki'))return {...p,mode,paper:dark?'#182a28':'#f7f1df',ink:dark?'#dae1d3':'#3c514a',accent:dark?'#e4b1b7':'#9b5c6d',decoration:dark?'#a9bbb0':'#6c887b'};
+ if(p.theme==='florian')return {...p,mode,paper:dark?'#16161e':'#f2f2ee',ink:dark?'#e6e5de':'#2c2d34',accent:dark?'#a3e635':'#c4166f',decoration:dark?'#ff3d9a':'#6ea315'};
  if(p.theme==='minyul')return {...p,mode,paper:dark?'#20251f':'#f7f2e6',ink:dark?'#ded9c8':'#34362f',accent:dark?'#ddbc79':'#8b622a',decoration:dark?'#8f9d80':'#a19f86'};
  if(p.theme==='plain'){
   const luminance=hex=>hex.slice(1).match(/../g).map(value=>{const c=parseInt(value,16)/255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4;}).reduce((sum,c,i)=>sum+c*[.2126,.7152,.0722][i],0);
@@ -35,6 +37,21 @@ function themePalette(p,mode){
  if(p.theme==='2004')return {...p,mode,paper:dark?'#202328':'#ffffff',ink:dark?'#d8dde4':'#35383d',accent:dark?'#a4bde6':'#0a246a',decoration:dark?'#a4bde6':'#0a246a'};
  if(p.theme==='1997')return {...p,mode,paper:dark?'#292824':'#faf6eb',ink:dark?'#d7d0c2':'#514b43',accent:dark?'#d9bc80':'#79613e',decoration:dark?'#d9bc80':'#79613e'};
  return {...p,mode,paper:dark?({julian:'#14151a',seungmin:'#0d1117',jude:'#182321',hanminwoo:'#18232b',nighthighway:'#181e23'}[p.theme]||'#1c2527'):({julian:'#ffffff',seungmin:'#ffffff',jude:'#f3ead6',hanminwoo:'#edf4f5',nighthighway:'#f0e7d4'}[p.theme]||p.paper),ink:p.theme==='seungmin'?(dark?'#c9d1d9':'#24292f'):(dark?'#c7ccd0':'#534d43'),accent:(dark?darkAccents:lightAccents)[p.theme],decoration:p.theme==='julian'?(dark?'#8bbcff':'#315e95'):(dark?darkAccents:lightAccents)[p.theme]};
+}
+// 스프레이 페인트 줄기: 위쪽은 출발점에 퍼져 붙고, 가늘게 내려오다 끝에 물방울이 맺힌다.
+function paintDrip(ctx,x,y,len,w,color,sway=0,bulb=true){
+ const b=y+len,s=sway;
+ ctx.save();ctx.fillStyle=color;ctx.beginPath();
+ ctx.moveTo(x-w*2.8,y-1);
+ ctx.bezierCurveTo(x-w*1.2,y,x-w*.95,y+w*.8,x-w*.85,y+w*2.6);
+ ctx.bezierCurveTo(x-w*.8+s*.3,y+len*.45,x-w*.65+s*.8,b-w*2.6,x-w*.7+s,b-w*1.5);
+ if(bulb){
+  ctx.bezierCurveTo(x-w*1.45+s,b-w*.6,x-w*1.25+s,b+w*1.25,x+s,b+w*1.3);
+  ctx.bezierCurveTo(x+w*1.25+s,b+w*1.25,x+w*1.45+s,b-w*.6,x+w*.7+s,b-w*1.5);
+ }else ctx.bezierCurveTo(x-w*.5+s,b+w*.6,x+w*.5+s,b+w*.6,x+w*.7+s,b-w*1.5);
+ ctx.bezierCurveTo(x+w*.65+s*.8,b-w*2.6,x+w*.8+s*.3,y+len*.45,x+w*.85,y+w*2.6);
+ ctx.bezierCurveTo(x+w*.95,y+w*.8,x+w*1.2,y,x+w*2.8,y-1);
+ ctx.closePath();ctx.fill();ctx.restore();
 }
 function drawCardTheme(ctx,p,height,bodyTop,accent,showHeader=true){
  const w=1080,h=height;
@@ -54,6 +71,30 @@ function drawCardTheme(ctx,p,height,bodyTop,accent,showHeader=true){
      const x=540+side*144;rect(x-3,56,6,6,p.accent);rect(x-1,54,2,10,p.accent);
      const start=side<0?x-95:x+13;rect(start,59,82,1,p.decoration);rect(start+(side<0?78:0),57,4,5,p.decoration);
     }
+   }
+  }
+  break;
+ case 'florian':
+  {
+   // Concrete speckle over the whole card; a spray cloud and a dripping X tag in the corner.
+   const dark=p.mode==='dark',lime=dark?'#a3e635':'#7bc01a',pink=dark?'#ff3d9a':'#e11d82';
+   let seed=1702;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+   for(let i=0;i<Math.round(w*h/1300);i++){ctx.globalAlpha=(dark?.05:.07)*(.4+random());dot(random()*w,random()*h,random()*1.3+.3,dark?'#ffffff':'#2c2d34');}
+   ctx.globalAlpha=1;
+   if(showHeader){
+    // Each tag is sprayed thick enough that paint runs down from its lower edge.
+    ctx.lineCap='round';ctx.lineJoin='round';
+    const drips=(color,list,w=2.6)=>{for(const [x,y,len,sway=0,bulb=true] of list)paintDrip(ctx,x,y-2,len,w,color,sway,bulb);};
+    ctx.save();ctx.translate(790,92);ctx.rotate(-.14);ctx.fillStyle=pink;ctx.beginPath();
+    ctx.moveTo(0,22);ctx.bezierCurveTo(-30,0,-34,-22,-17,-29);ctx.bezierCurveTo(-7,-33,0,-25,0,-17);ctx.bezierCurveTo(0,-25,7,-33,17,-29);ctx.bezierCurveTo(34,-22,30,0,0,22);ctx.fill();
+    drips(pink,[[-12,8,20,-1],[0,20,32,1.5],[12,9,12,0,false]],3.4);ctx.restore();
+    ctx.save();ctx.translate(890,98);ctx.rotate(-.12);ctx.strokeStyle=lime;ctx.lineWidth=15;
+    ctx.beginPath();ctx.moveTo(-34,-36);ctx.lineTo(34,34);ctx.moveTo(32,-38);ctx.lineTo(-32,36);ctx.stroke();
+    drips(lime,[[-30,36,30,1.5],[32,34,16,0,false],[3,3,44,-2]],4.2);ctx.restore();
+    ctx.save();ctx.translate(985,86);ctx.rotate(.1);ctx.strokeStyle=pink;ctx.lineWidth=6;
+    ctx.beginPath();ctx.arc(0,0,27,0,Math.PI*2);ctx.stroke();dot(-9,-7,4.5,pink);dot(9,-7,4.5,pink);
+    ctx.beginPath();ctx.arc(0,2,14,.2*Math.PI,.8*Math.PI);ctx.stroke();
+    drips(pink,[[-13,25,14,0,false],[10,25,28,1.2]],2.9);ctx.restore();
    }
   }
   break;
@@ -279,6 +320,25 @@ function drawCardDivider(ctx,p,bodyTop,accent){
   for(const side of [-1,1]){
    const x=side<0?-79:33;rect(x,3,46,1,p.decoration);rect(side*87-2,1,4,4,p.accent);
   }
+  ctx.restore();
+ }else if(p.theme==='florian'){
+  // A skateboard resting on an asphalt strip with a yellow centre line.
+  const y=bodyTop-44,dark=p.mode==='dark',deck=dark?'#a3e635':'#7bc01a',metal=dark?'#9a9cab':'#6b6e7a',wheel=dark?'#ff3d9a':'#e11d82';
+  const road=dark?'#33353f':'#45474f',top=y+23,roadH=13;
+  let seed=913;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+  ctx.save();
+  const fade=ctx.createLinearGradient(90,0,990,0);
+  fade.addColorStop(0,'rgba(0,0,0,0)');fade.addColorStop(.06,'#000');fade.addColorStop(.94,'#000');fade.addColorStop(1,'rgba(0,0,0,0)');
+  const strip=document.createElement('canvas');strip.width=1080;strip.height=roadH;const sc=strip.getContext('2d');
+  sc.fillStyle=road;sc.fillRect(90,0,900,roadH);
+  for(let i=0;i<700;i++){sc.globalAlpha=.25+random()*.5;sc.fillStyle=random()>.5?'#ffffff':'#000000';sc.fillRect(90+random()*900,random()*roadH,random()*1.6+.6,random()*1.6+.6);}
+  sc.globalAlpha=1;sc.fillStyle='#f5c518';for(let x=104;x<980;x+=46)sc.fillRect(x,roadH/2-1.5,24,3);
+  sc.globalCompositeOperation='destination-in';sc.fillStyle=fade;sc.fillRect(0,0,1080,roadH);
+  ctx.drawImage(strip,0,top);
+  ctx.translate(540,y);ctx.fillStyle=deck;ctx.beginPath();
+  ctx.moveTo(-62,0);ctx.lineTo(62,0);ctx.quadraticCurveTo(76,0,84,-9);ctx.lineTo(87,-6);ctx.quadraticCurveTo(78,6,62,6);
+  ctx.lineTo(-62,6);ctx.quadraticCurveTo(-78,6,-87,-6);ctx.lineTo(-84,-9);ctx.quadraticCurveTo(-76,0,-62,0);ctx.closePath();ctx.fill();
+  for(const x of [-44,44]){rect(x-9,6,18,4,metal);rect(x-3,10,6,4,metal);dot(x-7,17,5.5,wheel);dot(x+7,17,5.5,wheel);}
   ctx.restore();
  }else if(p.theme==='minyul'){
   const brush=document.createElement('canvas');brush.width=920;brush.height=60;
