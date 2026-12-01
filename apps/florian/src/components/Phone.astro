@@ -12,10 +12,32 @@ import closeIcon from '@phosphor-icons/core/assets/bold/x-bold.svg?raw';
 import playFill from '@phosphor-icons/core/assets/fill/play-fill.svg?raw';
 import houseIcon from '@phosphor-icons/core/assets/regular/house.svg?raw';
 import usersIcon from '@phosphor-icons/core/assets/regular/users.svg?raw';
+import idIcon from '@phosphor-icons/core/assets/regular/identification-card.svg?raw';
+import calendarIcon from '@phosphor-icons/core/assets/regular/calendar-blank.svg?raw';
+import globeIcon from '@phosphor-icons/core/assets/regular/globe-hemisphere-west.svg?raw';
+import pinIcon from '@phosphor-icons/core/assets/regular/map-pin.svg?raw';
+import familyIcon from '@phosphor-icons/core/assets/regular/users-three.svg?raw';
+import starIcon from '@phosphor-icons/core/assets/regular/star.svg?raw';
+import chartIcon from '@phosphor-icons/core/assets/regular/chart-bar.svg?raw';
+import chairIcon from '@phosphor-icons/core/assets/regular/armchair.svg?raw';
+import rulerIcon from '@phosphor-icons/core/assets/regular/ruler.svg?raw';
+import scissorsIcon from '@phosphor-icons/core/assets/regular/scissors.svg?raw';
+import eyeIcon from '@phosphor-icons/core/assets/regular/eye.svg?raw';
+import shirtIcon from '@phosphor-icons/core/assets/regular/t-shirt.svg?raw';
+import capIcon from '@phosphor-icons/core/assets/regular/graduation-cap.svg?raw';
+import upIcon from '@phosphor-icons/core/assets/regular/thumbs-up.svg?raw';
+import downIcon from '@phosphor-icons/core/assets/regular/thumbs-down.svg?raw';
 
 const avatar = await getImage({ src: profile, width: 300, height: 300, fit: 'cover', position: 'center' });
 const full = await getImage({ src: profile, width: 1216 });
 const photo = avatar.src;
+
+// 프로필 보기 화면의 항목별 아이콘
+const rowIcons = {
+	이름: idIcon, 나이: calendarIcon, 배경: globeIcon, '사는 곳': pinIcon, 가족: familyIcon,
+	특기: starIcon, 성적: chartIcon, '단골 장소': chairIcon,
+	키: rulerIcon, 머리: scissorsIcon, 눈: eyeIcon, 차림: shirtIcon,
+};
 
 const byId = Object.fromEntries(ACCOUNTS.map((a) => [a.id, a]));
 const visibleCount = (a) => a.posts.filter((p) => !p.hiddenUntil).length;
@@ -272,29 +294,64 @@ const navLabels = Object.fromEntries(ACCOUNTS.map((a) => [a.id, a.nav]));
 					<button type="button" class="ph-icon-btn" data-back aria-label="뒤로" set:html={backIcon} />
 					<p class="ph-handle">프로필</p>
 				</header>
-				<div class="ph-body">
-					<h3 class="ph-h3">👤 프로필</h3>
-					<dl class="ph-kv">
-						{PROFILE_INFO.map((r) => (
-							<div>
+				<div class="ph-body ph-about">
+					<div class="ph-cover" aria-hidden="true">
+						<span class="ph-cover-tag">FLO</span>
+						<i class="fl-x ph-cover-x" />
+					</div>
+					<div class="ph-about-head">
+						<button type="button" class="ph-ring ph-about-ring" data-go="photo" aria-label="프로필 사진 크게 보기">
+							<PhoneAvatar avatar={{ kind: 'photo' }} photo={photo} size="lg" />
+						</button>
+						<p class="ph-about-name">Florian Nowak</p>
+						<p class="ph-about-handle">@florian_nowak · <span>Flo</span></p>
+						<ul class="ph-about-meta">
+							<li><span set:html={pinIcon} />리지우드, 퀸스</li>
+							<li><span set:html={capIcon} />머틀 애비뉴 고 11학년</li>
+						</ul>
+					</div>
+
+					<ul class="ph-fav" aria-label="좋아하는 것들">
+						<li title="미국"><span class="ph-flag ph-flag-us" /></li>
+						<li title="폴란드"><span class="ph-flag ph-flag-pl" /></li>
+						<li title="스케이트보드">🛹</li>
+						<li title="엄마의 피에로기">🥟</li>
+						<li title="지하철 맨 앞 칸">🚇</li>
+						<li title="2000년대 팝펑크">🤘</li>
+						<li title="그림">🎨</li>
+					</ul>
+
+					<p class="ph-group-title">기본 정보</p>
+					<dl class="ph-facts">
+						{PROFILE_INFO.map((r, i) => (
+							<div class="ph-row">
+								<span class={`ph-row-ic ph-tone-${['lime', 'pink', 'char', 'burgundy'][i % 4]}`} set:html={rowIcons[r.k]} />
 								<dt>{r.k}</dt>
 								<dd>{r.v}</dd>
 							</div>
 						))}
 					</dl>
-					<h3 class="ph-h3">👟 외형</h3>
-					<dl class="ph-kv">
-						{PROFILE_LOOKS.map((r) => (
-							<div>
-								<dt>{r.k}</dt>
-								<dd>{r.v}</dd>
-							</div>
+
+					<p class="ph-group-title">외형</p>
+					<ul class="ph-looks">
+						{PROFILE_LOOKS.map((r, i) => (
+							<li class={`ph-look ph-look-${['lime', 'pink', 'char', 'burgundy'][i % 4]}`}>
+								<span class="ph-look-ic" set:html={rowIcons[r.k]} />
+								<p class="ph-look-k">{r.k}</p>
+								<p class="ph-look-v">{r.v}</p>
+							</li>
 						))}
-					</dl>
-					<h3 class="ph-h3">🟢 좋아요</h3>
-					<ul class="ph-chips ph-chips-like">{LIKES.map((t) => <li>{t}</li>)}</ul>
-					<h3 class="ph-h3">🔴 싫어요</h3>
-					<ul class="ph-chips ph-chips-dislike">{DISLIKES.map((t) => <li>{t}</li>)}</ul>
+					</ul>
+
+					<p class="ph-group-title">좋아요</p>
+					<ul class="ph-stickers ph-stickers-like">
+						{LIKES.map((t) => <li><span set:html={upIcon} />{t}</li>)}
+					</ul>
+
+					<p class="ph-group-title">싫어요</p>
+					<ul class="ph-stickers ph-stickers-dislike">
+						{DISLIKES.map((t) => <li><span set:html={downIcon} />{t}</li>)}
+					</ul>
 				</div>
 			</div>
 
@@ -371,7 +428,7 @@ const navLabels = Object.fromEntries(ACCOUNTS.map((a) => [a.id, a.nav]));
 			<!-- 프로필 사진 -->
 			<div class="ph-screen ph-photo" data-screen="photo" hidden>
 				<button type="button" class="ph-icon-btn ph-story-close" data-back aria-label="사진 닫기" set:html={closeIcon} />
-				<img src={full.src} width={full.attributes.width} height={full.attributes.height} alt="후드 재킷 차림에 X가 그려진 검은 마스크를 쓰고 보드를 끼고 선 플로리안" />
+				<img src={full.src} width={full.attributes.width} height={full.attributes.height} alt="후드집업에 바람막이 차림으로 검은 마스크를 하고 보드를 끼고 선 플로리안" />
 			</div>
 		</div>
 
@@ -1460,6 +1517,305 @@ const navLabels = Object.fromEntries(ACCOUNTS.map((a) => [a.id, a.nav]));
 	}
 
 	/* profile info, dm, following */
+	.ph-about {
+		padding-top: 0;
+	}
+
+	.ph-cover {
+		position: relative;
+		height: 6.5rem;
+		margin: 0 -1rem;
+		overflow: hidden;
+		background:
+			radial-gradient(circle at 18% 70%, var(--fl-pink) 0 1.6rem, transparent 1.7rem),
+			radial-gradient(ellipse 3.2rem 1.4rem at 30% 45%, var(--fl-pink) 60%, transparent 62%),
+			radial-gradient(circle at 78% 30%, var(--fl-pink) 0 1.1rem, transparent 1.2rem),
+			radial-gradient(circle, var(--fl-lime) 0 2px, transparent 2.5px) 0 0 / 0.9rem 0.9rem,
+			#2a2c33;
+	}
+
+	.ph-cover::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.35));
+	}
+
+	.ph-cover-tag {
+		position: absolute;
+		right: 0.9rem;
+		bottom: 0.15rem;
+		z-index: 1;
+		font-family: 'Rubik Wet Paint', var(--fl-font-display);
+		font-size: 2.4rem;
+		line-height: 1;
+		color: #f0efe8;
+		text-shadow: 2px 2px 0 var(--fl-pink);
+		transform: rotate(-6deg);
+	}
+
+	.ph-cover-x {
+		position: absolute;
+		top: 0.7rem;
+		left: 52%;
+		z-index: 1;
+		color: var(--fl-lime);
+		font-size: 1.3rem;
+		transform: rotate(12deg);
+	}
+
+	.ph-about-head {
+		display: grid;
+		justify-items: start;
+		margin-top: -2.6rem;
+		position: relative;
+		z-index: 2;
+	}
+
+	.ph-about-ring {
+		width: 5.4rem;
+		height: 5.4rem;
+	}
+
+	.ph-about-name {
+		margin-top: 0.55rem;
+		font-weight: 800;
+		font-size: 1.15rem;
+		line-height: 1.2;
+	}
+
+	.ph-about-handle {
+		margin-top: 0.1rem;
+		color: var(--fl-muted);
+		font-family: var(--fl-font-mono);
+		font-size: 0.74rem;
+	}
+
+	.ph-about-handle span {
+		padding: 0.05rem 0.45rem;
+		border-radius: 999px;
+		background: var(--fl-lime);
+		color: #101408;
+		font-weight: 700;
+	}
+
+	.ph-about-meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3rem 0.9rem;
+		margin-top: 0.6rem;
+		font-size: 0.78rem;
+		color: var(--fl-muted);
+	}
+
+	.ph-about-meta li {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+	}
+
+	.ph-about-meta :global(svg) {
+		width: 0.95rem;
+		height: 0.95rem;
+		fill: currentColor;
+	}
+
+	.ph-fav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.15rem;
+		margin-top: 1rem;
+		padding-left: 0.3rem;
+	}
+
+	.ph-fav li {
+		display: grid;
+		place-items: center;
+		width: 2.85rem;
+		height: 2.85rem;
+		margin-left: -0.3rem;
+		border: 3px solid #fff;
+		border-radius: 50%;
+		background: var(--fl-surface-2);
+		font-size: 1.45rem;
+		line-height: 1;
+		box-shadow: 0 2px 5px rgba(20, 20, 28, 0.28);
+		transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.ph-fav li:nth-child(odd) { transform: rotate(-8deg); }
+	.ph-fav li:nth-child(even) { transform: rotate(7deg) translateY(2px); }
+	.ph-fav li:nth-child(3) { background: var(--fl-lime); }
+	.ph-fav li:nth-child(5) { background: var(--fl-pink); }
+	.ph-fav li:nth-child(7) { background: var(--fl-char); }
+
+	.ph-fav li:hover {
+		z-index: 1;
+		transform: rotate(0) scale(1.15);
+	}
+
+	/* 국기는 이모지가 안 나오는 환경이 있어 CSS로 그린다 */
+	.ph-flag {
+		display: block;
+		width: 100%;
+		height: 100%;
+		border-radius: 50%;
+	}
+
+	.ph-flag-pl {
+		background: linear-gradient(#fff 50%, #dc143c 50%);
+	}
+
+	.ph-flag-us {
+		position: relative;
+		overflow: hidden;
+		background: repeating-linear-gradient(#b22234 0 7.7%, #fff 7.7% 15.4%);
+	}
+
+	.ph-flag-us::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 50%;
+		height: 54%;
+		background: radial-gradient(circle, #fff 0 0.7px, transparent 1.1px) 0 0 / 0.28rem 0.28rem, #3c3b6e;
+	}
+
+	.ph-group-title {
+		margin: 1.4rem 0 0.55rem 0.1rem;
+		font-family: var(--fl-font-mono);
+		font-size: 0.68rem;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		color: var(--fl-muted);
+	}
+
+	.ph-row {
+		display: grid;
+		grid-template-columns: 2rem 3.6rem minmax(0, 1fr);
+		align-items: start;
+		gap: 0.55rem;
+		padding: 0.6rem 0;
+		font-size: 0.84rem;
+		line-height: 1.55;
+	}
+
+	.ph-row + .ph-row {
+		border-top: 1px dashed var(--fl-line);
+	}
+
+	.ph-row-ic {
+		display: grid;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		border-radius: 50%;
+	}
+
+	.ph-row-ic :global(svg),
+	.ph-look-ic :global(svg),
+	.ph-stickers :global(svg) {
+		width: 1rem;
+		height: 1rem;
+		fill: currentColor;
+	}
+
+	.ph-row dt {
+		padding-top: 0.25rem;
+		color: var(--fl-muted);
+		font-weight: 700;
+		font-size: 0.78rem;
+	}
+
+	.ph-row dd {
+		padding-top: 0.2rem;
+	}
+
+	.ph-looks {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.5rem;
+	}
+
+	.ph-look {
+		display: grid;
+		align-content: start;
+		gap: 0.3rem;
+		padding: 0.75rem;
+		border-radius: 0.85rem;
+	}
+
+	.ph-look-lime { background: var(--fl-lime); color: #101408; }
+	.ph-look-pink { background: var(--fl-pink); color: #fff; }
+	.ph-look-char { background: var(--fl-char); color: #f0efe8; box-shadow: inset 0 0 0 1px var(--fl-line); }
+	.ph-look-burgundy { background: var(--fl-burgundy); color: #f8eef1; }
+
+	.ph-look-ic {
+		display: grid;
+		place-items: center;
+		width: 1.8rem;
+		height: 1.8rem;
+		border-radius: 50%;
+		background: rgba(255, 255, 255, 0.22);
+	}
+
+	.ph-look-lime .ph-look-ic {
+		background: rgba(16, 20, 8, 0.12);
+	}
+
+	.ph-look-k {
+		margin-top: 0.15rem;
+		font-family: var(--fl-font-ko);
+		font-size: 0.95rem;
+		line-height: 1.2;
+	}
+
+	.ph-look-v {
+		font-size: 0.76rem;
+		line-height: 1.5;
+	}
+
+	.ph-stickers {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 0.45rem;
+		padding: 0 0.1rem;
+	}
+
+	.ph-stickers li {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		padding: 0.35rem 0.75rem;
+		border: 2px solid var(--fl-ink);
+		border-radius: 999px;
+		font-weight: 700;
+		font-size: 0.8rem;
+		line-height: 1.3;
+		box-shadow: 2px 2px 0 var(--fl-ink);
+	}
+
+	.ph-stickers li:nth-child(odd) { transform: rotate(-2deg); }
+	.ph-stickers li:nth-child(even) { transform: rotate(1.5deg); }
+
+	.ph-stickers-like li {
+		background: var(--fl-lime);
+		color: #101408;
+	}
+
+	.ph-stickers-dislike li {
+		background: var(--fl-surface);
+		color: var(--fl-ink);
+		text-decoration: line-through;
+		text-decoration-color: var(--fl-pink);
+		text-decoration-thickness: 2px;
+	}
+
+	.ph-stickers-dislike :global(svg) {
+		color: var(--fl-pink);
+	}
+
 	.ph-h3 {
 		margin: 1.2rem 0 0.6rem;
 		font-family: var(--fl-font-ko);
