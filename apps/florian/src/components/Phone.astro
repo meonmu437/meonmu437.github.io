@@ -2,7 +2,7 @@
 import { getImage } from 'astro:assets';
 import profile from '../assets/florian/profile.webp';
 import PhoneAvatar from './PhoneAvatar.astro';
-import { ACCOUNTS, HOME, FOLLOWING, HASH_ROUTES, STORY, PROFILE_INFO, PROFILE_LOOKS, LIKES, DISLIKES, DMS } from '../data/phone.js';
+import { ACCOUNTS, HOME, FOLLOWING, HASH_ROUTES, STORY, LINKS, PROFILE_INFO, PROFILE_LOOKS, LIKES, DISLIKES, DMS } from '../data/phone.js';
 import heartIcon from '@phosphor-icons/core/assets/regular/heart.svg?raw';
 import heartFill from '@phosphor-icons/core/assets/fill/heart-fill.svg?raw';
 import dotsIcon from '@phosphor-icons/core/assets/bold/dots-three-bold.svg?raw';
@@ -77,6 +77,23 @@ const navLabels = Object.fromEntries(ACCOUNTS.map((a) => [a.id, a.nav]));
 								<p class="ph-name">{a.name}</p>
 								{a.bio.map((line) => <p>{line}</p>)}
 							</div>
+
+							{isHome && (
+								<div class="ph-links">
+									<p class="ph-links-lead">🛹 hit me up</p>
+									<ul>
+										{LINKS.map((l) => (
+											<li>
+												{l.href ? (
+													<a class={`ph-link ph-link-${l.key}`} href={l.href} target="_blank" rel="noopener noreferrer">{l.name} <span aria-hidden="true">↗</span></a>
+												) : (
+													<span class="ph-link ph-link-off" aria-disabled="true">{l.name}</span>
+												)}
+											</li>
+										))}
+									</ul>
+								</div>
+							)}
 
 							<div class="ph-actions">
 								{isHome ? (
@@ -834,6 +851,68 @@ const navLabels = Object.fromEntries(ACCOUNTS.map((a) => [a.id, a.nav]));
 	.ph-name {
 		font-weight: 700;
 		font-size: 0.92rem;
+	}
+
+	.ph-links {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.4rem 0.6rem;
+		margin-top: 0.7rem;
+	}
+
+	.ph-links-lead {
+		margin: 0;
+		font-family: var(--fl-font-mono);
+		font-size: 0.72rem;
+		color: var(--fl-muted);
+	}
+
+	.ph-links ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.ph-links li {
+		margin: 0;
+	}
+
+	.ph-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+		padding: 0.25rem 0.7rem;
+		border-radius: 999px;
+		background: var(--fl-lime);
+		color: #101408;
+		font-weight: 700;
+		font-size: 0.78rem;
+		text-decoration: none;
+		transition: transform 0.15s ease, filter 0.15s ease;
+	}
+
+	a.ph-link:hover {
+		filter: brightness(1.08);
+	}
+
+	a.ph-link:active {
+		transform: scale(0.96);
+	}
+
+	/* 활성화됐을 때의 플랫폼 테마색 */
+	.ph-link-univers { background: #f472b6; }
+	.ph-link-teapot { background: #4ade80; }
+	.ph-link-elyn { background: #a78bfa; }
+
+	.ph-link-off {
+		background: var(--fl-surface-2);
+		color: var(--fl-muted);
+		opacity: 0.6;
+		cursor: not-allowed;
 	}
 
 	.ph-actions {
