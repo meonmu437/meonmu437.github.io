@@ -1,0 +1,52 @@
+---
+// 계정 아바타: 프로필 사진, 이모지, 이니셜, X 마크 중 하나를 원 안에 그린다.
+interface Props {
+	avatar: { kind: string; glyph?: string; text?: string; tone?: string };
+	photo: string;
+	size?: 'sm' | 'md' | 'lg';
+}
+const { avatar, photo, size = 'md' } = Astro.props;
+---
+
+<span class={`ph-av ph-av-${size} ph-tone-${avatar.tone ?? 'char'}`} aria-hidden="true">
+	{avatar.kind === 'photo' && <img src={photo} alt="" width="300" height="300" />}
+	{avatar.kind === 'emoji' && <span class="ph-av-glyph">{avatar.glyph}</span>}
+	{avatar.kind === 'text' && <span class="ph-av-text">{avatar.text}</span>}
+	{avatar.kind === 'x' && <i class="fl-x ph-av-x" />}
+</span>
+
+<style>
+	.ph-av {
+		display: grid;
+		flex: none;
+		place-items: center;
+		overflow: hidden;
+		border-radius: 50%;
+		line-height: 1;
+	}
+
+	.ph-av-sm { width: 2rem; height: 2rem; font-size: 1rem; }
+	.ph-av-md { width: 2.75rem; height: 2.75rem; font-size: 1.35rem; }
+	.ph-av-lg { width: 100%; height: 100%; font-size: 2.6rem; }
+
+	.ph-av img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.ph-av-text {
+		font-family: var(--fl-font-display);
+		letter-spacing: 0.04em;
+	}
+
+	.ph-av-x {
+		color: var(--fl-lime);
+		font-size: 1.1em;
+	}
+
+	.ph-tone-lime { background: var(--fl-lime); color: #101408; }
+	.ph-tone-pink { background: var(--fl-pink); color: #17050f; }
+	.ph-tone-burgundy { background: var(--fl-burgundy); color: #f8eef1; }
+	.ph-tone-char { background: var(--fl-char); color: #f0efe8; }
+</style>

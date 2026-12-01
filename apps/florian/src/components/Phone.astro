@@ -1,0 +1,1625 @@
+---
+import { getImage } from 'astro:assets';
+import profile from '../assets/florian/profile.webp';
+import PhoneAvatar from './PhoneAvatar.astro';
+import { ACCOUNTS, HOME, FOLLOWING, HASH_ROUTES, STORY, PROFILE_INFO, PROFILE_LOOKS, LIKES, DISLIKES, DMS } from '../data/phone.js';
+import heartIcon from '@phosphor-icons/core/assets/regular/heart.svg?raw';
+import heartFill from '@phosphor-icons/core/assets/fill/heart-fill.svg?raw';
+import dotsIcon from '@phosphor-icons/core/assets/bold/dots-three-bold.svg?raw';
+import gridIcon from '@phosphor-icons/core/assets/regular/squares-four.svg?raw';
+import backIcon from '@phosphor-icons/core/assets/bold/caret-left-bold.svg?raw';
+import closeIcon from '@phosphor-icons/core/assets/bold/x-bold.svg?raw';
+import playFill from '@phosphor-icons/core/assets/fill/play-fill.svg?raw';
+import houseIcon from '@phosphor-icons/core/assets/regular/house.svg?raw';
+import usersIcon from '@phosphor-icons/core/assets/regular/users.svg?raw';
+
+const avatar = await getImage({ src: profile, width: 300, height: 300, fit: 'cover', position: 'center' });
+const full = await getImage({ src: profile, width: 1216 });
+const photo = avatar.src;
+
+const byId = Object.fromEntries(ACCOUNTS.map((a) => [a.id, a]));
+const visibleCount = (a) => a.posts.filter((p) => !p.hiddenUntil).length;
+const navLabels = Object.fromEntries(ACCOUNTS.map((a) => [a.id, a.nav]));
+---
+
+<section class="fl-root not-content ph-page" id="top">
+	<h1 class="ph-sr">플로리안 노바크</h1>
+
+	<div class="ph" data-phone>
+		<div class="ph-screens">
+			{ACCOUNTS.map((a) => {
+				const isHome = a.id === HOME;
+				return (
+					<div class="ph-screen" data-screen={`acct:${a.id}`} hidden={!isHome}>
+						<header class="ph-bar">
+							{!isHome && <button type="button" class="ph-icon-btn" data-back aria-label="뒤로" set:html={backIcon} />}
+							<p class={isHome ? 'ph-handle ph-handle-paint' : 'ph-handle'}>{a.id}</p>
+							<span class="ph-icon" aria-hidden="true" set:html={dotsIcon} />
+						</header>
+
+						<div class="ph-body">
+							<div class="ph-prof">
+								{isHome ? (
+									<button type="button" class="ph-ring" data-go="photo" aria-label="프로필 사진 크게 보기">
+										<PhoneAvatar avatar={a.avatar} photo={photo} size="lg" />
+									</button>
+								) : (
+									<span class="ph-ring ph-ring-plain">
+										<PhoneAvatar avatar={a.avatar} photo={photo} size="lg" />
+									</span>
+								)}
+								<ul class="ph-stats">
+									<li>
+										<strong>{visibleCount(a)}</strong>
+										<span>게시물</span>
+									</li>
+									<li>
+										<strong>{a.stats.followers}</strong>
+										<span>팔로워</span>
+									</li>
+									<li>
+										{isHome ? (
+											<button type="button" class="ph-stat-btn" data-go="following">
+												<strong>{a.stats.following}</strong>
+												<span>팔로잉</span>
+											</button>
+										) : (
+											<>
+												<strong>{a.stats.following}</strong>
+												<span>팔로잉</span>
+											</>
+										)}
+									</li>
+								</ul>
+							</div>
+
+							<div class="ph-bio">
+								<p class="ph-name">{a.name}</p>
+								{a.bio.map((line) => <p>{line}</p>)}
+							</div>
+
+							<div class="ph-actions">
+								{isHome ? (
+									<>
+										<button type="button" class="ph-btn ph-btn-main" data-go="info">프로필 보기</button>
+										<button type="button" class="ph-btn" data-go="dm">DM <span class="ph-badge" aria-label="새 메시지 2개">2</span></button>
+									</>
+								) : (
+									<>
+										<span class="ph-btn ph-btn-static">팔로잉 ✓</span>
+										<button type="button" class="ph-btn ph-btn-main" data-home>플로리안 피드로</button>
+									</>
+								)}
+							</div>
+
+							{a.highlights.length > 0 && (
+								<ul class="ph-hls" aria-label="하이라이트">
+									{a.highlights.map((h, i) => (
+										<li>
+											{h.story && (
+												<button type="button" class="ph-hl" data-go="story">
+													<span class="ph-hl-ring ph-hl-story"><i class="fl-x" aria-hidden="true" /></span>
+													<span class="ph-hl-label">{h.label}</span>
+												</button>
+											)}
+											{h.account && (
+												<button type="button" class="ph-hl" data-go={`acct:${h.account}`}>
+													<span class="ph-hl-ring">{h.glyph}</span>
+													<span class="ph-hl-label">{h.label}</span>
+												</button>
+											)}
+											{h.filter && (
+												<button type="button" class="ph-hl" data-filter={h.filter} aria-pressed={i === 0 ? 'true' : 'false'}>
+													<span class="ph-hl-ring">{h.glyph}</span>
+													<span class="ph-hl-label">{h.label}</span>
+												</button>
+											)}
+										</li>
+									))}
+								</ul>
+							)}
+
+							<div class="ph-tab">
+								<span class="ph-icon ph-icon-sm" aria-hidden="true" set:html={gridIcon} />
+								<span>게시물</span>
+							</div>
+
+							<ul class="ph-grid">
+								{a.posts.map((p) => (
+									<li data-group={p.group ?? ''} data-hidden-until={p.hiddenUntil} hidden={!!p.hiddenUntil}>
+										<button type="button" class={`ph-tile ph-tone-${p.tone}`} data-go={`post:${a.id}:${p.id}`} data-locked={p.locked ? 'true' : undefined} aria-label={p.tile}>
+											<span>{p.tile}</span>
+											{p.video && <span class="ph-tile-play" aria-hidden="true" set:html={playFill} />}
+										</button>
+									</li>
+								))}
+							</ul>
+						</div>
+					</div>
+				);
+			})}
+
+			{ACCOUNTS.flatMap((a) =>
+				a.posts.map((p) => (
+					<div class="ph-screen" data-screen={`post:${a.id}:${p.id}`} data-account={a.id} hidden>
+						<header class="ph-bar">
+							<button type="button" class="ph-icon-btn" data-back aria-label="뒤로" set:html={backIcon} />
+							<p class="ph-handle">게시물</p>
+						</header>
+						<div class="ph-body ph-post">
+							<button type="button" class="ph-post-top" data-go={`acct:${a.id}`}>
+								<PhoneAvatar avatar={a.avatar} photo={photo} size="sm" />
+								<span>{a.id}</span>
+							</button>
+
+							<div class={`ph-media ph-tone-${p.tone}`} role="img" aria-label={p.tile}>
+								<p>{p.tile}</p>
+								{p.tag && <span class="ph-stamp">{p.tag}</span>}
+								{p.video && <span class="ph-media-play" aria-hidden="true" set:html={playFill} />}
+							</div>
+
+							<div class="ph-post-row">
+								<button type="button" class="ph-like" data-like={p.likes} aria-pressed="false" aria-label="좋아요">
+									<span class="ph-like-off" aria-hidden="true" set:html={heartIcon} />
+									<span class="ph-like-on" aria-hidden="true" set:html={heartFill} />
+								</button>
+								<p><strong data-like-count>{p.likes.toLocaleString('en-US')}</strong>명이 좋아합니다</p>
+								<time>{p.time}</time>
+							</div>
+
+							{p.title && <p class="ph-post-title">{p.title}</p>}
+							{p.en && (
+								<p class="ph-cap">
+									<b>{`“${p.en}”`}</b>
+									<i>{`(${p.ko})`}</i>
+								</p>
+							)}
+							{p.body && <p class="ph-text">{p.body}</p>}
+							{p.list && (
+								<ul class="ph-list">
+									{p.list.map((line) => <li>{line}</li>)}
+								</ul>
+							)}
+							{p.hint && <p class="ph-hint">{p.hint}</p>}
+
+							{p.special === 'boombox' && (
+								<div class="ph-player" data-player>
+									<p class="ph-player-title">Sk8er Boi</p>
+									<p class="ph-player-artist">Avril Lavigne, 다락 붐박스</p>
+									<div class="ph-volume" role="img" aria-label="볼륨 2칸" data-volume>
+										<span class="on" /><span class="on" /><span /><span /><span />
+									</div>
+									<p class="ph-player-note" data-player-note>볼륨 2칸. 계단 삐걱거리면 바로 끈다.</p>
+									<div class="ph-player-btns">
+										<button type="button" class="ph-chip" data-vol-up>한 칸 올리기</button>
+										<button type="button" class="ph-chip" data-creak>계단이 삐걱거린다</button>
+									</div>
+								</div>
+							)}
+
+							{p.comments && p.comments.length > 0 && (
+								<ul class="ph-comments">
+									{p.comments.map((c) => (
+										<li>
+											{byId[c.user] ? (
+												<button type="button" class="ph-user" data-go={`acct:${c.user}`}>{c.user}</button>
+											) : (
+												<span class="ph-user">{c.user}</span>
+											)}
+											{c.text ? (
+												<span class="ph-comment-text">{c.text}</span>
+											) : (
+												<span class="ph-comment-text">
+													{c.en}
+													<i>({c.ko})</i>
+												</span>
+											)}
+										</li>
+									))}
+								</ul>
+							)}
+						</div>
+					</div>
+				)),
+			)}
+
+			<!-- 프로필 보기 -->
+			<div class="ph-screen" data-screen="info" hidden>
+				<header class="ph-bar">
+					<button type="button" class="ph-icon-btn" data-back aria-label="뒤로" set:html={backIcon} />
+					<p class="ph-handle">프로필</p>
+				</header>
+				<div class="ph-body">
+					<h3 class="ph-h3">👤 프로필</h3>
+					<dl class="ph-kv">
+						{PROFILE_INFO.map((r) => (
+							<div>
+								<dt>{r.k}</dt>
+								<dd>{r.v}</dd>
+							</div>
+						))}
+					</dl>
+					<h3 class="ph-h3">👟 외형</h3>
+					<dl class="ph-kv">
+						{PROFILE_LOOKS.map((r) => (
+							<div>
+								<dt>{r.k}</dt>
+								<dd>{r.v}</dd>
+							</div>
+						))}
+					</dl>
+					<h3 class="ph-h3">🟢 좋아요</h3>
+					<ul class="ph-chips ph-chips-like">{LIKES.map((t) => <li>{t}</li>)}</ul>
+					<h3 class="ph-h3">🔴 싫어요</h3>
+					<ul class="ph-chips ph-chips-dislike">{DISLIKES.map((t) => <li>{t}</li>)}</ul>
+				</div>
+			</div>
+
+			<!-- DM -->
+			<div class="ph-screen" data-screen="dm" hidden>
+				<header class="ph-bar">
+					<button type="button" class="ph-icon-btn" data-back aria-label="뒤로" set:html={backIcon} />
+					<p class="ph-handle">메시지</p>
+				</header>
+				<div class="ph-body ph-dm">
+					<ul class="ph-threads">
+						{DMS.map((m) => (
+							<li>
+								<div class="ph-thread-top">
+									{byId[m.from] ? (
+										<button type="button" class="ph-user" data-go={`acct:${m.from}`}>@{m.from}</button>
+									) : (
+										<span class="ph-user">@{m.from}</span>
+									)}
+									<time>{m.time}</time>
+								</div>
+								<p class="ph-bubble">{m.text}</p>
+							</li>
+						))}
+					</ul>
+					<input class="ph-compose" type="text" disabled placeholder="답장은 사절. 테오 빼고." aria-label="답장 입력(사용할 수 없음)" />
+				</div>
+			</div>
+
+			<!-- 팔로잉 -->
+			<div class="ph-screen" data-screen="following" hidden>
+				<header class="ph-bar">
+					<button type="button" class="ph-icon-btn" data-back aria-label="뒤로" set:html={backIcon} />
+					<p class="ph-handle">팔로잉</p>
+				</header>
+				<div class="ph-body">
+					<ul class="ph-follow">
+						{FOLLOWING.map((f) => (
+							<li>
+								<button type="button" class="ph-follow-row" data-go={`acct:${f.id}`}>
+									<PhoneAvatar avatar={byId[f.id].avatar} photo={photo} size="md" />
+									<span class="ph-follow-id">
+										<strong>{f.id}</strong>
+										<span>{f.note}</span>
+									</span>
+									<span class="ph-follow-tag">보기</span>
+								</button>
+							</li>
+						))}
+					</ul>
+					<p class="ph-follow-more">외 40명</p>
+				</div>
+			</div>
+
+			<!-- 스토리: 동생들 -->
+			<div class="ph-screen ph-story" data-screen="story" hidden>
+				<div class="ph-story-bars" aria-hidden="true">{STORY.map(() => <span />)}</div>
+				<button type="button" class="ph-icon-btn ph-story-close" data-back aria-label="스토리 닫기" set:html={closeIcon} />
+				{STORY.map((s, i) => (
+					<div class={`ph-slide ph-tone-${s.tone}`} data-slide={i} hidden={i !== 0}>
+						<span class="ph-sticker ph-sticker-a">{s.stickers[0]}</span>
+						<span class="ph-sticker ph-sticker-b">{s.stickers[1]}</span>
+						<p class="ph-slide-emoji" aria-hidden="true">{s.emoji}</p>
+						<p class="ph-slide-age">{s.age}세</p>
+						<p class="ph-slide-name">{s.name}</p>
+						<p class="ph-slide-role">{s.role}</p>
+						<button type="button" class="ph-slide-link" data-go={`acct:${s.account}`}>@{s.account} 보러 가기</button>
+					</div>
+				))}
+				<button type="button" class="ph-story-prev" data-story-prev aria-label="이전 동생" />
+				<button type="button" class="ph-story-next" data-story-next aria-label="다음 동생" />
+			</div>
+
+			<!-- 프로필 사진 -->
+			<div class="ph-screen ph-photo" data-screen="photo" hidden>
+				<button type="button" class="ph-icon-btn ph-story-close" data-back aria-label="사진 닫기" set:html={closeIcon} />
+				<img src={full.src} width={full.attributes.width} height={full.attributes.height} alt="후드 재킷 차림에 X가 그려진 검은 마스크를 쓰고 보드를 끼고 선 플로리안" />
+			</div>
+		</div>
+
+		<nav class="ph-tabbar" aria-label="앱 메뉴">
+			<button type="button" data-home aria-label="플로리안 홈" set:html={houseIcon} />
+			<button type="button" data-go="following" aria-label="팔로잉 목록" set:html={usersIcon} />
+			<button type="button" class="ph-tab-me" data-home aria-label="내 프로필">
+				<PhoneAvatar avatar={byId[HOME].avatar} photo={photo} size="sm" />
+			</button>
+		</nav>
+
+		<p class="ph-toast" data-toast role="status" hidden></p>
+	</div>
+
+	<script type="application/json" id="ph-config" set:html={JSON.stringify({ home: HOME, hashRoutes: HASH_ROUTES, nav: navLabels })} />
+</section>
+
+<script>
+	const phone = document.querySelector<HTMLElement>('[data-phone]');
+	const config = JSON.parse(document.getElementById('ph-config')?.textContent || '{}');
+
+	if (phone) {
+		const screens = new Map<string, HTMLElement>();
+		phone.querySelectorAll<HTMLElement>('[data-screen]').forEach((s) => screens.set(s.dataset.screen || '', s));
+		const homeId = `acct:${config.home}`;
+		let stack = [homeId];
+		const tocLabel = document.getElementById('wh-toggle-current');
+		const toast = phone.querySelector<HTMLElement>('[data-toast]');
+		let toastTimer: number | undefined;
+
+		function label(id: string): string {
+			const acct = id.startsWith('acct:') || id.startsWith('post:') ? id.split(':')[1] : config.home;
+			return config.nav?.[acct] || '플로리안';
+		}
+
+		function show(id: string, dir: 'fwd' | 'back' | 'none'): void {
+			screens.forEach((el, key) => {
+				const on = key === id;
+				el.hidden = !on;
+				el.classList.remove('is-fwd', 'is-back');
+				if (on) {
+					if (dir === 'fwd') el.scrollTop = 0;
+					if (dir !== 'none') el.classList.add(dir === 'fwd' ? 'is-fwd' : 'is-back');
+				}
+			});
+			if (tocLabel) tocLabel.textContent = label(id);
+			if (id === 'story') showSlide(0);
+		}
+
+		function go(id: string): void {
+			if (!screens.has(id) || stack[stack.length - 1] === id) return;
+			stack.push(id);
+			show(id, 'fwd');
+			onOpen(id);
+		}
+
+		function back(): void {
+			if (stack.length > 1) stack.pop();
+			show(stack[stack.length - 1], 'back');
+		}
+
+		function home(): void {
+			stack = [homeId];
+			show(homeId, 'back');
+		}
+
+		function say(text: string): void {
+			if (!toast) return;
+			toast.textContent = text;
+			toast.hidden = false;
+			window.clearTimeout(toastTimer);
+			toastTimer = window.setTimeout(() => (toast.hidden = true), 2200);
+		}
+
+		// 블랙북(부계정): 게시물을 세 개 이상 봐야 양동이가 열리고, 양동이를 열면 뒷장이 나타난다.
+		const seen = new Set<string>();
+		function onOpen(id: string): void {
+			const [kind, acct, post] = id.split(':');
+			if (kind !== 'post' || acct !== 'x_marks_queens') return;
+			if (post !== 'bucket') seen.add(post);
+			const profile = screens.get(`acct:${acct}`);
+			if (seen.size >= 3) {
+				const tile = profile?.querySelector<HTMLElement>('[data-go="post:x_marks_queens:bucket"]');
+				if (tile?.dataset.locked === 'true') {
+					tile.dataset.locked = 'false';
+					const span = tile.querySelector('span');
+					if (span) span.textContent = span.textContent?.replace('🔒 ', '') || '';
+				}
+			}
+			if (post === 'bucket') {
+				profile?.querySelectorAll<HTMLElement>('[data-hidden-until="bucket"]').forEach((li) => (li.hidden = false));
+			}
+		}
+
+		phone.addEventListener('click', (e) => {
+			const t = e.target as HTMLElement;
+			const goEl = t.closest<HTMLElement>('[data-go]');
+			if (goEl) {
+				if (goEl.dataset.locked === 'true') {
+					say('양동이는 아직 닫혀 있다. 다른 게시물을 몇 개 더 둘러보자.');
+					return;
+				}
+				go(goEl.dataset.go || '');
+				return;
+			}
+			if (t.closest('[data-back]')) return back();
+			if (t.closest('[data-home]')) return home();
+
+			const filter = t.closest<HTMLElement>('[data-filter]');
+			if (filter) {
+				const scope = filter.closest('.ph-screen');
+				scope?.querySelectorAll<HTMLElement>('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === filter)));
+				const value = filter.dataset.filter;
+				scope?.querySelectorAll<HTMLElement>('.ph-grid > li').forEach((li) => {
+					li.classList.toggle('is-filtered', value !== 'all' && li.dataset.group !== value);
+				});
+				return;
+			}
+
+			const like = t.closest<HTMLElement>('[data-like]');
+			if (like) {
+				const on = like.getAttribute('aria-pressed') !== 'true';
+				like.setAttribute('aria-pressed', String(on));
+				const count = like.parentElement?.querySelector('[data-like-count]');
+				if (count) count.textContent = (Number(like.dataset.like) + (on ? 1 : 0)).toLocaleString('en-US');
+				return;
+			}
+
+			if (t.closest('.ph-photo')) back();
+		});
+
+		phone.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape' && stack.length > 1) back();
+		});
+
+		// 스토리
+		const story = screens.get('story');
+		const slides = story ? Array.from(story.querySelectorAll<HTMLElement>('[data-slide]')) : [];
+		const bars = story ? Array.from(story.querySelectorAll<HTMLElement>('.ph-story-bars span')) : [];
+		let idx = 0;
+		function showSlide(i: number): void {
+			idx = Math.max(0, Math.min(i, slides.length - 1));
+			slides.forEach((s, n) => (s.hidden = n !== idx));
+			bars.forEach((b, n) => b.classList.toggle('is-done', n <= idx));
+		}
+		story?.querySelector('[data-story-next]')?.addEventListener('click', (e) => {
+			e.stopPropagation();
+			if (idx >= slides.length - 1) back();
+			else showSlide(idx + 1);
+		});
+		story?.querySelector('[data-story-prev]')?.addEventListener('click', (e) => {
+			e.stopPropagation();
+			showSlide(idx - 1);
+		});
+
+		// 붐박스
+		const player = phone.querySelector<HTMLElement>('[data-player]');
+		if (player) {
+			const volEl = player.querySelector<HTMLElement>('[data-volume]');
+			const noteEl = player.querySelector<HTMLElement>('[data-player-note]');
+			let volume = 2;
+			let timer: number | undefined;
+			const paint = () => {
+				volEl?.querySelectorAll('span').forEach((s, i) => s.classList.toggle('on', i < volume));
+				volEl?.setAttribute('aria-label', volume === 0 ? '꺼짐' : `볼륨 ${volume}칸`);
+			};
+			player.querySelector('[data-vol-up]')?.addEventListener('click', () => {
+				window.clearTimeout(timer);
+				volume = Math.min(volume + 1, 3);
+				paint();
+				if (noteEl) noteEl.textContent = volume === 3 ? '좋은 날은 3칸까지 올린다. 딱 거기까지다.' : '볼륨 2칸. 계단 삐걱거리면 바로 끈다.';
+			});
+			player.querySelector('[data-creak]')?.addEventListener('click', () => {
+				window.clearTimeout(timer);
+				volume = 0;
+				paint();
+				if (noteEl) noteEl.textContent = '삐걱. 전원 꺼짐. 숨소리도 안 낸다.';
+				timer = window.setTimeout(() => {
+					volume = 2;
+					paint();
+					if (noteEl) noteEl.textContent = '엄마 발소리는 지나갔다. 다시 2칸.';
+				}, 2600);
+			});
+		}
+
+		// 하이라이트 줄: 터치는 기본 스와이프, 마우스는 끌어서 옆으로 넘기고 휠도 가로로 돌린다.
+		phone.querySelectorAll<HTMLElement>('.ph-hls').forEach((row) => {
+			let down = false;
+			let moved = false;
+			let startX = 0;
+			let startLeft = 0;
+			row.addEventListener('pointerdown', (e) => {
+				if (e.pointerType !== 'mouse') return;
+				down = true;
+				moved = false;
+				startX = e.clientX;
+				startLeft = row.scrollLeft;
+			});
+			window.addEventListener('pointermove', (e) => {
+				if (!down) return;
+				const dx = e.clientX - startX;
+				if (Math.abs(dx) > 4) moved = true;
+				row.scrollLeft = startLeft - dx;
+			});
+			window.addEventListener('pointerup', () => (down = false));
+			// 끌었다 놓은 경우에는 하이라이트가 눌린 것으로 치지 않는다.
+			row.addEventListener(
+				'click',
+				(e) => {
+					if (!moved) return;
+					e.stopPropagation();
+					e.preventDefault();
+					moved = false;
+				},
+				true,
+			);
+			row.addEventListener(
+				'wheel',
+				(e) => {
+					if (row.scrollWidth <= row.clientWidth || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+					e.preventDefault();
+					row.scrollLeft += e.deltaY;
+				},
+				{ passive: false },
+			);
+		});
+
+		// 사이드바 목차(#survival 등)는 휴대폰 안의 해당 계정을 연다.
+		function routeFromHash(): void {
+			const acct = config.hashRoutes?.[location.hash.slice(1)];
+			if (!acct) return;
+			home();
+			if (acct !== config.home) go(`acct:${acct}`);
+		}
+		window.addEventListener('hashchange', routeFromHash);
+		routeFromHash();
+	}
+</script>
+
+<style>
+	.ph-sr {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+
+	.ph-page {
+		padding-block: 0 clamp(2rem, 4vw, 3rem);
+	}
+
+	/* the handset: dark bezel + layered shadow, fixed height, every screen scrolls inside */
+	.ph {
+		--ph-tabbar: 3.3rem;
+		position: relative;
+		width: min(100%, 25.5rem);
+		height: min(52rem, calc(100dvh - var(--sl-nav-height) - 3rem));
+		min-height: 34rem;
+		margin-inline: auto;
+		overflow: hidden;
+		border: 9px solid #15151d;
+		border-radius: 2.4rem;
+		background: var(--fl-surface);
+		box-shadow:
+			0 0 0 1px #2b2c38,
+			0 2.2rem 4rem -1.2rem rgba(10, 10, 25, 0.55),
+			0 0.9rem 1.6rem -0.6rem rgba(10, 10, 25, 0.35),
+			12px 14px 0 -2px var(--fl-lime);
+		isolation: isolate;
+	}
+
+	/* 다크 모드: 배경에 묻히지 않게 베젤을 밝은 회색으로 바꾸고 굵기는 라이트와 같게 둔다 */
+	:global(:root:not([data-theme='light'])) .ph {
+		border-color: #3a3c50;
+		box-shadow:
+			0 0 0 1px #55586f,
+			0 2.2rem 4rem -1.2rem rgba(0, 0, 0, 0.7),
+			0 0.9rem 1.6rem -0.6rem rgba(0, 0, 0, 0.5),
+			12px 14px 0 -2px var(--fl-lime);
+	}
+
+	.ph-screens {
+		position: absolute;
+		inset: 0 0 var(--ph-tabbar);
+	}
+
+	.ph-screen {
+		position: absolute;
+		inset: 0;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		scrollbar-width: none;
+		background: var(--fl-surface);
+	}
+
+	.ph-screen::-webkit-scrollbar {
+		display: none;
+	}
+
+	.ph-screen[hidden] {
+		display: none;
+	}
+
+	.ph-screen.is-fwd {
+		animation: ph-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+	}
+
+	.ph-screen.is-back {
+		animation: ph-back 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+	}
+
+	@keyframes ph-in {
+		from { transform: translateX(24%); opacity: 0; }
+	}
+
+	@keyframes ph-back {
+		from { transform: translateX(-12%); opacity: 0.4; }
+	}
+
+	.ph-bar {
+		position: sticky;
+		top: 0;
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		min-height: 3.2rem;
+		padding: 0.5rem 0.8rem;
+		background: var(--fl-surface);
+		border-bottom: 1px solid var(--fl-line);
+	}
+
+	.ph-handle {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		font-weight: 700;
+		font-size: 1rem;
+	}
+
+	.ph-handle-paint {
+		padding: 0.15rem 0 0.35rem 0.2rem;
+		font-family: 'Rubik Wet Paint', var(--fl-font-display);
+		font-weight: 400;
+		font-size: 1.6rem;
+		line-height: 1.25;
+		text-shadow: 2px 2px 0 var(--fl-pink);
+	}
+
+	.ph-icon,
+	.ph-icon-btn {
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		padding: 0.3rem;
+		color: var(--fl-muted);
+	}
+
+	.ph-icon-sm {
+		width: 1.15rem;
+		height: 1.15rem;
+		padding: 0;
+		color: inherit;
+	}
+
+	.ph-icon-btn {
+		border: 0;
+		border-radius: 50%;
+		background: transparent;
+		color: var(--fl-page-ink);
+		cursor: pointer;
+	}
+
+	.ph-icon-btn:hover {
+		background: var(--fl-surface-2);
+	}
+
+	.ph :global(svg) {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	.ph-body {
+		padding: 0.9rem 1rem 1.4rem;
+	}
+
+	.ph-prof {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+	}
+
+	.ph-ring {
+		display: block;
+		flex: none;
+		width: 5rem;
+		height: 5rem;
+		padding: 3px;
+		border: 0;
+		border-radius: 50%;
+		background: conic-gradient(from 200deg, var(--fl-lime), var(--fl-pink), var(--fl-lime));
+		transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.ph-ring :global(.ph-av) {
+		box-shadow: 0 0 0 3px var(--fl-surface);
+	}
+
+	button.ph-ring {
+		cursor: zoom-in;
+	}
+
+	button.ph-ring:hover {
+		transform: scale(1.05) rotate(-3deg);
+	}
+
+	.ph-ring-plain {
+		background: var(--fl-line);
+	}
+
+	.ph-stats {
+		display: flex;
+		flex: 1;
+		justify-content: space-around;
+		text-align: center;
+	}
+
+	.ph-stats li,
+	.ph-stat-btn {
+		display: grid;
+		gap: 0.1rem;
+	}
+
+	/* 팔로잉 버튼은 옆 숫자들과 같은 높이에 있도록 세로 여백을 두지 않는다 */
+	.ph-stat-btn {
+		margin: 0 -0.5rem;
+		padding: 0 0.5rem;
+		border: 0;
+		line-height: inherit;
+		border-radius: 0.5rem;
+		background: transparent;
+		cursor: pointer;
+	}
+
+	.ph-stat-btn:hover {
+		background: var(--fl-surface-2);
+	}
+
+	.ph-stats strong {
+		font-family: var(--fl-font-display);
+		font-weight: 400;
+		font-size: 1.3rem;
+		line-height: 1.1;
+		letter-spacing: 0.03em;
+	}
+
+	.ph-stats span {
+		font-size: 0.74rem;
+		color: var(--fl-muted);
+	}
+
+	.ph-bio {
+		display: grid;
+		gap: 0.15rem;
+		margin-top: 0.8rem;
+		font-size: 0.84rem;
+		line-height: 1.55;
+	}
+
+	.ph-name {
+		font-weight: 700;
+		font-size: 0.92rem;
+	}
+
+	.ph-actions {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.45rem;
+		margin-top: 0.85rem;
+	}
+
+	.ph-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.4rem;
+		min-height: 2.25rem;
+		border: 0;
+		border-radius: 0.55rem;
+		background: var(--fl-surface-2);
+		font-weight: 700;
+		font-size: 0.85rem;
+		cursor: pointer;
+		transition: transform 0.15s ease, filter 0.15s ease;
+	}
+
+	.ph-btn:hover {
+		filter: brightness(1.08);
+	}
+
+	.ph-btn:active {
+		transform: scale(0.97);
+	}
+
+	.ph-btn-main {
+		background: var(--fl-lime);
+		color: #101408;
+	}
+
+	.ph-btn-static {
+		cursor: default;
+		color: var(--fl-muted);
+	}
+
+	.ph-badge {
+		display: inline-grid;
+		place-items: center;
+		min-width: 1.15rem;
+		height: 1.15rem;
+		padding: 0 0.3rem;
+		border-radius: 999px;
+		background: var(--fl-pink);
+		color: #fff5fa;
+		font-size: 0.7rem;
+		line-height: 1;
+	}
+
+	.ph-hls {
+		display: flex;
+		gap: 0.9rem;
+		margin: 1rem -1rem 0;
+		padding: 0.3rem 1rem 0.2rem;
+		overflow-x: auto;
+		scrollbar-width: none;
+		cursor: grab;
+		/* 오른쪽 끝을 흐리게 해서 옆으로 더 있다는 걸 보여 준다 */
+		mask-image: linear-gradient(to right, #000 calc(100% - 2.2rem), transparent);
+		-webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.2rem), transparent);
+	}
+
+	.ph-hls > li {
+		flex: none;
+	}
+
+	.ph-hls::-webkit-scrollbar {
+		display: none;
+	}
+
+	.ph-hl {
+		display: grid;
+		justify-items: center;
+		gap: 0.3rem;
+		padding: 0;
+		border: 0;
+		background: none;
+		cursor: pointer;
+	}
+
+	.ph-hl-ring {
+		display: grid;
+		place-items: center;
+		width: 3.4rem;
+		height: 3.4rem;
+		border-radius: 50%;
+		background: var(--fl-surface-2);
+		box-shadow: 0 0 0 2px var(--fl-surface), 0 0 0 4px var(--fl-line);
+		font-size: 1.35rem;
+		line-height: 1;
+		transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.ph-hl-story {
+		color: var(--fl-pink);
+		box-shadow: 0 0 0 2px var(--fl-surface), 0 0 0 4px var(--fl-lime);
+	}
+
+	.ph-hl:hover .ph-hl-ring {
+		transform: scale(1.07);
+	}
+
+	.ph-hl[aria-pressed='true'] .ph-hl-ring {
+		box-shadow: 0 0 0 2px var(--fl-surface), 0 0 0 4px var(--fl-lime);
+	}
+
+	.ph-hl[aria-pressed='true'] .ph-hl-label {
+		color: var(--sl-color-accent);
+	}
+
+	.ph-hl-label {
+		max-width: 4rem;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		font-size: 0.72rem;
+		font-weight: 700;
+	}
+
+	.ph-tab {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.35rem;
+		margin: 1rem -1rem 0;
+		padding-block: 0.6rem;
+		border-top: 1px solid var(--fl-line);
+		font-size: 0.8rem;
+		font-weight: 700;
+	}
+
+	.ph-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 2px;
+		margin: 0 -1rem -1.4rem;
+	}
+
+	.ph-grid > li.is-filtered,
+	.ph-grid > li[hidden] {
+		display: none;
+	}
+
+	.ph-tile {
+		position: relative;
+		display: grid;
+		place-items: center;
+		width: 100%;
+		aspect-ratio: 1;
+		padding: 0.5rem;
+		border: 0;
+		cursor: pointer;
+		font-family: var(--fl-font-hand);
+		font-size: 1.25rem;
+		line-height: 1.1;
+		text-align: center;
+		transition: filter 0.2s ease;
+	}
+
+	.ph-tile > span:first-child {
+		display: -webkit-box;
+		-webkit-line-clamp: 4;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+
+	.ph-tile:hover {
+		filter: brightness(1.1);
+	}
+
+	.ph-tile[data-locked='true'] {
+		filter: saturate(0.5) brightness(0.85);
+	}
+
+	.ph-tile-play {
+		position: absolute;
+		right: 0.35rem;
+		top: 0.35rem;
+		width: 1rem;
+		height: 1rem;
+		opacity: 0.85;
+	}
+
+	.ph-tone-lime { background: var(--fl-lime); color: #101408; }
+	.ph-tone-pink { background: var(--fl-pink); color: #17050f; }
+	.ph-tone-burgundy { background: var(--fl-burgundy); color: #f8eef1; }
+	.ph-tone-char { background: var(--fl-char); color: #f0efe8; }
+	.ph-tone-paper { background: #eceae0; color: #14141c; }
+
+	/* post */
+	.ph-post-top {
+		display: flex;
+		align-items: center;
+		gap: 0.55rem;
+		margin-bottom: 0.7rem;
+		padding: 0;
+		border: 0;
+		background: none;
+		font-weight: 700;
+		font-size: 0.86rem;
+		cursor: pointer;
+	}
+
+	.ph-media {
+		position: relative;
+		display: grid;
+		place-items: center;
+		aspect-ratio: 1;
+		margin-inline: -1rem;
+		padding: 1.6rem;
+		text-align: center;
+	}
+
+	.ph-media p {
+		font-family: var(--fl-font-hand);
+		font-size: 1.8rem;
+		line-height: 1.25;
+	}
+
+	.ph-stamp {
+		position: absolute;
+		left: 0.9rem;
+		bottom: 0.9rem;
+		padding: 0.1rem 0.6rem;
+		border: 2px solid currentColor;
+		border-radius: 0.3rem;
+		font: 700 0.75rem/1.5 var(--fl-font-mono);
+		transform: rotate(-4deg);
+	}
+
+	.ph-media-play {
+		position: absolute;
+		right: 0.9rem;
+		bottom: 0.9rem;
+		width: 2rem;
+		height: 2rem;
+		opacity: 0.85;
+	}
+
+	.ph-post-row {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		margin-top: 0.7rem;
+		font-size: 0.84rem;
+	}
+
+	.ph-post-row time {
+		margin-left: auto;
+		color: var(--fl-muted);
+		font-size: 0.76rem;
+	}
+
+	.ph-like {
+		width: 1.8rem;
+		height: 1.8rem;
+		padding: 0;
+		border: 0;
+		background: none;
+		cursor: pointer;
+		transition: transform 0.15s ease;
+	}
+
+	.ph-like:active {
+		transform: scale(0.85);
+	}
+
+	.ph-like-on {
+		display: none;
+		color: var(--fl-pink);
+	}
+
+	.ph-like[aria-pressed='true'] .ph-like-on {
+		display: block;
+		animation: ph-pop 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.ph-like[aria-pressed='true'] .ph-like-off {
+		display: none;
+	}
+
+	@keyframes ph-pop {
+		0% { transform: scale(0.5); }
+		60% { transform: scale(1.3); }
+		100% { transform: scale(1); }
+	}
+
+	.ph-post-title {
+		margin-top: 0.7rem;
+		font-family: var(--fl-font-ko);
+		font-size: 1.1rem;
+		line-height: 1.35;
+	}
+
+	.ph-cap {
+		margin-top: 0.6rem;
+		line-height: 1.45;
+	}
+
+	.ph-cap b {
+		display: block;
+		font-family: var(--fl-font-marker);
+		font-weight: 400;
+		font-size: 1.1rem;
+	}
+
+	.ph-cap i {
+		display: block;
+		margin-top: 0.15rem;
+		font-style: normal;
+		font-size: 0.84rem;
+		color: var(--fl-muted);
+	}
+
+	.ph-text {
+		margin-top: 0.6rem;
+		font-size: 0.88rem;
+		line-height: 1.75;
+	}
+
+	.ph-list {
+		display: grid;
+		gap: 0.35rem;
+		margin-top: 0.6rem;
+		padding-left: 0.8rem;
+		border-left: 3px solid var(--fl-lime);
+		font-size: 0.86rem;
+		line-height: 1.6;
+	}
+
+	.ph-hint {
+		margin-top: 0.6rem;
+		font-size: 0.82rem;
+		color: var(--fl-muted);
+	}
+
+	.ph-comments {
+		display: grid;
+		gap: 0.6rem;
+		margin-top: 0.9rem;
+		padding-top: 0.8rem;
+		border-top: 1px solid var(--fl-line);
+		font-size: 0.86rem;
+		line-height: 1.5;
+	}
+
+	.ph-user {
+		margin-right: 0.35rem;
+		padding: 0;
+		border: 0;
+		background: none;
+		font-weight: 700;
+		font-size: inherit;
+	}
+
+	button.ph-user {
+		cursor: pointer;
+		color: var(--sl-color-accent);
+	}
+
+	button.ph-user:hover {
+		text-decoration: underline;
+	}
+
+	.ph-comment-text i {
+		display: block;
+		font-style: normal;
+		font-size: 0.8rem;
+		color: var(--fl-muted);
+	}
+
+	/* boombox */
+	.ph-player {
+		margin-top: 0.9rem;
+		padding: 0.9rem;
+		border-radius: 0.6rem;
+		background: #0e0e17;
+		color: #efeee8;
+	}
+
+	.ph-player-title {
+		font-family: var(--fl-font-display);
+		font-size: 1.4rem;
+		letter-spacing: 0.05em;
+	}
+
+	.ph-player-artist {
+		font-size: 0.78rem;
+		color: #9b9cb0;
+	}
+
+	.ph-volume {
+		display: flex;
+		align-items: flex-end;
+		gap: 0.3rem;
+		height: 1.6rem;
+		margin-top: 0.7rem;
+	}
+
+	.ph-volume span {
+		width: 0.65rem;
+		border-radius: 0.15rem;
+		background: #3a3b50;
+	}
+
+	.ph-volume span:nth-child(1) { height: 30%; }
+	.ph-volume span:nth-child(2) { height: 46%; }
+	.ph-volume span:nth-child(3) { height: 62%; }
+	.ph-volume span:nth-child(4) { height: 80%; }
+	.ph-volume span:nth-child(5) { height: 100%; }
+	.ph-volume span.on { background: var(--fl-lime); }
+
+	.ph-player-note {
+		margin-top: 0.6rem;
+		font-family: var(--fl-font-hand);
+		font-size: 1.3rem;
+		line-height: 1.35;
+	}
+
+	.ph-player-btns {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin-top: 0.7rem;
+	}
+
+	.ph-chip {
+		min-height: 2.2rem;
+		padding: 0 0.9rem;
+		border: 2px solid #efeee8;
+		border-radius: 999px;
+		background: transparent;
+		color: #efeee8;
+		font-weight: 700;
+		font-size: 0.8rem;
+		cursor: pointer;
+	}
+
+	.ph-chip:hover {
+		background: #efeee8;
+		color: #0e0e17;
+	}
+
+	/* profile info, dm, following */
+	.ph-h3 {
+		margin: 1.2rem 0 0.6rem;
+		font-family: var(--fl-font-ko);
+		font-weight: 400;
+		font-size: 1.05rem;
+	}
+
+	.ph-h3:first-child {
+		margin-top: 0;
+	}
+
+	.ph-kv {
+		display: grid;
+		gap: 0.55rem;
+	}
+
+	.ph-kv > div {
+		display: grid;
+		grid-template-columns: 4rem minmax(0, 1fr);
+		gap: 0.5rem;
+		font-size: 0.86rem;
+		line-height: 1.6;
+	}
+
+	.ph-kv dt {
+		color: var(--fl-muted);
+		font-weight: 700;
+	}
+
+	.ph-chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+	}
+
+	.ph-chips li {
+		padding: 0.28rem 0.75rem;
+		border-radius: 999px;
+		font-size: 0.8rem;
+		line-height: 1.4;
+	}
+
+	.ph-chips-like li { background: var(--fl-lime); color: #101408; }
+	.ph-chips-dislike li { background: var(--fl-burgundy); color: #f8eef1; }
+
+	.ph-dm {
+		display: flex;
+		flex-direction: column;
+		min-height: calc(100% - 3.2rem);
+	}
+
+	.ph-threads {
+		display: grid;
+		gap: 1rem;
+		margin-bottom: 1.2rem;
+	}
+
+	.ph-thread-top {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-bottom: 0.3rem;
+		font-size: 0.8rem;
+		color: var(--fl-muted);
+	}
+
+	.ph-bubble {
+		padding: 0.65rem 0.95rem;
+		border-radius: 1.1rem 1.1rem 1.1rem 0.3rem;
+		background: var(--fl-surface-2);
+		font-size: 0.86rem;
+		line-height: 1.6;
+	}
+
+	.ph-compose {
+		width: 100%;
+		min-height: 2.5rem;
+		margin-top: auto;
+		padding: 0 1rem;
+		border: 1px dashed var(--fl-line);
+		border-radius: 999px;
+		background: transparent;
+		font-size: 0.85rem;
+		color: var(--fl-muted);
+	}
+
+	.ph-follow {
+		display: grid;
+		gap: 0.2rem;
+	}
+
+	.ph-follow-row {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		width: 100%;
+		padding: 0.5rem 0.3rem;
+		border: 0;
+		border-radius: 0.6rem;
+		background: transparent;
+		text-align: left;
+		cursor: pointer;
+	}
+
+	.ph-follow-row:hover {
+		background: var(--fl-surface-2);
+	}
+
+	.ph-follow-id {
+		display: grid;
+		flex: 1;
+		min-width: 0;
+		font-size: 0.86rem;
+		line-height: 1.35;
+	}
+
+	.ph-follow-id span {
+		color: var(--fl-muted);
+		font-size: 0.78rem;
+	}
+
+	.ph-follow-tag {
+		padding: 0.3rem 0.8rem;
+		border-radius: 0.5rem;
+		background: var(--fl-surface-2);
+		font-size: 0.78rem;
+		font-weight: 700;
+	}
+
+	.ph-follow-more {
+		margin-top: 0.8rem;
+		text-align: center;
+		font-size: 0.8rem;
+		color: var(--fl-muted);
+	}
+
+	/* story */
+	.ph-story {
+		background: #101408;
+		overflow: hidden;
+	}
+
+	.ph-story-bars {
+		position: absolute;
+		z-index: 3;
+		inset: 0.7rem 3.2rem auto 0.8rem;
+		display: flex;
+		gap: 0.3rem;
+		mix-blend-mode: difference;
+	}
+
+	.ph-story-bars span {
+		flex: 1;
+		height: 3px;
+		border-radius: 2px;
+		background: rgba(255, 255, 255, 0.3);
+	}
+
+	.ph-story-bars span.is-done {
+		background: #fff;
+	}
+
+	.ph-story-close {
+		position: absolute;
+		z-index: 4;
+		top: 0.35rem;
+		right: 0.5rem;
+		color: #fff;
+		mix-blend-mode: difference;
+	}
+
+	.ph-slide {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		align-content: center;
+		justify-items: center;
+		gap: 0.35rem;
+		padding: 2rem 1.5rem;
+		text-align: center;
+		overflow: hidden;
+	}
+
+	.ph-slide[hidden] {
+		display: none;
+	}
+
+	.ph-slide-emoji {
+		font-size: 4.2rem;
+		line-height: 1;
+		animation: ph-bob 2.4s ease-in-out infinite;
+	}
+
+	@keyframes ph-bob {
+		50% { transform: translateY(-6px) rotate(-4deg); }
+	}
+
+	.ph-slide-age {
+		margin-top: 0.6rem;
+		font-family: var(--fl-font-display);
+		font-size: 1.5rem;
+		letter-spacing: 0.06em;
+	}
+
+	.ph-slide-name {
+		font-family: var(--fl-font-ko);
+		font-size: 3rem;
+		line-height: 1.1;
+	}
+
+	.ph-slide-role {
+		font-family: var(--fl-font-hand);
+		font-size: 1.7rem;
+		line-height: 1.25;
+	}
+
+	.ph-sticker {
+		position: absolute;
+		z-index: 1;
+		padding: 0.4rem 0.8rem;
+		border-radius: 0.6rem;
+		background: #fff;
+		color: #14141c;
+		font-weight: 700;
+		font-size: 0.86rem;
+		box-shadow: 3px 4px 0 rgba(0, 0, 0, 0.25);
+		pointer-events: none;
+	}
+
+	.ph-sticker-a {
+		top: 16%;
+		left: 8%;
+		transform: rotate(-9deg);
+	}
+
+	.ph-sticker-b {
+		right: 7%;
+		bottom: 22%;
+		background: #101408;
+		color: var(--fl-lime);
+		transform: rotate(7deg);
+	}
+
+	.ph-tone-lime .ph-sticker-b { background: var(--fl-pink); color: #fff; }
+
+	.ph-slide-link {
+		position: relative;
+		z-index: 3;
+		margin-top: 1.2rem;
+		padding: 0.5rem 1rem;
+		border: 2px solid currentColor;
+		border-radius: 999px;
+		background: transparent;
+		font-weight: 700;
+		font-size: 0.82rem;
+		cursor: pointer;
+	}
+
+	.ph-story-prev,
+	.ph-story-next {
+		position: absolute;
+		z-index: 2;
+		top: 2.8rem;
+		bottom: 0;
+		width: 50%;
+		border: 0;
+		background: transparent;
+		cursor: pointer;
+	}
+
+	.ph-story-prev { left: 0; }
+	.ph-story-next { right: 0; }
+
+	/* photo */
+	.ph-photo {
+		display: grid;
+		place-items: center;
+		background: #07070f;
+		cursor: zoom-out;
+	}
+
+	.ph-photo img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	/* tab bar */
+	.ph-tabbar {
+		position: absolute;
+		inset: auto 0 0;
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		height: var(--ph-tabbar);
+		border-top: 1px solid var(--fl-line);
+		background: var(--fl-surface);
+	}
+
+	.ph-tabbar button {
+		display: grid;
+		place-items: center;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		color: var(--fl-page-ink);
+		cursor: pointer;
+	}
+
+	.ph-tabbar button :global(svg) {
+		width: 1.5rem;
+		height: 1.5rem;
+	}
+
+	.ph-tabbar button:hover {
+		background: var(--fl-surface-2);
+	}
+
+	.ph-tab-me {
+		padding: 0 !important;
+	}
+
+	.ph-toast {
+		position: absolute;
+		z-index: 5;
+		inset: auto 1rem calc(var(--ph-tabbar) + 0.8rem);
+		padding: 0.7rem 1rem;
+		border-radius: 0.7rem;
+		background: #14141c;
+		color: #f0efe8;
+		font-size: 0.82rem;
+		text-align: center;
+		box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+	}
+
+	.ph-toast[hidden] {
+		display: none;
+	}
+
+	@media (max-width: 30rem) {
+		.ph {
+			border-width: 6px;
+			border-radius: 1.8rem;
+			box-shadow:
+				0 0 0 1px #2b2c38,
+				0 1.4rem 2.6rem -1rem rgba(10, 10, 25, 0.5),
+				8px 10px 0 -2px var(--fl-lime);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.ph-screen.is-fwd,
+		.ph-screen.is-back,
+		.ph-slide-emoji,
+		.ph-like[aria-pressed='true'] .ph-like-on {
+			animation: none;
+		}
+		.ph-ring,
+		.ph-hl-ring,
+		.ph-tile,
+		.ph-btn,
+		.ph-like {
+			transition: none;
+		}
+	}
+</style>

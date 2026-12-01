@@ -1,0 +1,133 @@
+/* Florian Nowak: Myrtle Avenue High School skater boy. Dark by default, one lime accent, pink only as sticker pop. */
+html { overflow-x: clip; scroll-behavior: smooth; min-height: 100%; background: var(--sl-color-bg); overscroll-behavior: none; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+:root {
+  --sl-content-width: 68rem;
+  --fl-font-display: 'Anton', 'Black Han Sans', sans-serif;
+  --fl-font-ko: 'Black Han Sans', 'Noto Sans KR', sans-serif;
+  --fl-font-marker: 'Sedgwick Ave Display', 'East Sea Dokdo', cursive;
+  --fl-font-hand: 'East Sea Dokdo', 'Sedgwick Ave Display', cursive;
+  --fl-font-mono: 'Space Mono', monospace;
+  --sl-font: 'Noto Sans KR', sans-serif;
+  --sl-font-mono: var(--fl-font-mono);
+
+  /* light mode: cool paper, not cream */
+  --sl-color-accent-low: #e3f3b6;
+  --sl-color-accent: #4a6a00;
+  --sl-color-accent-high: #2b3f00;
+  --sl-color-bg: #eceef2;
+  --sl-color-bg-nav: #f4f5f8;
+  --sl-color-bg-sidebar: #e4e7ed;
+  --fl-lime: #a3e635;
+  --fl-pink: #e11d82;
+  --fl-burgundy: #7a2433;
+  --fl-char: #2a2c33;
+  --fl-ink: #14141c;
+  --fl-muted: #565a66;
+  --fl-surface: #ffffff;
+  --fl-surface-2: #dfe2e9;
+  --fl-line: #b7bcc9;
+  --fl-page-ink: #14141c;
+  --fl-shadow: 0 0.6rem 1.4rem rgba(26, 28, 44, .16);
+  --fl-radius: 0.75rem;
+}
+
+:root:not([data-theme='light']) {
+  --sl-color-accent-low: #26340a;
+  --sl-color-accent: #a3e635;
+  --sl-color-accent-high: #d4f58b;
+  --sl-color-bg: #0b0b14;
+  --sl-color-bg-nav: #10101b;
+  --sl-color-bg-sidebar: #13131f;
+  --fl-lime: #a3e635;
+  --fl-pink: #ff3d9a;
+  --fl-burgundy: #8a2a3b;
+  --fl-char: #2d2f38;
+  --fl-ink: #f0efe8;
+  --fl-muted: #9a9cab;
+  --fl-surface: #15151f;
+  --fl-surface-2: #1d1d2a;
+  --fl-line: #33354a;
+  --fl-page-ink: #ecebe4;
+  --fl-shadow: 0 0.6rem 1.6rem rgba(0, 0, 0, .5);
+}
+
+body {
+  margin: 0;
+  width: 100%;
+  overflow-x: clip;
+  min-height: 100dvh;
+  background-color: var(--sl-color-bg);
+  background-image: none;
+  overscroll-behavior: none;
+}
+
+/* Starlight chrome: single-page layout, only the header + overlay menu remain */
+.site-title span { font-family: 'Rubik Wet Paint', var(--fl-font-display); font-weight: 400; font-size: 1.35rem; line-height: 1.3; letter-spacing: .02em; color: var(--fl-page-ink); text-shadow: 1.5px 1.5px 0 var(--fl-pink); }
+.site-title { font-weight: 400 !important; }
+.sl-container { margin-inline: auto; }
+.content-panel:has(#_top) { display: none; }
+.content-panel + .content-panel { border-top: 0; }
+.sl-anchor-link { display: none !important; }
+.sl-heading-wrapper > :first-child { padding-inline-end: 0 !important; }
+.header .right-group { display: flex !important; gap: .5rem; }
+.header .social-icons { display: none !important; }
+:root { --sl-mobile-toc-height: 0rem; }
+[data-has-sidebar] { --sl-content-inline-start: 0rem !important; }
+[data-has-sidebar] .header { padding-inline-end: var(--sl-nav-pad-x); }
+.sidebar-pane { display: none; visibility: visible; position: fixed; inset-block-start: var(--sl-nav-height); inset-inline: 0; width: 100%; height: auto; max-height: calc(100vh - var(--sl-nav-height)); min-height: 0; overflow-y: auto; background: var(--sl-color-bg-sidebar); border-bottom: 1px solid var(--sl-color-hairline-shade); box-shadow: var(--sl-shadow-md); }
+html.wh-sidebar-expanded .sidebar-pane { display: block; }
+.sidebar-content { height: auto; min-height: 0; }
+.mobile-preferences { display: none !important; }
+.wh-sidebar-active { color: var(--sl-color-text-accent) !important; font-weight: 700; }
+@media (max-width: 49.9375rem) { .header div:has(> #wh-toc-toggle) { flex: 1; min-width: 0; } }
+
+.sl-markdown-content { color: var(--fl-page-ink); }
+.sl-markdown-content > .fl-root { margin-top: 0; }
+/* 헤더와 휴대폰 사이 여백 (기본 1.5rem의 절반 남짓) */
+.content-panel { padding-top: 1.25rem; }
+
+/* shared page frame */
+.fl-root { color: var(--fl-page-ink); }
+:where(.fl-root) *, :where(.fl-root) *::before, :where(.fl-root) *::after { box-sizing: border-box; }
+:where(.fl-root) a { text-decoration: none; }
+:where(.fl-root) :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote) { margin: 0; padding: 0; border: 0; }
+:where(.fl-root) :where(ul, ol) { list-style: none; }
+:where(.fl-root) li { margin: 0; }
+:where(.fl-root) :where(button, input) { font: inherit; color: inherit; }
+
+.fl-section, .fl-hero { scroll-margin-top: calc(var(--sl-nav-height) + .5rem); }
+.fl-section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.fl-section + .fl-section { border-top: 1px solid var(--fl-line); }
+
+.fl-h2 {
+  font-family: var(--fl-font-ko);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 6vw, 4.2rem);
+  line-height: 1.12;
+  letter-spacing: -.01em;
+  color: var(--fl-page-ink);
+}
+.fl-lead { max-width: 44rem; margin-top: 1rem; font-size: 1.02rem; line-height: 1.9; color: var(--fl-muted); }
+
+/* bilingual dialogue: English first, Korean right below */
+.fl-bi { display: block; }
+.fl-bi b { display: block; font-weight: 700; font-family: 'Noto Sans KR', sans-serif; }
+.fl-bi i { display: block; margin-top: .15rem; font-style: normal; font-size: .86em; color: var(--fl-muted); }
+
+/* reveal on scroll: stays visible without JS, animates only when the script flags the root */
+.fl-js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .6s cubic-bezier(.16, 1, .3, 1), transform .6s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i, 0) * 60ms); }
+.fl-js [data-reveal].is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .fl-js [data-reveal] { opacity: 1; transform: none; transition: none; }
+}
+
+/* x mark drawn with two bars, used as the character's signature */
+.fl-x { position: relative; display: inline-block; width: 1em; height: 1em; vertical-align: -.1em; }
+.fl-x::before, .fl-x::after { content: ''; position: absolute; left: 50%; top: 8%; width: .16em; height: 84%; border-radius: .1em; background: currentColor; transform-origin: center; }
+.fl-x::before { transform: translateX(-50%) rotate(41deg); }
+.fl-x::after { transform: translateX(-50%) rotate(-48deg); height: 78%; top: 11%; }
+
+:focus-visible { outline: 3px solid var(--fl-lime); outline-offset: 2px; }
+
