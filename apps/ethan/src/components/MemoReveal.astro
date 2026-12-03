@@ -1,0 +1,498 @@
+---
+// 줄리안 페이지의 영수증 뒤집기 자리. 앞면은 줄리안이 영수증 뒷면에 휘갈긴
+// 인수인계 메모(영문 + 한글 자막), 모서리("벽 두드리기")를 누르면 쪽지가
+// 뒤집힌다. 뒷면은 이선이 적어 둔 노크 실패 기록이고,
+// 뒤집는 순간 아래 FBI 기록(#et-classified-content)이 공개된다.
+const lines = [
+	{ en: 'water the thing', ko: '그거 물 줘.' },
+	{ en: 'fixed a couple things around the house', ko: '집 몇 군데 손봤음.' },
+	{ en: 'knock to get downstairs. you know the beat', ko: '지하는 두드리면 열려. 박자 알지?' },
+	{ en: 'blue apron’s mine. don’t touch', ko: '파란 앞치마는 내 거. 손대지 마.' },
+	{ en: 'decorations: done. you’re welcome. — J', ko: '장식은 다 해놨어. 고마워할 필요 없어.', sign: true },
+];
+const attempts = [
+	{ no: '#6', beat: '♩ ♩ ♪♪ ♩', result: '거실 조명 꺼짐' },
+	{ no: '#7', beat: '♩ ♪ ♩ ♩ ♪', result: '산타 풍선 낙하' },
+	{ no: '#8', beat: '♩ ♩ ♩ ♪♪', result: '리스 10° 추가 기울어짐' },
+	{ no: '#9', beat: '♩ ♩ ♪♪ ♩', result: '계단 문 열림 (원인 불명)', open: true },
+];
+---
+
+<div class="et-memo-gate" id="sec-assignment">
+	<div class="et-flip-memo">
+		<span class="et-flip-memo-inner">
+			<span class="et-memo-face et-memo-front">
+				<span class="et-memo-kicker">Handover Note · from J</span>
+				<span class="et-memo-print" aria-hidden="true">RAINBOW MART · CHECKOUT 06 · THANK YOU!</span>
+				<span class="et-memo-lines">
+					{
+						lines.map((line) => (
+							<span class={`et-memo-line${line.sign ? ' is-sign' : ''}`}>
+								<span class="et-memo-hand">{line.en}</span>
+								<span class="et-memo-tr">{line.ko}</span>
+							</span>
+						))
+					}
+				</span>
+				<span class="et-fold-hint">벽 두드리기 ↘</span>
+				<button class="et-memo-fold" type="button" aria-label="벽을 두드리고 쪽지 뒤집기" aria-expanded="false" aria-controls="et-classified-content"><span>KNOCK ↗</span></button>
+			</span>
+			<span class="et-memo-face et-memo-back">
+				<span class="et-memo-print et-memo-print-back" aria-hidden="true">RAINBOW MART · CHECKOUT 06<br />SUBTOTAL $21.98 · TOTAL $21.98</span>
+				<span class="et-log-head">KNOCK LOG · 거실 책장 옆 벽</span>
+				<span class="et-log-meta">♩ = 96 · 선배가 전화로 불러 준 박자 (매번 다름)</span>
+				<span class="et-log-list">
+					{
+						attempts.map((a) => (
+							<span class={`et-log-row${a.open ? ' is-open' : ''}`}>
+								<b>{a.no}</b>
+								<span class="et-log-beat">{a.beat}</span>
+								<span class="et-log-result">{a.result}</span>
+							</span>
+						))
+					}
+				</span>
+				<span class="et-log-note">다음 통화 때 선배에게 박자를 녹음해 달라고 할 것.<br />선배가 전화를 받는다면.</span>
+				<span class="et-fold-hint et-fold-hint-back">다시 뒤집기 ↘</span>
+				<button class="et-memo-fold et-memo-fold-back" type="button" aria-label="쪽지를 다시 앞면으로 뒤집기" aria-expanded="true" aria-controls="et-classified-content"><span>BACK ↗</span></button>
+			</span>
+		</span>
+	</div>
+</div>
+
+<div class="et-record-warning" hidden role="alertdialog" aria-modal="true" aria-labelledby="et-record-warning-title" aria-describedby="et-record-warning-message">
+	<div class="et-record-warning-card">
+		<span class="et-record-warning-tape">SAFEHOUSE · SECURITY CHECK</span>
+		<span class="et-record-warning-icon" aria-hidden="true">🔒</span>
+		<p class="et-record-warning-code">EMPLOYEE RECORD · RESTRICTED</p>
+		<p class="et-record-warning-title" id="et-record-warning-title">똑똑, 이쪽은 직원 기록이 아닙니다.</p>
+		<p class="et-record-warning-message" id="et-record-warning-message">그리고 다들 이미 눈치챘을지도?<br />그래도 쪽지를 뒤집어 보시겠어요?</p>
+		<button type="button" class="et-record-warning-confirm">신발 벗고 들어가기</button>
+	</div>
+</div>
+
+<script>
+	const memo = document.querySelector<HTMLElement>('.et-flip-memo');
+	const buttons = document.querySelectorAll<HTMLButtonElement>('.et-memo-fold');
+	const content = document.getElementById('et-classified-content');
+	const warning = document.querySelector<HTMLElement>('.et-record-warning');
+	const warningConfirm = warning?.querySelector<HTMLButtonElement>('.et-record-warning-confirm');
+	let hasShownRecordWarning = false;
+	let warningTrigger: HTMLButtonElement | null = null;
+
+	function setRevealed(revealed: boolean) {
+		if (!memo || !content) return;
+		memo.classList.toggle('is-flipped', revealed);
+		buttons.forEach((button) => button.setAttribute('aria-expanded', String(revealed)));
+		content.hidden = !revealed;
+		document.documentElement.classList.toggle('et-classified-open', revealed);
+		document.documentElement.dataset.theme = revealed ? 'dark' : 'light';
+		window.dispatchEvent(new Event('resize'));
+	}
+
+	buttons.forEach((button) => button.addEventListener('click', () => {
+		const willReveal = !memo?.classList.contains('is-flipped');
+		if (willReveal && !hasShownRecordWarning && warning) {
+			hasShownRecordWarning = true;
+			warningTrigger = button;
+			warning.hidden = false;
+			requestAnimationFrame(() => warning.classList.add('is-open'));
+			warningConfirm?.focus();
+			return;
+		}
+		setRevealed(willReveal);
+	}));
+
+	function closeWarning(reveal = false) {
+		if (!warning) return;
+		warning.classList.remove('is-open');
+		warning.hidden = true;
+		if (reveal) setRevealed(true);
+		else warningTrigger?.focus();
+	}
+
+	warningConfirm?.addEventListener('click', () => closeWarning(true));
+	warning?.addEventListener('click', (event) => {
+		if (event.target === warning) closeWarning();
+	});
+	document.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape' && warning && !warning.hidden) closeWarning();
+	});
+
+	function revealForHash() {
+		if (location.hash && content?.querySelector(location.hash)) setRevealed(true);
+	}
+
+	revealForHash();
+	document.documentElement.classList.add('et-receipt-theme');
+	window.addEventListener('hashchange', revealForHash);
+</script>
+
+<style>
+	.et-memo-gate {
+		margin: 0;
+		padding: clamp(3rem, 8vw, 5rem) var(--sl-content-pad-x);
+		text-align: center;
+		perspective: 90rem;
+		scroll-margin-top: calc(1.5rem + var(--sl-nav-height));
+	}
+
+	.et-flip-memo {
+		position: relative;
+		display: block;
+		width: min(100%, 23rem);
+		height: 32rem;
+		margin: 0 auto;
+		perspective: 90rem;
+	}
+	.et-flip-memo-inner {
+		position: relative;
+		display: block;
+		width: 100%;
+		height: 100%;
+		transition: transform 0.75s cubic-bezier(0.2, 0.75, 0.25, 1);
+		transform-style: preserve-3d;
+	}
+	.et-flip-memo.is-flipped .et-flip-memo-inner {
+		transform: rotateY(180deg);
+	}
+	.et-flip-memo.is-flipped .et-memo-front :is(.et-memo-fold, .et-fold-hint) {
+		opacity: 0;
+		visibility: hidden;
+	}
+
+	.et-memo-face {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		padding: 2.3rem 1.4rem 1.5rem;
+		background:
+			repeating-linear-gradient(0deg, rgba(40, 50, 70, 0.025) 0 1px, transparent 1px 4px),
+			#fffefa;
+		box-shadow: 0.5rem 0.65rem 0 rgba(30, 40, 70, 0.14);
+		color: #2b2b33;
+		text-align: left;
+		backface-visibility: hidden;
+		-webkit-backface-visibility: hidden;
+	}
+	/* 영수증처럼 뜯긴 위아래 */
+	.et-memo-face::before,
+	.et-memo-face::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		height: 0.6rem;
+		background: #fffefa;
+		clip-path: polygon(0 100%, 3% 30%, 7% 85%, 11% 20%, 16% 80%, 21% 25%, 27% 90%, 33% 18%, 39% 84%, 45% 28%, 51% 92%, 58% 20%, 65% 86%, 72% 24%, 79% 90%, 86% 18%, 93% 84%, 100% 32%, 100% 100%);
+	}
+	.et-memo-face::before { top: -0.55rem; }
+	.et-memo-face::after { bottom: -0.55rem; transform: scaleY(-1); }
+
+	.et-memo-kicker {
+		position: absolute;
+		top: -0.85rem;
+		left: 50%;
+		z-index: 2;
+		width: max-content;
+		padding: 0.35rem 0.8rem;
+		background: var(--et-mart-red);
+		box-shadow: 0.15rem 0.2rem 0 rgba(50, 30, 30, 0.2);
+		font-family: var(--et-font-sign);
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: #fff;
+		transform: translateX(-50%) rotate(-1.5deg);
+	}
+
+	/* 반대편 인쇄가 비쳐 보이는 영수증 글자 */
+	.et-memo-print {
+		display: block;
+		margin-bottom: 1.1rem;
+		font-family: var(--et-font-mono);
+		font-size: 0.58rem;
+		letter-spacing: 0.12em;
+		text-align: center;
+		color: rgba(40, 50, 70, 0.26);
+		transform: scaleX(-1);
+	}
+
+	.et-memo-lines {
+		display: flex;
+		flex-direction: column;
+		gap: 0.95rem;
+	}
+	.et-memo-line {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.2rem;
+	}
+	.et-memo-line:nth-child(odd) { transform: rotate(-1.1deg); }
+	.et-memo-line:nth-child(even) { transform: rotate(0.7deg) translateX(0.35rem); }
+	.et-memo-hand {
+		font-family: var(--et-font-hand);
+		font-size: clamp(1.3rem, 4.6vw, 1.55rem);
+		line-height: 1;
+		color: #2c3a8a;
+	}
+	.et-memo-line.is-sign .et-memo-hand { color: #a2232d; }
+	/* 영문 손글씨 아래에 다는 자막. 검은 바 대신 하늘색 형광펜 정도로만. */
+	.et-memo-tr {
+		padding: 0.08rem 0.4rem 0.12rem;
+		border-radius: 0.15rem;
+		background: #e2f2f9;
+		font-family: var(--et-font-subtitle);
+		font-size: 0.68rem;
+		font-weight: 500;
+		line-height: 1.4;
+		color: #3f4c68;
+	}
+
+	.et-fold-hint {
+		position: absolute;
+		right: 4.2rem;
+		bottom: 1rem;
+		font-family: var(--et-font-body);
+		font-size: 0.68rem;
+		font-weight: 700;
+		color: var(--et-mart-blue-deep);
+		animation: et-fold-nudge 1.6s ease-in-out infinite;
+	}
+	.et-memo-fold {
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		z-index: 3;
+		width: 4.8rem;
+		height: 4.8rem;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: #a9dcf0;
+		clip-path: polygon(100% 0, 100% 100%, 0 100%);
+		filter: drop-shadow(-0.2rem -0.2rem 0.16rem rgba(40, 50, 70, 0.2));
+		cursor: pointer;
+		transition: filter 0.2s, transform 0.2s;
+	}
+	.et-memo-fold:hover,
+	.et-memo-fold:focus-visible {
+		filter: drop-shadow(-0.35rem -0.35rem 0.25rem rgba(40, 50, 70, 0.3));
+		transform: translate(-0.12rem, -0.12rem);
+		outline: none;
+	}
+	.et-memo-fold span {
+		position: absolute;
+		right: 0.3rem;
+		bottom: 0.95rem;
+		font-family: var(--et-font-sign);
+		font-size: 0.58rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		color: var(--et-mart-blue-deep);
+		transform: rotate(-45deg);
+	}
+	@keyframes et-fold-nudge {
+		0%, 100% { transform: translateX(0); }
+		50% { transform: translateX(0.22rem); }
+	}
+
+	/* ===== 뒷면: 이선의 노크 실패 기록 ===== */
+	.et-memo-back {
+		transform: rotateY(180deg);
+	}
+	.et-memo-print-back {
+		position: absolute;
+		inset: 45% 1.4rem auto;
+		margin: 0;
+		font-size: 0.66rem;
+		line-height: 1.8;
+		color: rgba(40, 50, 70, 0.12);
+		transform: none;
+	}
+	.et-log-head {
+		align-self: flex-start;
+		padding: 0.24rem 0.55rem 0.22rem;
+		border-radius: 0.12rem;
+		background:
+			linear-gradient(180deg, rgba(255, 255, 255, 0.14), transparent 40%, rgba(0, 0, 0, 0.12)),
+			var(--et-tape, #1f3a6b);
+		box-shadow: 0.08rem 0.12rem 0 rgba(10, 20, 40, 0.3);
+		font-family: var(--et-font-dymo);
+		font-size: 0.66rem;
+		letter-spacing: 0.1em;
+		color: #f4f7fb;
+		text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.5);
+		transform: rotate(-1.5deg);
+	}
+	.et-log-meta {
+		margin: 0.8rem 0 1rem;
+		font-family: var(--et-font-neat);
+		font-size: 0.95rem;
+		font-weight: 700;
+		color: #44506b;
+	}
+	.et-log-list {
+		display: flex;
+		flex-direction: column;
+	}
+	.et-log-row {
+		display: grid;
+		grid-template-columns: 1.8rem 6.4rem minmax(0, 1fr);
+		align-items: baseline;
+		gap: 0.4rem;
+		padding: 0.62rem 0 0.5rem;
+		border-bottom: 1px solid rgba(60, 90, 140, 0.22);
+	}
+	.et-log-row b {
+		font-family: var(--et-font-mono);
+		font-size: 0.74rem;
+		color: #1f3a6b;
+	}
+	.et-log-beat {
+		font-size: 0.9rem;
+		letter-spacing: 0;
+		white-space: nowrap;
+		color: #1f3a6b;
+	}
+	.et-log-result {
+		font-family: var(--et-font-neat);
+		font-size: 1rem;
+		font-weight: 700;
+		line-height: 1.2;
+		color: #2b2b33;
+		text-decoration: line-through;
+		text-decoration-color: rgba(190, 40, 50, 0.55);
+	}
+	.et-log-row.is-open .et-log-result {
+		color: #a2232d;
+		text-decoration: none;
+	}
+	.et-log-note {
+		margin-top: 1.1rem;
+		font-family: var(--et-font-neat);
+		font-size: 0.95rem;
+		font-weight: 700;
+		line-height: 1.35;
+		color: #44506b;
+	}
+	.et-fold-hint-back { color: #44506b; }
+	.et-memo-fold-back { background: #1f3a6b; }
+	.et-memo-fold-back span { color: #fff; }
+
+	@media (max-width: 30rem) {
+		.et-flip-memo { height: 34rem; }
+		.et-memo-face { padding-inline: 1.1rem; }
+	}
+
+	/* ===== 경고 모달 (줄리안 페이지와 같은 틀) ===== */
+	.et-record-warning {
+		position: fixed;
+		inset: 0;
+		z-index: 999;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 1.25rem;
+		background: rgba(13, 18, 28, 0.72);
+		backdrop-filter: blur(4px);
+		opacity: 0;
+		transition: opacity 0.2s ease;
+	}
+	.et-record-warning[hidden] { display: none; }
+	.et-record-warning.is-open { opacity: 1; }
+	.et-record-warning-card {
+		position: relative;
+		width: min(100%, 24rem);
+		padding: 2.5rem 1.5rem 1.4rem;
+		border: 1px solid #c9d3df;
+		background: #fbfdff;
+		box-shadow: 0.65rem 0.8rem 0 rgba(0, 0, 0, 0.28);
+		color: #252c38;
+		text-align: center;
+		transform: translateY(0.55rem) rotate(-0.4deg) scale(0.98);
+		transition: transform 0.2s ease;
+	}
+	.et-record-warning.is-open .et-record-warning-card {
+		transform: translateY(0) rotate(-0.4deg) scale(1);
+	}
+	.et-record-warning-tape {
+		position: absolute;
+		top: -0.7rem;
+		left: 50%;
+		width: max-content;
+		padding: 0.4rem 0.85rem;
+		background: #1f3a6b;
+		box-shadow: 0.15rem 0.2rem 0 rgba(20, 30, 50, 0.25);
+		font-family: 'Archivo Black', sans-serif;
+		font-size: 0.66rem;
+		letter-spacing: 0.1em;
+		color: #fff;
+		transform: translateX(-50%) rotate(-1.5deg);
+	}
+	.et-record-warning-icon {
+		display: grid;
+		place-items: center;
+		width: 2.8rem;
+		height: 2.8rem;
+		margin: 0 auto 0.7rem;
+		border: 2px solid hsl(354, 70%, 44%);
+		border-radius: 50%;
+		font-size: 1.2rem;
+	}
+	.et-record-warning-code {
+		margin: 0 0 0.8rem;
+		font-family: var(--et-font-mono);
+		font-size: 0.62rem;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		color: hsl(354, 70%, 44%);
+	}
+	.et-record-warning-title {
+		margin: 0;
+		font-family: var(--et-font-body);
+		font-size: clamp(1.05rem, 4vw, 1.25rem);
+		font-weight: 900;
+		line-height: 1.45;
+		color: #172c4d;
+	}
+	.et-record-warning-message {
+		margin: 0.75rem 0 1.2rem;
+		font-family: var(--et-font-body);
+		font-size: 0.78rem;
+		line-height: 1.65;
+		color: #626978;
+	}
+	.et-record-warning-confirm {
+		display: block;
+		width: 100%;
+		margin: 0;
+		padding: 0.7rem 1rem;
+		border: 2px solid #12224a;
+		border-radius: 0.25rem;
+		background: #1f3a6b;
+		box-shadow: 0.18rem 0.22rem 0 #9fd6e8;
+		font-family: var(--et-font-sign);
+		font-size: 0.82rem;
+		font-weight: 700;
+		color: #fff;
+		cursor: pointer;
+	}
+	.et-record-warning-confirm:hover,
+	.et-record-warning-confirm:focus-visible {
+		background: #172e57;
+		outline: 3px solid rgba(159, 214, 232, 0.6);
+		outline-offset: 2px;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.et-flip-memo-inner,
+		.et-record-warning,
+		.et-record-warning-card { transition: none; }
+		.et-fold-hint { animation: none; }
+	}
+</style>

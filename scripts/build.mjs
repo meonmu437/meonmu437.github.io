@@ -29,6 +29,7 @@ const buildApps = [
 	{ dir: 'jude', outPath: 'jude' },
 	{ dir: 'willow', outPath: 'willow' },
 	{ dir: 'florian', outPath: 'florian' },
+	{ dir: 'ethan', outPath: 'ethan' },
 ];
 
 rmSync(dist, { recursive: true, force: true });

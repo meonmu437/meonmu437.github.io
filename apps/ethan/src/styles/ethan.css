@@ -1,0 +1,569 @@
+/*
+  이선 · RAINBOW VILLAGE HOLIDAY EDITION
+  - 줄리안 페이지(custom.css)의 뼈대와 반전 구조를 그대로 물려받고, 이 파일에서
+    색과 장식만 덮어쓴다. 같은 세계, 같은 마트, 다른 계절.
+  - 1막은 눈 내린 아침 톤: 차가운 흰 바탕, 앞치마 남색을 메인으로 고정하고
+    마트 직원 사진의 하늘색을 두 번째 색으로 쓴다. 크리스마스 빨강/초록은
+    리본, 전구, 라벨 강조처럼 작은 포인트에만.
+  - 시그니처 장치는 라벨기 테이프(.et-dymo). 이름표 발음 안내, 앞치마 차트,
+    인수인계 메모, 안전가옥 위험 지도가 전부 같은 테이프로 정리된다.
+  - 영수증 뒤집기 대신 거실 벽 노크(KnockReveal.astro)로 2막을 연다.
+*/
+
+:root {
+	--et-font-title: 'Mountains of Christmas', 'Noto Sans KR', cursive;
+	--et-font-hand: 'Nanum Pen Script', 'Gaegu', cursive;
+	--et-font-dymo: 'Archivo Black', 'Noto Sans KR', sans-serif;
+	/* 이선이 직접 쓴 메모: 반듯하고 또박또박한 글씨 */
+	--et-font-neat: 'Gowun Dodum', 'Noto Sans KR', sans-serif;
+
+	--et-mart-bg: hsl(204, 45%, 96%);
+	--et-mart-blue: hsl(224, 50%, 36%);
+	--et-mart-blue-deep: hsl(226, 56%, 22%);
+	--et-mart-ink: hsl(222, 30%, 15%);
+	--et-mart-ink-soft: hsl(220, 14%, 40%);
+	--et-mart-border: hsl(206, 26%, 80%);
+	--et-mart-yellow: hsl(195, 62%, 76%);
+	--et-mart-red: hsl(354, 68%, 45%);
+	--et-holly: hsl(146, 44%, 32%);
+	--et-tape: #1f3a6b;
+
+	--sl-color-accent: hsl(224, 60%, 62%);
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: hsl(206, 60%, 92%);
+	--sl-color-bg: hsl(204, 40%, 97%);
+	--sl-color-bg-nav: hsl(204, 36%, 98%);
+	--sl-color-bg-sidebar: hsl(204, 30%, 96%);
+}
+
+/* 밤(2막 공개 후)에는 남색이 묻히지 않도록 밝은 하늘색 계열로 */
+:root[data-theme='dark'] .et-act-mart {
+	--et-mart-bg: #121a27;
+	--et-mart-card: #1f2a3b;
+	--et-mart-blue: #9cc0ff;
+	--et-mart-blue-deep: #c7dbff;
+	--et-mart-border: #3f4d63;
+	--et-mart-yellow: #2f5a6b;
+	--et-mart-red: #ff8f9a;
+	--et-holly: #7fd09c;
+}
+
+.site-title span {
+	font-weight: 700;
+	font-size: 1.25em;
+}
+
+.et-act-mart :is(h2, h3, h4):not(:where(.not-content *)) {
+	font-weight: 700;
+	letter-spacing: 0.01em;
+}
+
+/* ============ 라벨기 테이프 ============ */
+
+.et-dymo {
+	display: inline-block;
+	width: max-content;
+	max-width: 100%;
+	padding: 0.22rem 0.5rem 0.2rem;
+	border-radius: 0.12rem;
+	background:
+		linear-gradient(180deg, rgba(255, 255, 255, 0.14), transparent 40%, rgba(0, 0, 0, 0.12)),
+		var(--et-tape);
+	box-shadow: 0.08rem 0.12rem 0 rgba(10, 20, 40, 0.3);
+	font-family: var(--et-font-dymo);
+	font-size: 0.62rem;
+	font-style: normal;
+	font-weight: 400;
+	line-height: 1.3;
+	letter-spacing: 0.1em;
+	color: #f4f7fb;
+	text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.22);
+	white-space: nowrap;
+}
+
+/* ============ 극장 마키 · 섹션 경계 ============ */
+
+.et-feature-presentation {
+	background: var(--et-mart-blue-deep);
+	box-shadow: inset 0 0.32rem 0 var(--et-mart-red), inset 0 -0.32rem 0 var(--et-mart-red);
+}
+.et-feature-presentation p span {
+	color: var(--et-mart-blue-deep);
+}
+:root[data-theme='dark'] .et-feature-presentation {
+	background: #182544;
+	box-shadow: inset 0 0.32rem 0 #6b2a33, inset 0 -0.32rem 0 #6b2a33;
+}
+:root[data-theme='dark'] .et-feature-presentation p span {
+	background: #263557;
+	color: #c7dbff;
+}
+
+/* 무지개 마스킹 테이프 대신, 섹션 경계마다 크리스마스 전구 한 줄을 늘어뜨린다.
+   전구 색은 무지개 순서 그대로라 같은 마을이라는 표시가 남는다. */
+.et-section.et-act-mart::before {
+	height: 1.2rem;
+	background:
+		radial-gradient(ellipse 0.32rem 0.46rem at 50% 70%, var(--et-bulb, #f58aa3) 0 92%, transparent 100%) 0 0 / 2.4rem 1.2rem repeat-x,
+		linear-gradient(transparent 0 0.28rem, #30483a 0.28rem 0.38rem, transparent 0.38rem) 0 0 / 100% 100% no-repeat;
+	box-shadow: none;
+	clip-path: none;
+	opacity: 1;
+	transform: translateY(-50%);
+	-webkit-mask: none;
+}
+.et-section.et-act-mart::after {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: var(--sl-content-pad-x);
+	right: var(--sl-content-pad-x);
+	height: 1.2rem;
+	background:
+		radial-gradient(ellipse 0.32rem 0.46rem at 50% 70%, #f2da70 0 92%, transparent 100%) 0.8rem 0 / 2.4rem 1.2rem repeat-x,
+		radial-gradient(ellipse 0.32rem 0.46rem at 50% 70%, #75b9df 0 92%, transparent 100%) 1.6rem 0 / 2.4rem 1.2rem repeat-x;
+	filter: drop-shadow(0 0 0.25rem rgba(255, 230, 150, 0.55));
+	transform: translateY(-50%);
+	pointer-events: none;
+}
+.et-section.et-act-mart::before {
+	--et-bulb: #f05a6c;
+	filter: drop-shadow(0 0 0.25rem rgba(255, 140, 150, 0.5));
+}
+@media (prefers-reduced-motion: no-preference) {
+	.et-section.et-act-mart::after { animation: et-twinkle 2.4s steps(2, jump-none) infinite; }
+}
+@keyframes et-twinkle {
+	50% { opacity: 0.45; }
+}
+
+/* ============ 히어로 ============ */
+
+.et-hero-photo-frame {
+	border-color: #ffffff;
+	background:
+		repeating-linear-gradient(135deg, #d9434b 0 0.7rem, #ffffff 0.7rem 1.4rem, #3f9a5e 1.4rem 2.1rem, #ffffff 2.1rem 2.8rem);
+	box-shadow:
+		0 0 0 0.22rem var(--et-mart-blue-deep),
+		0.65rem 0.8rem 0 var(--et-mart-yellow),
+		0 1.2rem 2.5rem rgba(30, 40, 70, 0.22);
+}
+
+/* 액자 위에 묶은 리본 */
+.et-hero-bow {
+	position: absolute;
+	z-index: 2;
+	top: -1.15rem;
+	left: 50%;
+	width: 4.6rem;
+	height: 2.4rem;
+	transform: translateX(-50%) rotate(2deg);
+	background:
+		radial-gradient(circle at 50% 50%, #a8222c 0 0.42rem, transparent 0.45rem),
+		radial-gradient(ellipse 1.3rem 0.85rem at 26% 45%, #d9434b 0 90%, transparent 100%),
+		radial-gradient(ellipse 1.3rem 0.85rem at 74% 45%, #d9434b 0 90%, transparent 100%);
+	filter: drop-shadow(0.12rem 0.16rem 0 var(--et-mart-blue-deep));
+}
+.et-hero-bow::before,
+.et-hero-bow::after {
+	content: '';
+	position: absolute;
+	top: 1.2rem;
+	width: 0.7rem;
+	height: 1.5rem;
+	background: #c1323b;
+	clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+}
+.et-hero-bow::before { left: 1.55rem; transform: rotate(14deg); }
+.et-hero-bow::after { right: 1.55rem; transform: rotate(-14deg); }
+
+.et-hero-badge {
+	gap: 0.2rem;
+	background: #ffffff;
+	border-color: var(--et-mart-blue-deep);
+	box-shadow: 0.22rem 0.25rem 0 var(--et-mart-red);
+}
+.et-hero-badge strong {
+	font-family: var(--et-font-dymo);
+	font-weight: 400;
+	font-size: 1.2rem;
+	letter-spacing: 0.18em;
+}
+.et-hero-badge .et-dymo {
+	font-size: 0.56rem;
+	transform: rotate(-2deg);
+}
+:root[data-theme='dark'] .et-hero-badge {
+	background: #1f2a3b;
+	border-color: #9cc0ff;
+}
+:root[data-theme='dark'] .et-hero-photo-frame {
+	border-color: #1f2a3b;
+	box-shadow: 0 0 0 0.22rem #9cc0ff, 0.65rem 0.8rem 0 #2f5a6b, 0 1.2rem 2.5rem rgba(0, 0, 0, 0.45);
+}
+
+.et-hero-name {
+	font-weight: 700;
+	font-size: clamp(2rem, 6vw, 3rem);
+	line-height: 1.15;
+}
+.et-hero-name span {
+	font-family: 'Noto Sans KR', sans-serif;
+	font-size: 0.62em;
+	font-weight: 900;
+	vertical-align: 0.12em;
+}
+
+.et-subtitle {
+	box-shadow: 0.28rem 0.34rem 0 var(--et-mart-yellow);
+}
+
+/* ============ 프로필 태그 ============ */
+
+.et-tag-grid li::before {
+	background: var(--et-mart-red);
+	border-color: transparent;
+}
+.et-tag-say s {
+	margin-right: 0.3rem;
+	text-decoration-color: var(--et-mart-red);
+	text-decoration-thickness: 2px;
+	color: var(--et-mart-ink-soft);
+}
+
+.et-rumor-cutouts > span { background: #e4f3fa; }
+.et-rumor-cutouts > strong { background: #ffc2c7; }
+.et-truth-collage span:first-child { background: #e4f3fa; }
+.et-truth-collage span:nth-child(2) { background: #9fd6e8; }
+.et-truth-collage span:nth-child(3) { background: #ffb3ba; }
+.et-truth-collage span:nth-child(4) { background: #bfe3c6; }
+
+/* ============ 좋아하는 것 (3개) ============ */
+
+.et-pin-grid-three {
+	grid-template-columns: repeat(3, 7.2rem);
+	gap: 1.6rem clamp(0.6rem, 3vw, 1.6rem);
+}
+.et-pin-grid-three li,
+.et-pin-grid-three li:nth-child(n) {
+	grid-column: auto;
+	width: 100%;
+}
+.et-pin-grid-three .et-pin-text { word-break: keep-all; }
+.et-pin-grid-three li:nth-child(1) .et-pin-badge { background: var(--et-mart-blue); }
+.et-pin-grid-three li:nth-child(2) .et-pin-badge { background: var(--et-mart-red); }
+.et-pin-grid-three li:nth-child(3) .et-pin-badge { background: #9fd6e8; }
+@media (max-width: 30rem) {
+	.et-pin-grid.et-pin-grid-three {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.1rem 0.5rem;
+	}
+	.et-pin-grid-three li { width: 100%; }
+}
+
+/* ============ 마을 · 마트 ============ */
+
+.et-place-list {
+	background: radial-gradient(circle at 16% 10%, rgba(159, 214, 232, 0.35), transparent 30%), var(--et-mart-card);
+}
+:root[data-theme='dark'] .et-place-list {
+	background: radial-gradient(circle at 16% 10%, rgba(47, 90, 107, 0.4), transparent 30%), #1b2433;
+}
+
+/* 앞치마 일곱 색 차트. 파랑은 선배 몫으로 막혀 있고, 남색에 이선 라벨. */
+.et-apron-chart {
+	max-width: 40rem;
+	margin: 2.4rem auto 2.6rem;
+	padding: 1.2rem clamp(0.8rem, 3vw, 1.4rem) 1.1rem;
+	border: 1.5px solid var(--et-mart-border);
+	border-radius: 0.8rem;
+	background: var(--et-mart-card);
+	box-shadow: 0.4rem 0.5rem 0 var(--et-mart-yellow);
+}
+.et-apron-title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.3rem 1rem;
+	margin: 0 0 1rem;
+	font-family: var(--et-font-sign);
+	font-size: 0.92rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	color: var(--et-mart-blue-deep) !important;
+}
+.et-apron-title small {
+	font-family: var(--et-font-body);
+	font-size: 0.72rem;
+	font-weight: 500;
+	letter-spacing: 0;
+	color: var(--et-mart-ink-soft);
+}
+.et-apron-chart ul {
+	display: grid;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+	gap: clamp(0.25rem, 1.2vw, 0.6rem);
+	margin: 0;
+	padding: 0 0 2rem;
+	list-style: none;
+}
+.et-apron-chart li {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.4rem;
+	margin: 0;
+}
+/* 앞치마 실루엣: 목끈 + 몸판 */
+.et-apron-chart li::before {
+	content: '';
+	display: block;
+	width: 100%;
+	max-width: 3.4rem;
+	aspect-ratio: 0.78;
+	background: var(--et-apron);
+	clip-path: polygon(30% 0, 70% 0, 70% 12%, 100% 26%, 100% 100%, 0 100%, 0 26%, 30% 12%);
+	filter: drop-shadow(0.08rem 0.12rem 0 rgba(20, 30, 50, 0.2));
+}
+.et-apron-chart li span {
+	font-family: var(--et-font-body);
+	font-size: 0.72rem;
+	font-weight: 700;
+	color: var(--et-mart-ink);
+}
+.et-apron-chart li.is-taken::before {
+	opacity: 0.45;
+}
+.et-apron-chart li.is-taken::after {
+	content: '';
+	position: absolute;
+	top: 18%;
+	left: 50%;
+	width: 120%;
+	max-width: 4rem;
+	height: 0.2rem;
+	background: var(--et-mart-red);
+	transform: translateX(-50%) rotate(-35deg);
+}
+.et-apron-chart li.is-mine span {
+	color: var(--et-mart-blue);
+}
+.et-apron-chart li .et-dymo {
+	position: absolute;
+	top: calc(100% + 0.2rem);
+	left: 50%;
+	font-size: 0.5rem;
+	transform: translateX(-50%) rotate(-3deg);
+}
+.et-apron-chart li.is-taken .et-dymo {
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), transparent 40%, rgba(0, 0, 0, 0.12)), #3b7fd0;
+	transform: translateX(-50%) rotate(3deg);
+}
+
+/* ============ 2막 ============ */
+
+/* 안전가옥 도면 아래, 이선이 써서 붙인 포스트잇 세 장 */
+.et-sticky-notes {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+	gap: 1.1rem 0.9rem;
+	padding: 0.4rem 0.9rem 1.3rem;
+}
+.et-sticky {
+	position: relative;
+	margin: 0 !important;
+	padding: 1.5rem 0.75rem 0.85rem;
+	background: #ffe98a;
+	box-shadow: 0.15rem 0.25rem 0.4rem rgba(0, 0, 0, 0.35);
+	font-family: var(--et-font-neat);
+	font-size: 0.8rem;
+	font-weight: 400;
+	line-height: 1.55;
+	color: #2c3550 !important;
+	word-break: keep-all;
+}
+.et-sticky:nth-child(1) { transform: rotate(-2deg); }
+.et-sticky:nth-child(2) { background: #bfe6f5; transform: rotate(1.4deg) translateY(0.3rem); }
+.et-sticky:nth-child(3) { background: #ffd0d4; transform: rotate(-0.8deg); }
+.et-sticky .et-dymo {
+	position: absolute;
+	top: -0.45rem;
+	left: 0.6rem;
+	font-size: 0.55rem;
+	transform: rotate(-2deg);
+}
+.et-sticky:nth-child(2) .et-dymo {
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), transparent 40%, rgba(0, 0, 0, 0.12)), #a3262f;
+}
+
+/* 아카데미 동기 카드와 같은 증명사진 배치 (shared/AgentClassmate.css의 et- 버전) */
+.et-file-card.et-classmate-card { display: grid; grid-template-columns: 8rem minmax(0, 1fr); align-items: start; gap: 1.3rem; }
+.et-classmate-card .et-classmate-photo { position: relative; width: 8rem; max-width: 100%; padding: 0.3rem; background: #eeeae0; box-shadow: 0.15rem 0.2rem 0.35rem #0005; transform: rotate(-1deg); }
+.et-classmate-card .et-classmate-photo img { display: block; width: 100%; height: auto; margin: 0; cursor: zoom-in; }
+.et-classmate-card .et-classmate-photo button { display: block; width: 100%; padding: 0; border: 0; background: transparent; }
+.et-classmate-card .et-classmate-copy { min-width: 0; }
+@media (max-width: 40rem) {
+	.et-file-card.et-classmate-card { grid-template-columns: 1fr; gap: 1.1rem; }
+	.et-classmate-card .et-classmate-photo { justify-self: center; width: 8.5rem; }
+}
+
+/* 팀장 카드와 선배 카드(사진 포함)를 한 줄씩 같은 폭으로 쌓는다 */
+.et-file-card-grid {
+	grid-template-columns: 1fr;
+}
+
+.et-classmate-card a.et-senior-link {
+	display: inline-block;
+	margin-top: 1rem;
+	padding: 0.55rem 0.85rem;
+	border: 1px solid #2f5fbf;
+	background: #3b7fd0;
+	box-shadow: 0 2px 0 #1d3f80;
+	font: 500 0.78rem/1.6 'Noto Sans KR', sans-serif;
+	color: #fff;
+	text-decoration: none;
+}
+.et-classmate-card a.et-senior-link:hover { background: #4a8ee0; }
+.et-classmate-card a.et-senior-link:focus-visible { outline: 2px solid #9fd6e8; outline-offset: 3px; }
+
+.et-title-card-rainbow {
+	background: repeating-linear-gradient(135deg, #d9434b 0 0.6rem, #f4f1ea 0.6rem 1.2rem, #3f9a5e 1.2rem 1.8rem, #f4f1ea 1.8rem 2.4rem);
+}
+.et-title-card-main {
+	font-size: clamp(1.5rem, 5.6vw, 2.6rem);
+	white-space: nowrap;
+}
+
+.et-outro-dialogue {
+	box-shadow: 0.28rem 0.34rem 0 #9cc0ff;
+}
+
+@media (max-width: 30rem) {
+	.et-apron-chart li span { font-size: 0.62rem; }
+	.et-apron-chart li .et-dymo { font-size: 0.42rem; letter-spacing: 0.04em; }
+}
+
+/* ============ 클로징 · 크리스마스 오너먼트 링크 ============
+   가랜드 줄에 매단 같은 모양의 볼 오너먼트 세 개. 끈 길이만 조금씩 다르고,
+   색은 각 채팅 서비스의 테마색(유니챗 핑크, 엘린 보라, 티팟 초록).
+   링크가 없는 동안은 .is-off로 채도를 낮춰 둔다. */
+.et-ornaments {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: flex-start;
+	gap: 0 clamp(1rem, 5vw, 2.4rem);
+	margin: 2rem 0 0;
+	padding-top: 0.2rem;
+}
+.et-ornaments::before {
+	content: '';
+	position: absolute;
+	top: -0.9rem;
+	left: 4%;
+	right: 4%;
+	height: 1.3rem;
+	border-bottom: 2px solid #5f8a66;
+	border-radius: 0 0 50% 50%;
+}
+.et-ornament {
+	--et-orn: #e0528f;
+	--et-len: 1.4rem;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	color: #fff !important;
+	text-decoration: none;
+	transform-origin: top center;
+}
+.et-ornament::before {
+	content: '';
+	width: 1px;
+	height: var(--et-len);
+	background: rgba(240, 236, 227, 0.6);
+}
+.et-ornament-body {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	margin-top: 0.55rem;
+	font-family: var(--et-font-body);
+	font-size: 0.95rem;
+	font-weight: 900;
+	line-height: 1;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+.et-ornament-body small {
+	display: block;
+	margin-top: 0.3rem;
+	font-family: var(--et-font-mono);
+	font-size: 0.42rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	opacity: 0.85;
+}
+/* 금속 캡 */
+.et-ornament-body::before {
+	content: '';
+	position: absolute;
+	top: -0.6rem;
+	left: 50%;
+	width: 1.15rem;
+	height: 0.72rem;
+	border-radius: 0.2rem 0.2rem 0.1rem 0.1rem;
+	background: repeating-linear-gradient(90deg, #f6dd8a 0 0.12rem, #c9a54a 0.12rem 0.24rem);
+	box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+	transform: translateX(-50%);
+}
+/* 몸체 모양은 ::after에 그려서 캡이 잘리지 않게 한다 */
+.et-ornament-body::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: var(--et-orn);
+}
+
+/* 셋 다 같은 띠 두른 동그란 볼, 색만 다르게 */
+.et-ornament-body { width: 6.2rem; height: 6.2rem; }
+.et-ornament-body::after {
+	border-radius: 50%;
+	background:
+		radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.6) 0 0.35rem, transparent 1.3rem),
+		linear-gradient(transparent 0 22%, rgba(255, 255, 255, 0.85) 22% 25%, transparent 25% 75%, rgba(255, 255, 255, 0.85) 75% 78%, transparent 78%),
+		repeating-linear-gradient(135deg, transparent 0 0.45rem, rgba(255, 255, 255, 0.14) 0.45rem 0.9rem),
+		var(--et-orn);
+	box-shadow: inset -0.5rem -0.6rem 1rem rgba(0, 0, 0, 0.3);
+}
+.et-ornament-univers { --et-orn: #e0528f; --et-len: 1.3rem; }
+.et-ornament-elyn { --et-orn: #7f62d1; --et-len: 2.4rem; }
+.et-ornament-teapot { --et-orn: #36a463; --et-len: 1.8rem; }
+
+.et-ornament.is-off {
+	cursor: default;
+	filter: saturate(0.45) brightness(0.82);
+	opacity: 0.8;
+}
+a.et-ornament:hover,
+a.et-ornament:focus-visible {
+	filter: brightness(1.12);
+	outline: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.et-ornament { animation: et-swing 3.6s ease-in-out infinite alternate; }
+	.et-ornament-elyn { animation-duration: 4.4s; animation-delay: -1.2s; }
+	.et-ornament-teapot { animation-duration: 3.2s; animation-delay: -2s; }
+}
+@keyframes et-swing {
+	from { transform: rotate(-3deg); }
+	to { transform: rotate(3deg); }
+}
