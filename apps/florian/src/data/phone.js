@@ -9,8 +9,8 @@ export const HOME = 'florian_nowak';
 
 // 바이오 링크. href가 없으면 비활성 상태로 그려진다.
 export const LINKS = [
-	{ key: 'univers', name: '유니챗' },
-	{ key: 'teapot', name: '티팟' },
+	{ key: 'univers', name: '유니챗', href: 'https://www.univers.chat/character/2476f79b-a9dc-4f2b-8412-cefbec480d48' },
+	{ key: 'teapot', name: '티팟', href: 'https://teapotchat.com/character/MntzsvKeMz59QOjyoGq4' },
 	{ key: 'elyn', name: '엘린', href: 'https://elyn.ai/characters/eb47af17-5227-40c5-8226-62f70504d818?ref=user_share&sid=bkxXuASI6-U9' },
 ];
 
