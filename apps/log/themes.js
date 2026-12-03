@@ -3,6 +3,7 @@ const cardThemes = {
  yuuki:{label:'8비트 RPG 챕터의 한 페이지',heading:'Galmuri,monospace'},
  minyul:{label:'도성야화의 한 장',heading:'"Shilla Culture",serif'},
  plain:{label:'무늬 없는 기본 카드',heading:'"Noto Sans KR",sans-serif'},
+ ethan:{label:'레인보우 빌리지 홀리데이 카드',heading:'"Mountains of Christmas",serif'},
  julian:{label:'무지개 테이프의 영화 자막 카드',heading:'Georgia,serif'},
  jude:{label:'벨윅 호텔 투숙객 리뷰',heading:'Georgia,serif'},
  florian:{label:'퀸스 뒷골목 벽의 스프레이 태그',heading:'"Black Han Sans",sans-serif'},
@@ -21,6 +22,7 @@ const darkAccents={julian:'#8bbcff',jude:'#d5b67b',seungmin:'#2dd280',willow:'#d
 function themePalette(p,mode){
  const dark=mode==='dark';
  if(p.theme.startsWith('yuuki'))return {...p,mode,paper:dark?'#182a28':'#f7f1df',ink:dark?'#dae1d3':'#3c514a',accent:dark?'#e4b1b7':'#9b5c6d',decoration:dark?'#a9bbb0':'#6c887b'};
+ if(p.theme==='ethan')return {...p,mode,paper:dark?'#121a27':'#f6fafc',ink:dark?'#dbe5f1':'#29364c',accent:dark?'#9baecb':'#1f3a6b',decoration:'#1f3a6b'};
  if(p.theme==='florian')return {...p,mode,paper:dark?'#16161e':'#f2f2ee',ink:dark?'#e6e5de':'#2c2d34',accent:dark?'#a3e635':'#c4166f',decoration:dark?'#ff3d9a':'#6ea315'};
  if(p.theme==='minyul')return {...p,mode,paper:dark?'#20251f':'#f7f2e6',ink:dark?'#ded9c8':'#34362f',accent:dark?'#ddbc79':'#8b622a',decoration:dark?'#8f9d80':'#a19f86'};
  if(p.theme==='plain'){
@@ -55,7 +57,7 @@ function paintDrip(ctx,x,y,len,w,color,sway=0,bulb=true){
 }
 function drawCardTheme(ctx,p,height,bodyTop,accent,showHeader=true){
  const w=1080,h=height;
- ctx.save();if(p.theme!=='julian'&&!(p.theme==='plain'&&p.shadow)){ctx.fillStyle=p.paper;ctx.fillRect(0,0,w,h);}
+ ctx.save();if(!['julian','ethan'].includes(p.theme)&&!(p.theme==='plain'&&p.shadow)){ctx.fillStyle=p.paper;ctx.fillRect(0,0,w,h);}
  const line=(x,y,x2,y2,color,width=1)=>{ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=width;ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.stroke();};
  const rect=(x,y,rw,rh,color)=>{ctx.fillStyle=color;ctx.fillRect(x,y,rw,rh);};
  const frame=(inset,color,width=1)=>{ctx.strokeStyle=color;ctx.lineWidth=width;ctx.strokeRect(inset,inset,w-inset*2,h-inset*2);};
@@ -121,10 +123,27 @@ function drawCardTheme(ctx,p,height,bodyTop,accent,showHeader=true){
    ctx.fillStyle=p.paper;ctx.beginPath();ctx.roundRect(20,20,1010,h-63,17);ctx.fill();
   }
   break;
+ case 'ethan':
  case 'julian':
   ctx.fillStyle=p.decoration;ctx.beginPath();ctx.roundRect(35,39,1010,h-63,17);ctx.fill();
   ctx.fillStyle=p.paper;ctx.beginPath();ctx.roundRect(20,20,1010,h-63,17);ctx.fill();
   if(p.mode==='light'){ctx.strokeStyle='#d3dce6';ctx.lineWidth=2;ctx.stroke();}
+  if(p.theme==='ethan'){
+   // Oversized vintage bulbs hang loosely over the title area.
+   const wireY=x=>27+34*Math.sin(Math.PI*(x-36)/976);
+   ctx.beginPath();ctx.moveTo(36,27);ctx.bezierCurveTo(300,73,760,73,1012,27);ctx.strokeStyle='#436653';ctx.lineWidth=3;ctx.stroke();
+   for(let i=0,x=63;x<1010;i++,x+=106){
+    const y=wireY(x),tilt=[-.28,.17,-.12,.25,-.18][i%5],length=[7,12,5,10][i%4];
+    const color=['#f07890','#efca62','#76b9da','#8fbd8f'][i%4];
+    ctx.save();ctx.translate(x,y);ctx.rotate(tilt);
+    line(0,0,0,length,'#436653',2.5);
+    ctx.fillStyle='#47614f';ctx.fillRect(-6,length,12,9);line(-5,length+3,5,length+3,'#72917a',1.5);
+    ctx.shadowColor=color;ctx.shadowBlur=13;ctx.fillStyle=color;
+    ctx.beginPath();ctx.moveTo(-8,length+9);ctx.bezierCurveTo(-14,length+19,-10,length+32,0,length+35);ctx.bezierCurveTo(10,length+32,14,length+19,8,length+9);ctx.closePath();ctx.fill();
+    ctx.shadowBlur=0;ctx.strokeStyle='#ffffffa6';ctx.lineWidth=2.5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-5,length+15);ctx.quadraticCurveTo(-8,length+20,-5,length+25);ctx.stroke();
+    ctx.restore();
+   }
+  }
   break;
  case 'jude':
   {
@@ -375,6 +394,15 @@ function drawCardDivider(ctx,p,bodyTop,accent){
   }
   ctx.drawImage(brush,83,bodyTop-56);
 
+ }else if(p.theme==='ethan'){
+  // The page's Christmas candy-stripe bar: red / cream / green / cream.
+  const y=bodyTop-29;ctx.save();ctx.beginPath();ctx.roundRect(90,y,900,13,3);ctx.clip();
+  rect(90,y,900,13,'#f4f1ea');
+  for(let x=70,i=0;x<1015;x+=22,i++){
+   if(i%2)continue;ctx.fillStyle=i%4===0?'#d9434b':'#3f9a5e';
+   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+11,y);ctx.lineTo(x+24,y+13);ctx.lineTo(x+13,y+13);ctx.closePath();ctx.fill();
+  }
+  line(90,y+2,990,y+2,'#ffffff44');line(90,y+12,990,y+12,'#1f3a6b22');ctx.restore();
  }else if(p.theme==='julian'){
   const rainbow=['#c86d76','#d99762','#e6c75c','#83a685','#719cb4','#ad8dac'];
   ctx.save();ctx.translate(90,bodyTop-29);ctx.rotate(-.004);

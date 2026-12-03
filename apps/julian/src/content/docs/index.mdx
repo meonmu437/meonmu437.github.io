@@ -12,6 +12,7 @@ import ReceiptReveal from '../../components/ReceiptReveal.astro';
 import martProfile from '../../assets/julian/mart-profile.webp';
 import fbiProfile from '../../assets/julian/fbi-profile.webp';
 import judeFbiProfile from '../../../../jude/src/assets/fbi-profile.webp';
+import ethanFbiProfile from '../../../../ethan/src/assets/ethan/fbi-profile.webp';
 import villageMap from '../../assets/julian/village-map.png';
 import martMap from '../../assets/julian/mart-map-v2.png';
 import safehouse from '../../assets/julian/safehouse.png';
@@ -265,10 +266,14 @@ Backroom은 줄리안이 소속된 FBI 소규모 현장팀의 비공식 별칭�
 		<p class="jl-file-card-role">43세 · Supervisory Special Agent</p>
 		<p class="jl-file-card-bio">Backroom의 팀장. 침착하고 무뚝뚝하며 작전과 팀원의 안전을 무엇보다 중요하게 생각한다. 줄리안의 실력은 높게 평가하지만 즉흥적인 판단과 능글맞은 태도 때문에 자주 골머리를 앓는다.</p>
 	</div>
-	<div class="jl-file-card" data-tab="Agent File">
+	<div class="jl-file-card jl-classmate-card jl-ethan-card" data-tab="Agent File">
+		<div class="jl-classmate-photo"><Image src={ethanFbiProfile} alt="이선 박 FBI 증명사진" widths={[160, 320, 480]} sizes="136px" data-full-src={ethanFbiProfile.src} /></div>
+		<div class="jl-classmate-copy">
 		<p class="jl-file-card-name">Ethan Park</p>
 		<p class="jl-file-card-role">26세 · Special Agent</p>
 		<p class="jl-file-card-bio">LA 출신 한국계 미국인, 줄리안의 후배 요원. 규정과 절차를 중요하게 생각하는 까칠한 완벽주의자. 겉으로는 줄리안을 “규정 안 지키는 인간”이라 평가하지만, 실제로는 그의 작전 기록을 찾아볼 만큼 동경하고 있다.</p>
+		<a class="jl-jude-checkin jl-ethan-visit" href="/ethan/" target="_blank" rel="noopener noreferrer">🧣 이선한테 맡기고 휴가가기 ↗</a>
+		</div>
 	</div>
 </div>
 

@@ -7,7 +7,7 @@
 <title>문장 카드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@400;600&family=Gowun+Batang:wght@400;700&family=Black+Han+Sans&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@400;600&family=Gowun+Batang:wght@400;700&family=Black+Han+Sans&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <style>
 .tool-stack{display:flex;flex:1 1 170px;min-width:0;flex-direction:column;gap:10px}.tool-stack>.tool-group{flex:0 0 auto}
@@ -65,7 +65,7 @@ main{max-width:1320px;width:min(1320px,100% - 36px)}
    <fieldset id="background-options" class="header-fields" hidden><legend>배경 수정</legend>
     <div class="row"><div><label for="background">배경색</label><span class="hex-color-control"><input id="background" type="color" value="#ffffff"><input id="background-hex" class="hex-color-value" type="text" value="#FFFFFF" aria-label="배경색 HEX 코드" placeholder="#000000" maxlength="7" spellcheck="false" autocomplete="off"></span></div><div><label for="shadow-color">그림자 색상</label><span class="hex-color-control"><input id="shadow-color" type="color" value="#315e95"><input id="shadow-color-hex" class="hex-color-value" type="text" value="#315E95" aria-label="그림자 색상 HEX 코드" placeholder="#000000" maxlength="7" spellcheck="false" autocomplete="off"></span><label class="indent-option"><input id="show-shadow" type="checkbox"> 그림자 사용</label></div></div>
     <label for="divider-style">구분선</label><select id="divider-style">
-     <option value="none">없음</option><option value="julian">무지개 마스킹 테이프</option><option value="jude">펀치 테이프</option><option value="florian">스케이트보드</option><option value="yuuki">도트 검 장식</option><option value="minyul">붓 먹선</option><option value="seungmin">코드 주석</option><option value="willow">기본 선</option><option value="1997">연필 선</option><option value="2004">윈도우 입체 선</option><option value="hanminwoo">슬레이트 선</option><option value="colorground">무지개 물결</option><option value="nighthighway">여행 경로</option><option value="anemoi">편지 장식</option><option value="yunhaesi-light">바다 물결</option><option value="yunhaesi-dark">별 장식</option>
+     <option value="none">없음</option><option value="julian">무지개 마스킹 테이프</option><option value="ethan">크리스마스 막대</option><option value="jude">펀치 테이프</option><option value="florian">스케이트보드</option><option value="yuuki">도트 검 장식</option><option value="minyul">붓 먹선</option><option value="seungmin">코드 주석</option><option value="willow">기본 선</option><option value="1997">연필 선</option><option value="2004">윈도우 입체 선</option><option value="hanminwoo">슬레이트 선</option><option value="colorground">무지개 물결</option><option value="nighthighway">여행 경로</option><option value="anemoi">편지 장식</option><option value="yunhaesi-light">바다 물결</option><option value="yunhaesi-dark">별 장식</option>
     </select>
    </fieldset>
    <fieldset class="header-fields"><legend>헤더 표시</legend>
@@ -111,6 +111,7 @@ colorIds.forEach(id=>{
 });
 const presets=[
  {description:"완벽한 위장 신분, 완벽하지 않은 진심",theme:'julian',name:'줄리안',title:'Julian Valenti',icon:'🕶️',accent:'#f5f4f0',paper:'#14151a',ink:'#b9bcc4'},
+ {description:'매뉴얼대로인 위장 신분, 매뉴얼에 없는 진심',theme:'ethan',name:'이선',title:'Ethan Park',icon:'🧣',accent:'#9cc0ff',paper:'#121a27',ink:'#dbe5f1'},
  {description:"숨기지 않는 정체, 숨겨둔 진심",theme:'jude',name:'주드',title:'Jude Holloway',icon:'🗝️',accent:'#d5b67b',paper:'#182321',ink:'#d8d6cc'},
  {description:"무심한듯 다정한 백엔드 프로그래머",theme:'seungmin',name:'유승민',title:'유승민',icon:'💻',accent:'#456957',paper:'#f5f6ef',ink:'#50564c'},
  {description:'규칙은 반만 지키는 퀸스의 스케이터 보이',theme:'florian',name:'플로리안',title:'Florian Nowak',icon:'🛹',accent:'#a3e635',paper:'#16161e',ink:'#e6e5de'},
@@ -215,6 +216,7 @@ async function generate(){
  const token=++generation;previewDirty=true;$('status').textContent='문장을 종이에 옮기는 중…';
  try{
   const font=$('font').value,size=(Number($('size').value)+(font==='SSRONET Handwritten'?3:0))*2;await Promise.all([document.fonts.load(`400 ${size}px "${font}"`,text),document.fonts.load('600 42px "Noto Serif KR"',$('card-title').value||selected.title),document.fonts.load('400 20px "Noto Sans KR"',selected.description+$('caption').value)]);
+  if(selected.theme==='ethan')await document.fonts.load('700 42px "Mountains of Christmas"',$('card-title').value||selected.title);
   if(selected.theme==='yuuki')await Promise.all([document.fonts.load('400 42px Galmuri',$('card-title').value||selected.title),document.fonts.load('400 22px Galmuri','MAIN QUEST'),document.fonts.load('400 18px "Noto Sans KR"','まだ、渡せない想い')]);
   if(selected.theme==='florian')await document.fonts.load('400 42px "Black Han Sans"',$('card-title').value||selected.title);
   if(selected.theme==='minyul')await Promise.all([document.fonts.load('400 42px "Shilla Culture"',$('card-title').value||selected.title),document.fonts.load('400 47px "Intro Calligraphy"','都城夜話')]);
@@ -224,16 +226,16 @@ async function generate(){
    if(char==='\n'){sourceIndex++;lines.push([]);x=indent;continue;}const charWidth=ctx.measureText(char).width;if(x+charWidth>width&&lines.at(-1).length){lines.push([]);x=0;}const override=manualRanges.findLast(range=>sourceIndex<range.end&&sourceIndex+char.length>range.start);lines.at(-1).push({char,x,charWidth,start:sourceIndex,end:sourceIndex+char.length,dialogue:override?.dialogue!=null?override.dialogue:part.dialogue});sourceIndex+=char.length;x+=charWidth;
   }}
   const headerWidth=width;
-  const headingFont=(selected.theme==='minyul'||selected.theme==='florian'?'400':'600')+' 42px '+cardThemes[selected.theme].heading;ctx.font=headingFont;const titleLines=$('show-name').checked?fitLines(ctx,$('card-title').value.trim()||selected.title,headerWidth):[];ctx.font='400 24px "Noto Sans KR"';const captionLines=$('show-memo').checked?fitLines(ctx,$('caption').value.trim(),headerWidth):[];
+  const headingFont=(selected.theme==='ethan'?'700':selected.theme==='minyul'||selected.theme==='florian'?'400':'600')+' 42px '+cardThemes[selected.theme].heading;ctx.font=headingFont;const titleLines=$('show-name').checked?fitLines(ctx,$('card-title').value.trim()||selected.title,headerWidth):[];ctx.font='400 24px "Noto Sans KR"';const captionLines=$('show-memo').checked?fitLines(ctx,$('caption').value.trim(),headerWidth):[];
   const showDesign=$('show-design').checked;
-  const fixedHeaderTop={'2004':134,seungmin:112,...(showDesign?{nighthighway:158,minyul:188,yuuki:108}:{})}[selected.theme];
+  const fixedHeaderTop={'2004':134,seungmin:112,ethan:showDesign?76:112,...(showDesign?{nighthighway:158,minyul:188,yuuki:108}:{})}[selected.theme];
   ctx.font='400 20px "Noto Sans KR"';const introLines=showDesign?fitLines(ctx,selected.description,headerWidth):[],introTop=fixedHeaderTop||(showDesign?({jude:164,willow:143}[selected.theme]||76):76),titleTop=introTop+(introLines.length?introLines.length*32+22:0),captionTop=titleTop+titleLines.length*58+(titleLines.length&&captionLines.length?8:0),hasHeader=!!(introLines.length||titleLines.length||captionLines.length);
-  const fixedBodyTop={'2004':160,seungmin:145,hanminwoo:120}[selected.theme];
+  const fixedBodyTop={'2004':160,seungmin:145,hanminwoo:120,ethan:136}[selected.theme];
   const bodyTop=(hasHeader?captionTop+captionLines.length*38+40:(fixedBodyTop||(showDesign?({willow:170,jude:180}[selected.theme]||80):80)))+24+(selected.theme==='florian'&&showDesign?18:0),height=Math.max(500,Math.ceil(bodyTop+lines.length*lineHeight+80));
   if(height>24000)throw new Error('카드가 너무 길어요. 텍스트를 나눠서 만들어 주세요.');canvas.height=height;ctx=canvas.getContext('2d');
   const palette=currentPalette();drawCardTheme(ctx,{...palette,headerTitleTop:titleTop},height,bodyTop-24,$('dialogue').value,showDesign);
-  const subtitle=selected.theme==='julian'||selected.theme==='yuuki',headerX=margin;ctx.textBaseline='top';ctx.textAlign=subtitle?'center':'left';ctx.fillStyle=subtitle?palette.ink:$('dialogue').value;ctx.font='400 20px "Noto Sans KR"';introLines.forEach((line,i)=>ctx.fillText(line,subtitle?540:headerX,introTop+i*32));
-  ctx.fillStyle=subtitle&&selected.theme!=='yuuki'?palette.decoration:$('dialogue').value;ctx.font=headingFont;if(selected.theme==='florian'){const fill=ctx.fillStyle;ctx.fillStyle=palette.decoration;titleLines.forEach((line,i)=>ctx.fillText(line,headerX+3,titleTop+i*58+3));ctx.fillStyle=fill;}titleLines.forEach((line,i)=>ctx.fillText(line,subtitle?540:headerX,titleTop+i*58));if(selected.theme==='florian')paintDrips(ctx,titleLines,headerX,titleTop,ctx.fillStyle);ctx.fillStyle=$('narration').value;ctx.font='400 24px "Noto Sans KR"';captionLines.forEach((line,i)=>ctx.fillText(line,subtitle?540:headerX,captionTop+i*38));
+  const subtitle=selected.theme==='julian'||selected.theme==='ethan'||selected.theme==='yuuki',headerX=margin;ctx.textBaseline='top';ctx.textAlign=subtitle?'center':'left';ctx.fillStyle=subtitle?palette.ink:$('dialogue').value;ctx.font='400 20px "Noto Sans KR"';introLines.forEach((line,i)=>ctx.fillText(line,subtitle?540:headerX,introTop+i*32));
+  ctx.fillStyle=subtitle&&!['yuuki','ethan'].includes(selected.theme)?palette.decoration:$('dialogue').value;ctx.font=headingFont;if(selected.theme==='florian'){const fill=ctx.fillStyle;ctx.fillStyle=palette.decoration;titleLines.forEach((line,i)=>ctx.fillText(line,headerX+3,titleTop+i*58+3));ctx.fillStyle=fill;}titleLines.forEach((line,i)=>ctx.fillText(line,subtitle?540:headerX,titleTop+i*58));if(selected.theme==='florian')paintDrips(ctx,titleLines,headerX,titleTop,ctx.fillStyle);ctx.fillStyle=$('narration').value;ctx.font='400 24px "Noto Sans KR"';captionLines.forEach((line,i)=>ctx.fillText(line,subtitle?540:headerX,captionTop+i*38));
   ctx.textAlign='left';ctx.font=`400 ${size}px "${font}"`;
   lines.forEach((line,i)=>{
    const top=bodyTop+i*lineHeight;

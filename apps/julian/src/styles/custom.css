@@ -2356,3 +2356,8 @@ html.jl-sidebar-expanded .sidebar-pane {
 		font-size: clamp(1.6rem, 11vw, 2.3rem);
 	}
 }
+
+/* Stack Backroom records; the portrait keeps the classmate card layout. */
+#sec-backroom .jl-file-card-grid{grid-template-columns:minmax(0,1fr)}
+.jl-ethan-card a.jl-ethan-visit{background:#c7d8e7;border-color:#849bb4;color:#20395f;box-shadow:0 2px 0 #667c95}
+.jl-ethan-card a.jl-ethan-visit:hover{background:#dce7ef}
