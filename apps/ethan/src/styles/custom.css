@@ -1,3 +1,4 @@
+:root { --et-shadow-navy: #1f3a6b; }
 /* 아카데미 동기 카드 공통 배치는 ethan.css에 et- 접두어로 옮겨 두었다. */
 
 /*
@@ -616,8 +617,8 @@ html.et-sidebar-expanded .sidebar-pane {
 	background:
 		repeating-linear-gradient(135deg, #ff7f9d 0 0.7rem, #ffd950 0.7rem 1.4rem, #62cfa0 1.4rem 2.1rem, #66b9ef 2.1rem 2.8rem);
 	box-shadow:
-		0 0 0 0.22rem var(--et-mart-blue-deep),
-		0.65rem 0.8rem 0 var(--et-mart-yellow),
+		0 0 0 0.22rem var(--et-shadow-navy),
+		0.65rem 0.8rem 0 #722f45,
 		0 1.2rem 2.5rem rgba(30, 40, 70, 0.22);
 	transform: rotate(-1.2deg);
 	isolation: isolate;
@@ -629,7 +630,7 @@ html.et-sidebar-expanded .sidebar-pane {
 	height: auto;
 	border: 0.28rem solid #fffdf5;
 	border-radius: 0.72rem;
-	box-shadow: 0 0 0 0.15rem var(--et-mart-blue-deep);
+	box-shadow: 0 0 0 0.15rem var(--et-shadow-navy);
 	cursor: zoom-in;
 }
 
@@ -654,7 +655,7 @@ html.et-sidebar-expanded .sidebar-pane {
 	font-size: 1.9rem;
 	line-height: 1;
 	-webkit-text-stroke: 0.12rem var(--et-mart-red);
-	filter: drop-shadow(0.14rem 0.18rem 0 var(--et-mart-blue-deep));
+	filter: drop-shadow(0.14rem 0.18rem 0 var(--et-shadow-navy));
 }
 
 .et-hero-stars span:nth-child(2) {
@@ -678,7 +679,7 @@ html.et-sidebar-expanded .sidebar-pane {
 	background: #fff9da;
 	border: 0.17rem solid var(--et-mart-red);
 	border-radius: 0.55rem;
-	box-shadow: 0.22rem 0.25rem 0 var(--et-mart-blue-deep);
+	box-shadow: 0.22rem 0.25rem 0 var(--et-shadow-navy);
 	color: var(--et-mart-ink);
 	text-align: center;
 	line-height: 1;
@@ -743,7 +744,7 @@ html.et-sidebar-expanded .sidebar-pane {
 	padding: 0.9rem 1.2rem;
 	background: #14151a;
 	border-radius: 0.5rem;
-	box-shadow: 0.28rem 0.34rem 0 var(--et-mart-blue);
+	box-shadow: 0.28rem 0.34rem 0 #1f3a6b;
 }
 
 .et-hero-copy .et-subtitle {
@@ -1417,7 +1418,7 @@ html.et-sidebar-expanded .sidebar-pane {
 	padding: 1.5rem 1.35rem 1.25rem;
 	border: 1.5px solid #d6b947;
 	background: #fff2a8;
-	box-shadow: 0.42rem 0.5rem 0 #75b9df;
+	box-shadow: 0.42rem 0.5rem 0 #1f3a6b;
 	text-align: left;
 	transform: rotate(0.35deg);
 }
@@ -1511,7 +1512,7 @@ html.et-sidebar-expanded .sidebar-pane {
 	padding: 0.9rem 1.2rem;
 	background: #14151a;
 	border-radius: 0.5rem;
-	box-shadow: 0.28rem 0.34rem 0 var(--et-mart-blue);
+	box-shadow: 0.28rem 0.34rem 0 var(--et-shadow-navy);
 	text-align: center;
 }
 
@@ -1536,7 +1537,7 @@ html.et-sidebar-expanded .sidebar-pane {
 :root[data-theme='dark'] .et-pos-beat { color: #8bbcff; }
 :root[data-theme='dark'] .et-pos-beat + .et-pos-beat { color: #ff98ac; }
 :root[data-theme='dark'] .et-pos-pause i { background: #b9c3d2; }
-:root[data-theme='dark'] .et-pos-dialogue { box-shadow: 0.28rem 0.34rem 0 #8bbcff; }
+:root[data-theme='dark'] .et-pos-dialogue { box-shadow: 0.28rem 0.34rem 0 #1f3a6b; }
 
 .et-classified-content {
 	margin: 0;
@@ -1580,14 +1581,14 @@ html.et-sidebar-expanded .sidebar-pane {
 :root[data-theme='dark'] .et-hero-badge strong { color: #bbd6ff; }
 :root[data-theme='dark'] .et-hero-photo-frame {
 	border-color: #302d29;
-	box-shadow: 0 0 0 0.22rem #8bbcff, 0.65rem 0.8rem 0 #74602d, 0 1.2rem 2.5rem rgba(0, 0, 0, 0.45);
+	box-shadow: 0 0 0 0.22rem #1f3a6b, 0.65rem 0.8rem 0 #722f45, 0 1.2rem 2.5rem rgba(0, 0, 0, 0.45);
 }
-:root[data-theme='dark'] :is(.et-tag-grid li, .et-hero-photo-frame, .et-full-img) {
+:root[data-theme='dark'] :is(.et-tag-grid li, .et-full-img) {
 	box-shadow: 0 0.6rem 1.4rem rgba(0, 0, 0, 0.4);
 }
 :root[data-theme='dark'] .et-subtitle {
 	background: #0c1018;
-	box-shadow: 0.28rem 0.34rem 0 #8bbcff, inset 0 0 0 1px #354052;
+	box-shadow: 0.28rem 0.34rem 0 #1f3a6b, inset 0 0 0 1px #354052;
 }
 :root[data-theme='dark'] .et-aside-note {
 	color: var(--et-mart-ink) !important;
@@ -1644,7 +1645,7 @@ html.et-sidebar-expanded .sidebar-pane {
 :root[data-theme='dark'] .et-manager-note {
 	border-color: #695a31;
 	background: #3f3a27;
-	box-shadow: 0.42rem 0.5rem 0 #294858;
+	box-shadow: 0.42rem 0.5rem 0 #1f3a6b;
 }
 :root[data-theme='dark'] .et-manager-note-name { color: #b9d6ff !important; }
 :root[data-theme='dark'] .et-manager-note-meta { color: #ff9caf !important; }
@@ -2068,7 +2069,7 @@ html.et-sidebar-expanded .sidebar-pane {
 .et-outro-dialogue {
 	width: min(100%, 29rem);
 	margin: 0 auto 1.7rem;
-	box-shadow: 0.28rem 0.34rem 0 #8bbcff;
+	box-shadow: 0.28rem 0.34rem 0 #1f3a6b;
 }
 
 .et-outro-links {

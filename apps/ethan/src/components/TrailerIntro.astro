@@ -7,17 +7,18 @@
 // prefers-reduced-motion: reduce에서는 애니메이션 없이 전체 대사를
 // 그대로 세로로 쌓아 보여준다(정보 손실 없음).
 const beats: { en: string; ko: string; size: 'sm' | 'lg' }[] = [
-	{ en: 'Rainbow Village, Virginia.', ko: '미국 버지니아 주, 레인보우 빌리지.', size: 'sm' },
-	{ en: 'Another perfectly ordinary December.', ko: '오늘도, 별일은 없다.', size: 'sm' },
-	{ en: 'Every roof has a string of lights.', ko: '집집마다 지붕 끝에 전구가 매달렸고,', size: 'sm' },
-	{ en: 'The tree lighting rehearsal is in full swing.', ko: '잔디 광장에서는 트리 점등식 리허설이 한창이며,', size: 'sm' },
-	{ en: 'A rumor about Jules’s cousin started at the Bluebell Diner.', ko: '블루벨 다이너에서는 ‘줄스의 사촌’에 대한 소문이 시작되었다.', size: 'sm' },
-	{ en: 'A stranger in perfect creases stands at Checkout Six.', ko: '6번 계산대에는 다림질 자국이 칼같이 선 낯선 청년이 서 있다.', size: 'sm' },
-	{ en: 'And somewhere in that ordinary holiday...', ko: '그리고 그 모든 평범한 연말 어딘가에,', size: 'sm' },
-	{ en: 'Someone is lying. Very transparently.', ko: '누군가는, 아주 투명하게 거짓말을 하고 있다.', size: 'lg' },
+ { en: 'Another ordinary day in Rainbow Village, Virginia.', ko: '미국 버지니아 주, 레인보우 빌리지는 오늘도 별일이 없다.', size: 'sm' },
+ { en: 'Overnight snow has blanketed the rooftops in white.', ko: '밤새 내린 눈이 지붕을 하얗게 덮었고,', size: 'sm' },
+ { en: 'Lights along the eaves twinkle through the snow.', ko: '처마 끝 전구들은 눈 속에서 반짝이며,', size: 'sm' },
+ { en: 'With heavy snow in the forecast, Rainbow Mart is running out of milk and bread.', ko: '폭설 예보에 레인보우 마트의 우유와 빵이 동나고 있다.', size: 'sm' },
+ { en: 'Rumors of Jules’s cousin have started at the Bluebell Diner,', ko: "블루벨 다이너에서는 '줄스의 사촌'에 대한 소문이 시작되었고,", size: 'sm' },
+ { en: 'and a stranger in a sharply pressed uniform stands at Checkout Six.', ko: '6번 계산대에는 다림질 자국이 칼같이 선 낯선 청년이 서 있다.', size: 'sm' },
+ { en: 'And somewhere in that perfectly ordinary holiday season,', ko: '그리고 그 모든 평범한 연말 어딘가에,', size: 'sm' },
+ { en: 'Someone is lying. Very transparently.', ko: '누군가는 아주 투명하게 거짓말을 하고 있다.', size: 'lg' },
 ];
-const stamp = { en: 'An Undercover Holiday Romance', ko: '본격 언더커버 로맨틱 홀리데이', noteEn: 'Comedy at your discretion', noteKo: '코미디는 각자 재량' };
+const stamp = { en: 'An Undercover Holiday Romance', ko: '본격 언더커버 홀리데이 로맨스', noteEn: 'Comedy at your discretion', noteKo: '이번에도, 코미디는 각자 재량' };
 const BEAT_DURATION = 1.6;
+const WARNING_DURATION = 2.8;
 ---
 
 <div class="et-trailer">
@@ -28,6 +29,15 @@ const BEAT_DURATION = 1.6;
 		<div class="et-tv-bezel">
 			<div class="et-tv-screen">
 				<div class="et-trailer-stage" aria-hidden="true">
+     <div class="et-weather-bulletin">
+      <div class="et-weather-ticker"><b>WEATHER ALERT</b><div class="et-weather-crawl"><div class="et-weather-crawl-track">{[0,1].map(() => <span>HEAVY SNOW ADVISORY · RAINBOW VILLAGE, VIRGINIA · HEAVY SNOW EXPECTED — USE CAUTION WHEN TRAVELING · </span>)}</div></div></div>
+      <div class="et-weather-content">
+      <span class="et-weather-snow" aria-hidden="true">❄</span>
+      <strong>폭설주의보</strong>
+      <span class="et-weather-en">HEAVY SNOW ADVISORY</span>
+      <p>버지니아 · 레인보우 빌리지</p>
+      </div>
+     </div>
 					{
 						beats.map((beat, i) => (
 							<p class={`et-trailer-beat et-trailer-beat-${beat.size}`} style={`--et-i: ${i}`}>
@@ -48,6 +58,7 @@ const BEAT_DURATION = 1.6;
 				</div>
 
 				<div class="et-trailer-static">
+     <p class="et-weather-static">속보 · 폭설주의보 — 버지니아, 레인보우 빌리지</p>
 					{beats.map((beat) => <p><span class="et-trailer-en" aria-label={beat.en}>{beat.en.split(' ').map((word) => <span class="et-collage-word" aria-hidden="true">{word}</span>)}</span><span class="et-trailer-ko">{beat.ko}</span></p>)}
 					<p class="et-trailer-static-stamp"><span class="et-trailer-en" aria-label={stamp.en}>{stamp.en.split(' ').map((word) => <span class="et-collage-word" aria-hidden="true">{word}</span>)}</span><span class="et-trailer-ko">{stamp.ko}</span><small class="et-trailer-note"><span>{stamp.noteEn}</span><span>{stamp.noteKo}</span></small></p>
 				</div>
@@ -62,7 +73,7 @@ const BEAT_DURATION = 1.6;
 	</div>
 </div>
 
-<style define:vars={{ beatDuration: `${BEAT_DURATION}s` }}>
+<style define:vars={{ beatDuration: `${BEAT_DURATION}s`, warningDuration: `${WARNING_DURATION}s` }}>
 	.et-trailer {
 		position: relative;
 		isolation: isolate;
@@ -458,6 +469,25 @@ const BEAT_DURATION = 1.6;
 		font-weight: 700;
 	}
 
+ .et-weather-bulletin{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr);margin:0;text-align:center;color:#f6f3e9;background:#193452;font-family:'Noto Sans KR',sans-serif;animation:et-weather-out var(--warningDuration) linear both;pointer-events:none}
+ .et-weather-ticker{position:relative;min-width:0;margin:0;display:flex;align-items:stretch;background:#f1d96e;color:#192b3e;font:700 clamp(.55rem,1.6vw,.75rem)/1.4 'Courier Prime',monospace;letter-spacing:.06em;overflow:hidden}
+ .et-weather-ticker>b{position:relative;z-index:1;display:flex;align-items:center;flex-shrink:0;margin:0;padding:.45rem .65rem;background:#ba3546;color:#fff7e8;font-family:'Archivo Black',sans-serif;font-size:.85em;letter-spacing:.04em;border-right:2px solid #8d2837;border-bottom:2px solid #8d2837}
+ .et-weather-crawl{border-bottom:2px solid #b99d4a;margin:0;display:flex;align-items:center;min-width:0;flex:1;overflow:hidden}
+ .et-weather-crawl-track{margin:0;display:flex;align-items:center;width:max-content;flex-shrink:0;animation:et-weather-crawl 18s linear infinite;will-change:transform}
+ .et-weather-crawl-track>span{display:block;flex-shrink:0;white-space:nowrap;padding:.45rem 1rem .45rem 0;margin:0}
+ @keyframes et-weather-crawl{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+ @media(prefers-reduced-motion:reduce){.et-weather-crawl-track{animation:none}}
+ .et-weather-content{min-height:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45rem;padding:1rem;line-height:1.35}
+ .et-weather-content>*{margin:0;max-width:100%}
+ .et-weather-content>strong{line-height:1.25;padding-left:.12em}
+ .et-weather-snow{font-size:clamp(1.8rem,5vw,3rem);line-height:1;color:#bbddea}
+ .et-weather-content>strong{font-size:clamp(1.8rem,5.5vw,3.1rem);font-weight:900;letter-spacing:.12em;text-shadow:2px 3px #0f2337}
+ .et-weather-en{font:700 clamp(.6rem,1.8vw,.85rem)/1.5 'Courier Prime',monospace;letter-spacing:.16em;color:#c4dbe9}
+ .et-weather-content>p{margin:.3rem 0 0;font-size:clamp(.65rem,2vw,.85rem);color:#e0e6e9}
+ .et-trailer-beat-lg{font-style:italic}
+ @keyframes et-weather-out{0%,87%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+ @media(prefers-reduced-motion:reduce){.et-weather-bulletin{animation:none}.et-weather-static{padding:.75rem;background:#193452;color:#f4f1ea;border-top:4px solid #ba3546}.et-trailer-static>p:nth-last-child(2){font-style:italic}}
+
 	.et-trailer-static {
 		display: none;
 	}
@@ -468,14 +498,14 @@ const BEAT_DURATION = 1.6;
 			animation-duration: var(--beatDuration);
 			animation-timing-function: ease-in-out;
 			animation-fill-mode: both;
-			animation-delay: calc(var(--et-i) * var(--beatDuration));
+			animation-delay: calc(var(--warningDuration) + var(--et-i) * var(--beatDuration));
 		}
 		.et-trailer-stamp {
 			animation-name: et-beat-settle;
 			animation-duration: calc(var(--beatDuration) * 1.15);
 			animation-timing-function: ease-out;
 			animation-fill-mode: both;
-			animation-delay: calc(var(--et-i) * var(--beatDuration));
+			animation-delay: calc(var(--warningDuration) + var(--et-i) * var(--beatDuration));
 		}
 	}
 

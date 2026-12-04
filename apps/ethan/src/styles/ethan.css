@@ -147,7 +147,7 @@
 		repeating-linear-gradient(135deg, #d9434b 0 0.7rem, #ffffff 0.7rem 1.4rem, #3f9a5e 1.4rem 2.1rem, #ffffff 2.1rem 2.8rem);
 	box-shadow:
 		0 0 0 0.22rem var(--et-mart-blue-deep),
-		0.65rem 0.8rem 0 var(--et-mart-yellow),
+		0.65rem 0.8rem 0 #722f45,
 		0 1.2rem 2.5rem rgba(30, 40, 70, 0.22);
 }
 
@@ -201,7 +201,7 @@
 }
 :root[data-theme='dark'] .et-hero-photo-frame {
 	border-color: #1f2a3b;
-	box-shadow: 0 0 0 0.22rem #9cc0ff, 0.65rem 0.8rem 0 #2f5a6b, 0 1.2rem 2.5rem rgba(0, 0, 0, 0.45);
+	box-shadow: 0 0 0 0.22rem #9cc0ff, 0.65rem 0.8rem 0 #722f45, 0 1.2rem 2.5rem rgba(0, 0, 0, 0.45);
 }
 
 .et-hero-name {
@@ -217,7 +217,7 @@
 }
 
 .et-subtitle {
-	box-shadow: 0.28rem 0.34rem 0 var(--et-mart-yellow);
+	box-shadow: 0.28rem 0.34rem 0 #1f3a6b;
 }
 
 /* ============ 프로필 태그 ============ */
@@ -233,7 +233,8 @@
 	color: var(--et-mart-ink-soft);
 }
 
-.et-rumor-cutouts > span { background: #e4f3fa; }
+.et-rumor-cutouts > span { background: #cce3ce; color: #214d3b; }
+:root[data-theme="dark"] .et-rumor-cutouts > span { background: #214d3b; color: #edf5e8; }
 .et-rumor-cutouts > strong { background: #ffc2c7; }
 .et-truth-collage span:first-child { background: #e4f3fa; }
 .et-truth-collage span:nth-child(2) { background: #9fd6e8; }
@@ -439,7 +440,7 @@
 }
 
 .et-outro-dialogue {
-	box-shadow: 0.28rem 0.34rem 0 #9cc0ff;
+	box-shadow: 0.28rem 0.34rem 0 #1f3a6b;
 }
 
 @media (max-width: 30rem) {
@@ -566,4 +567,12 @@ a.et-ornament:focus-visible {
 @keyframes et-swing {
 	from { transform: rotate(-3deg); }
 	to { transform: rotate(3deg); }
+}
+
+/* 마트 프로필의 자기소개 대사 */
+.et-hero-copy .et-subtitle {
+  box-shadow: 0.28rem 0.34rem 0 #214d3b;
+}
+:root[data-theme="dark"] .et-hero-copy .et-subtitle {
+  box-shadow: 0.28rem 0.34rem 0 #214d3b, inset 0 0 0 1px #354052;
 }
