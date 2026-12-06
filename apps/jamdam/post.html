@@ -3,255 +3,24 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#07080a" />
 <title>잡담 — meonmu437</title>
-<style>
-	:root {
-		--bg: #0b0d10;
-		--window: #12151a;
-		--titlebar: #1a1e24;
-		--border: #262b33;
-		--text: #d7dae0;
-		--muted: #7d8590;
-		--user: #5fd76d;
-		--path: #5b9dfa;
-		--dot-red: #ff5f57;
-		--dot-yellow: #febc2e;
-		--dot-green: #28c840;
-	}
-
-	* {
-		box-sizing: border-box;
-	}
-
-	html,
-	body {
-		margin: 0;
-		padding: 0;
-	}
-
-	body {
-		min-height: 100vh;
-		background: var(--bg);
-		padding: 2rem 1.25rem 4rem;
-		font-family: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
-		display: flex;
-		justify-content: center;
-	}
-
-	.terminal {
-		width: 100%;
-		max-width: 40rem;
-		border-radius: 0.75rem;
-		border: 1px solid var(--border);
-		background: var(--window);
-		box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.35);
-		overflow: hidden;
-	}
-
-	.titlebar {
-		display: flex;
-		align-items: center;
-		gap: 0.6rem;
-		padding: 0.65rem 0.9rem;
-		background: var(--titlebar);
-		border-bottom: 1px solid var(--border);
-	}
-
-	.dots {
-		display: flex;
-		gap: 0.45rem;
-	}
-
-	.dot {
-		width: 0.7rem;
-		height: 0.7rem;
-		border-radius: 50%;
-	}
-
-	.dot.red {
-		background: var(--dot-red);
-	}
-	.dot.yellow {
-		background: var(--dot-yellow);
-	}
-	.dot.green {
-		background: var(--dot-green);
-	}
-
-	.titlebar-label {
-		flex: 1;
-		text-align: center;
-		font-size: 0.78rem;
-		color: var(--muted);
-		margin-inline-end: 2.5rem;
-	}
-
-	.screen {
-		padding: 1.5rem 1.25rem 2rem;
-		font-size: 0.9rem;
-		line-height: 1.7;
-		color: var(--text);
-	}
-
-	.line {
-		word-break: break-word;
-	}
-
-	.prompt .user {
-		color: var(--user);
-		font-weight: 600;
-	}
-
-	.prompt .sep {
-		color: var(--muted);
-	}
-
-	.prompt .path {
-		color: var(--path);
-		font-weight: 600;
-	}
-
-	.prompt-path-link {
-		text-decoration: none;
-		cursor: pointer;
-	}
-
-	.prompt-path-link:hover .path {
-		text-decoration: underline;
-	}
-
-	.back-link {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.35rem;
-		margin-top: 1.1rem;
-		color: var(--muted);
-		text-decoration: none;
-		font-size: 0.82rem;
-	}
-
-	.back-link:hover {
-		color: var(--path);
-	}
-
-	.back-link--bottom {
-		margin-top: 2rem;
-		padding-top: 1.25rem;
-		border-top: 1px dashed var(--border);
-	}
-
-	.post-title {
-		margin: 1.3rem 0 0.2rem;
-		font-size: 1.15rem;
-	}
-
-	.post-meta {
-		font-size: 0.78rem;
-		color: var(--muted);
-	}
-
-	.post-body {
-		margin-top: 1rem;
-		padding-top: 1rem;
-		border-top: 1px dashed var(--border);
-	}
-
-	.post-body img {
-		max-width: 100%;
-		border-radius: 0.4rem;
-	}
-
-	.post-body pre {
-		overflow-x: auto;
-		padding: 0.75rem;
-		background: color-mix(in srgb, var(--titlebar) 80%, transparent);
-		border-radius: 0.4rem;
-	}
-
-	.state-msg {
-		margin-top: 1.4rem;
-		color: var(--muted);
-		font-size: 0.85rem;
-	}
-
-	.anon-reactions {
-		margin-top: 1.4rem;
-		padding-top: 1.1rem;
-		border-top: 1px dashed var(--border);
-	}
-
-	.anon-reactions-row {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem;
-	}
-
-	.anon-reaction-btn {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.35rem;
-		padding: 0.3rem 0.6rem;
-		border-radius: 999px;
-		border: 1px solid var(--border);
-		background: color-mix(in srgb, var(--titlebar) 70%, transparent);
-		color: var(--text);
-		font-family: inherit;
-		font-size: 0.85rem;
-		cursor: pointer;
-	}
-
-	.anon-reaction-btn:hover {
-		border-color: var(--path);
-	}
-
-	.anon-reaction-btn.reacted {
-		border-color: var(--path);
-		background: color-mix(in srgb, var(--path) 18%, transparent);
-	}
-
-	.anon-reaction-btn:disabled {
-		cursor: default;
-		opacity: 0.85;
-	}
-
-	.anon-reaction-count {
-		font-size: 0.78rem;
-		color: var(--muted);
-		min-width: 0.9rem;
-		text-align: left;
-	}
-
-</style>
 <link rel="stylesheet" href="diary.css" />
 </head>
 <body class="post-detail">
-	<div class="terminal">
+	<nav class="topbar">
+		<a href="index.html" class="back-link">&larr; 크레딧으로</a>
+		<a href="../" class="back-link">대여점으로</a>
+	</nav>
 
-
-		<div class="titlebar">
-			<div class="dots">
-				<span class="dot red"></span>
-				<span class="dot yellow"></span>
-				<span class="dot green"></span>
-			</div>
-			<div class="titlebar-label">식당 알림판</div>
+	<article>
+		<div id="post-mount">
+			<p class="state-msg">불러오는 중...</p>
 		</div>
-		<div class="screen">
-			<div class="line prompt">
-				<a href="index.html" class="prompt-path-link"><span class="path" id="post-category">카테고리</span></a><span class="sep"> / </span>
-				<span id="post-command"></span>
-			</div>
+	</article>
 
-			<div id="post-mount">
-				<p class="state-msg">불러오는 중...</p>
-			</div>
+	<div id="anon-reactions" class="anon-reactions"></div>
 
-			<div id="anon-reactions"></div>
-
-
-			<a href="index.html" class="back-link back-link--bottom">&larr; 목록으로 돌아가기</a>
-		</div>
-	</div>
 
 	<script>
 		var REPO = 'meonmu437/meonmu437.github.io';
@@ -386,22 +155,17 @@
 				return;
 			}
 
-			document.getElementById('post-command').textContent = '기록 #' + id;
-
 			try {
 				var res = await fetch('data/posts/' + id + '.json');
 				if (!res.ok) throw new Error('HTTP ' + res.status);
 				var post = await res.json();
-				document.getElementById('post-category').textContent = post.category?.name || '미분류';
-
 				document.title = post.title + ' — 잡담';
 				mount.innerHTML =
-					'<h1 class="post-title">' +
-					escapeHtml(post.title) +
-					'</h1>' +
-					'<p class="post-meta">' +
-					formatDate(post.created_at) +
-					'</p>' +
+					'<header class="post-head">' +
+					'<p class="post-kicker"><a href="index.html">' + escapeHtml(post.category?.name || '미분류') + '</a> · No.' + post.number + '</p>' +
+					'<h1 class="post-title">' + escapeHtml(post.title) + '</h1>' +
+					'<p class="post-meta">' + formatDate(post.created_at) + '</p>' +
+					'</header>' +
 					'<div class="post-body">' +
 					(post.body_html || '<p>(내용 없음)</p>') +
 					'</div>';

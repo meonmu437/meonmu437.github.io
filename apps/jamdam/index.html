@@ -3,298 +3,31 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#07080a" />
 <title>잡담 — meonmu437</title>
-<style>
-	:root {
-		--bg: #0b0d10;
-		--window: #12151a;
-		--titlebar: #1a1e24;
-		--border: #262b33;
-		--text: #d7dae0;
-		--muted: #7d8590;
-		--user: #5fd76d;
-		--path: #5b9dfa;
-		--dot-red: #ff5f57;
-		--dot-yellow: #febc2e;
-		--dot-green: #28c840;
-	}
-
-	* {
-		box-sizing: border-box;
-	}
-
-	html,
-	body {
-		margin: 0;
-		padding: 0;
-	}
-
-	body {
-		min-height: 100vh;
-		background: var(--bg);
-		padding: 2rem 1.25rem 4rem;
-		font-family: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
-		display: flex;
-		justify-content: center;
-	}
-
-	.terminal {
-		width: 100%;
-		max-width: 40rem;
-		border-radius: 0.75rem;
-		border: 1px solid var(--border);
-		background: var(--window);
-		box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.35);
-		overflow: hidden;
-	}
-
-	.titlebar {
-		display: flex;
-		align-items: center;
-		gap: 0.6rem;
-		padding: 0.65rem 0.9rem;
-		background: var(--titlebar);
-		border-bottom: 1px solid var(--border);
-	}
-
-	.dots {
-		display: flex;
-		gap: 0.45rem;
-	}
-
-	.dot {
-		width: 0.7rem;
-		height: 0.7rem;
-		border-radius: 50%;
-	}
-
-	.dot.red {
-		background: var(--dot-red);
-	}
-	.dot.yellow {
-		background: var(--dot-yellow);
-	}
-	.dot.green {
-		background: var(--dot-green);
-	}
-
-	.titlebar-label {
-		flex: 1;
-		text-align: center;
-		font-size: 0.78rem;
-		color: var(--muted);
-		margin-inline-end: 2.5rem;
-	}
-
-	.screen {
-		padding: 1.5rem 1.25rem 2rem;
-		font-size: 0.9rem;
-		line-height: 1.7;
-		color: var(--text);
-	}
-
-	.line {
-		word-break: break-word;
-	}
-
-	.prompt .user {
-		color: var(--user);
-		font-weight: 600;
-	}
-
-	.prompt .sep {
-		color: var(--muted);
-	}
-
-	.prompt .path {
-		color: var(--path);
-		font-weight: 600;
-	}
-
-	.toolbar {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		margin-top: 1.1rem;
-	}
-
-	.back-link,
-	.new-post-link {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.35rem;
-		color: var(--muted);
-		text-decoration: none;
-		font-size: 0.82rem;
-	}
-
-	.new-post-link {
-		color: var(--path);
-		font-weight: 600;
-	}
-
-	.back-link:hover,
-	.new-post-link:hover {
-		text-decoration: underline;
-	}
-
-	.category-tabs {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.4rem;
-		margin-top: 1.1rem;
-	}
-
-	.category-tab {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.3rem;
-		padding: 0.3rem 0.7rem;
-		border-radius: 999px;
-		border: 1px solid var(--border);
-		background: transparent;
-		color: var(--muted);
-		font-family: inherit;
-		font-size: 0.78rem;
-		cursor: pointer;
-	}
-
-	.category-tab:hover {
-		border-color: var(--path);
-		color: var(--text);
-	}
-
-	.category-tab.is-active {
-		border-color: var(--path);
-		background: color-mix(in srgb, var(--path) 16%, transparent);
-		color: var(--text);
-		font-weight: 600;
-	}
-
-	.post-category {
-		color: var(--path);
-	}
-
-	#post-list {
-		margin-top: 1rem;
-		display: flex;
-		flex-direction: column;
-		gap: 0.15rem;
-	}
-
-	.post-row {
-		display: block;
-		padding: 0.7rem 0.15rem;
-		border-bottom: 1px dashed var(--border);
-		text-decoration: none;
-		color: var(--text);
-	}
-
-	.post-row:first-child {
-		border-top: 1px dashed var(--border);
-	}
-
-	.post-title {
-		display: block;
-		font-weight: 600;
-	}
-
-	.post-row:hover .post-title {
-		color: var(--path);
-		text-decoration: underline;
-	}
-
-	.post-meta {
-		display: block;
-		margin-top: 0.2rem;
-		font-size: 0.78rem;
-		color: var(--muted);
-	}
-
-	.post-row.is-pinned {
-		background: color-mix(in srgb, var(--path) 7%, transparent);
-	}
-
-	.pin-icon {
-		margin-inline-end: 0.3rem;
-	}
-
-	.state-msg {
-		margin-top: 1.4rem;
-		color: var(--muted);
-		font-size: 0.85rem;
-	}
-
-	.pagination {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: 0.9rem;
-		margin-top: 1.3rem;
-	}
-
-	.page-btn {
-		border: 1px solid var(--border);
-		background: transparent;
-		color: var(--text);
-		font-family: inherit;
-		font-size: 0.82rem;
-		padding: 0.3rem 0.7rem;
-		border-radius: 0.4rem;
-		cursor: pointer;
-	}
-
-	.page-btn:hover:not(:disabled) {
-		border-color: var(--path);
-		color: var(--path);
-	}
-
-	.page-btn:disabled {
-		opacity: 0.35;
-		cursor: default;
-	}
-
-	.page-status {
-		font-size: 0.8rem;
-		color: var(--muted);
-	}
-</style>
 <link rel="stylesheet" href="diary.css" />
 </head>
 <body class="post-index">
-	<div class="terminal">
+	<nav class="topbar">
+		<a href="../" class="back-link">&larr; 대여점으로</a>
+		<a
+			href="https://github.com/meonmu437/meonmu437.github.io/discussions/new?category=%EC%9E%A1%EB%8B%B4"
+			id="new-post-link"
+			class="new-post-link"
+			target="_blank"
+			rel="noopener noreferrer"
+		>+ 글 남기기</a>
+	</nav>
 
+	<header class="board-head">
+		<h1>잡담</h1>
+		<small class="image-notice">* 모든 이미지는 AI 생성 이미지입니다.</small>
+	</header>
 
-		<div class="titlebar">
-			<div class="dots">
-				<span class="dot red"></span>
-				<span class="dot yellow"></span>
-				<span class="dot green"></span>
-			</div>
-			<div class="titlebar-label">식당 알림판</div>
-		</div>
-		<div class="screen">
-			<div class="line prompt">
-				주인장이 그때그때 써 붙이는 이야기.
-				<small class="image-notice">* 모든 이미지는 AI 생성 이미지입니다.</small>
-			</div>
-			<div class="toolbar">
-				<a href="../" class="back-link">&larr; 차림표로 돌아가기</a>
-				<a
-					href="https://github.com/meonmu437/meonmu437.github.io/discussions/new?category=%EC%9E%A1%EB%8B%B4"
-					id="new-post-link"
-					class="new-post-link"
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					+ 알림 붙이기
-				</a>
-			</div>
-			<div id="category-tabs" class="category-tabs"></div>
-			<div id="post-list"></div>
-			<div id="pagination" class="pagination"></div>
-		</div>
-	</div>
+	<div id="category-tabs" class="category-tabs"></div>
+	<main id="post-list"></main>
+
+	<div id="pagination" class="pagination"></div>
 
 	<script>
 		var REPO = 'meonmu437/meonmu437.github.io';
@@ -305,55 +38,22 @@
 			return d.innerHTML;
 		}
 
-		function formatDate(iso) {
+		function monthDay(iso) {
 			var d = new Date(iso);
-			return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
-		}
-
-		// GitHub API가 카테고리 이모지를 콜론 코드(예: ":camera:")로 주기 때문에
-		// 화면에 실제 이모지로 보이도록 알려진 코드만 직접 변환한다.
-		var EMOJI_SHORTCODE_MAP = {
-			':camera:': '📷',
-			':computer:': '💻',
-			':mega:': '📣',
-			':speech_balloon:': '💬',
-			':star:': '⭐',
-			':pray:': '🙏',
-			':ballot_box:': '🗳️'
-		};
-
-		function categoryEmoji(shortcode, name) {
-			if (name === '내캐먹리뷰') return '✍️';
-			return EMOJI_SHORTCODE_MAP[shortcode] || '';
+			return String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
 		}
 
 		var activeCategorySlug = null; // null = 전체
-		var currentPage = 1;
-		var PAGE_SIZE = 8;
+		var allPosts = [];
 
 		function renderTabs(categories) {
 			var tabsEl = document.getElementById('category-tabs');
-			var allTab =
-				'<button type="button" class="category-tab' +
-				(activeCategorySlug === null ? ' is-active' : '') +
-				'" data-slug="">전체</button>';
-
-			var categoryTabs = categories
-				.map(function (c) {
-					return (
-						'<button type="button" class="category-tab' +
-						(activeCategorySlug === c.slug ? ' is-active' : '') +
-						'" data-slug="' +
-						escapeHtml(c.slug) +
-						'">' +
-						'<span class="laminated-emoji" aria-hidden="true">' + categoryEmoji(c.emoji, c.name) + '</span> ' +
-						escapeHtml(c.name) +
-						'</button>'
-					);
-				})
-				.join('');
-
-			tabsEl.innerHTML = allTab + categoryTabs;
+			tabsEl.innerHTML =
+				'<button type="button" class="category-tab' + (activeCategorySlug === null ? ' is-active' : '') + '" data-slug="">전체</button>' +
+				categories.map(function (c) {
+					return '<button type="button" class="category-tab' + (activeCategorySlug === c.slug ? ' is-active' : '') +
+						'" data-slug="' + escapeHtml(c.slug) + '">' + escapeHtml(c.name) + '</button>';
+				}).join('');
 
 			tabsEl.querySelectorAll('.category-tab').forEach(function (btn) {
 				btn.addEventListener('click', function () {
@@ -371,95 +71,48 @@
 			document.getElementById('new-post-link').href = 'https://github.com/' + REPO + '/discussions/new?category=' + encodeURIComponent(category ? category.slug : '잡담');
 		}
 
-		var allPosts = [];
+		function creditLine(p) {
+			return '<a class="credit-line" href="post.html?id=' + p.number + '">' +
+				'<span class="credit-left"><span class="credit-cat">' + escapeHtml(p.category.name) + '</span><span class="credit-date">' + monthDay(p.created_at) + '</span></span>' +
+				'<span class="credit-right">' + (p.pinned ? '<span class="pin">고정</span>' : '') + escapeHtml(p.title) + '</span>' +
+				'</a>';
+		}
+
+		var currentPage = 1;
+		var PAGE_SIZE = 7;
 
 		function renderList() {
 			var listEl = document.getElementById('post-list');
-			var paginationEl = document.getElementById('pagination');
 			var posts = activeCategorySlug
-				? allPosts.filter(function (p) {
-						return p.category.slug === activeCategorySlug;
-				  })
+				? allPosts.filter(function (p) { return p.category.slug === activeCategorySlug; })
 				: allPosts;
 
 			if (posts.length === 0) {
 				listEl.innerHTML = '<p class="state-msg">이 카테고리에는 아직 글이 없어요.</p>';
-				paginationEl.innerHTML = '';
+				renderPagination(1);
 				return;
 			}
 
 			var totalPages = Math.max(1, Math.ceil(posts.length / PAGE_SIZE));
 			if (currentPage > totalPages) currentPage = totalPages;
 			var start = (currentPage - 1) * PAGE_SIZE;
-			var pagePosts = posts.slice(start, start + PAGE_SIZE);
-
-			listEl.innerHTML = pagePosts
-				.map(function (p) {
-					var isPinned = !!p.pinned;
-					return (
-						'<a class="post-row' +
-						(isPinned ? ' is-pinned' : '') +
-						'" href="post.html?id=' +
-						p.number +
-						'">' +
-						'<span class="post-category-sticker">' +
-						'<span class="laminated-emoji" aria-hidden="true">' + (categoryEmoji(p.category.emoji, p.category.name) || '📌') + '</span> ' + escapeHtml(p.category.name) +
-						'</span>' +
-						'<span class="post-title">' +
-						(isPinned ? '<span class="pin-icon" aria-label="고정된 글">📌</span>' : '') +
-						escapeHtml(p.title) +
-						'</span>' +
-						'<span class="post-meta">' +
-						formatDate(p.created_at) +
-						'</span>' +
-						'</a>'
-					);
-				})
-				.join('');
-
+			listEl.innerHTML = posts.slice(start, start + PAGE_SIZE).map(creditLine).join('');
 			renderPagination(totalPages);
 		}
 
 		function renderPagination(totalPages) {
-			var paginationEl = document.getElementById('pagination');
-			if (totalPages <= 1) {
-				paginationEl.innerHTML = '';
-				return;
-			}
-
-			paginationEl.innerHTML =
-				'<button type="button" class="page-btn" id="page-prev"' +
-				(currentPage === 1 ? ' disabled' : '') +
-				'>‹ 이전</button>' +
-				'<span class="page-status">' +
-				currentPage +
-				' / ' +
-				totalPages +
-				'</span>' +
-				'<button type="button" class="page-btn" id="page-next"' +
-				(currentPage === totalPages ? ' disabled' : '') +
-				'>다음 ›</button>';
-
-			var prevBtn = document.getElementById('page-prev');
-			var nextBtn = document.getElementById('page-next');
-			if (prevBtn) {
-				prevBtn.addEventListener('click', function () {
-					if (currentPage > 1) {
-						currentPage -= 1;
-						renderList();
-						document.getElementById('post-list').scrollIntoView({ block: 'start' });
-					}
+			var el = document.getElementById('pagination');
+			if (totalPages <= 1) { el.innerHTML = ''; return; }
+			el.innerHTML =
+				'<button type="button" class="page-btn" data-step="-1"' + (currentPage === 1 ? ' disabled' : '') + '>‹ 이전</button>' +
+				'<span class="page-status">' + currentPage + ' / ' + totalPages + '</span>' +
+				'<button type="button" class="page-btn" data-step="1"' + (currentPage === totalPages ? ' disabled' : '') + '>다음 ›</button>';
+			el.querySelectorAll('.page-btn').forEach(function (btn) {
+				btn.addEventListener('click', function () {
+					currentPage += Number(btn.dataset.step);
+					renderList();
 				});
-			}
-			if (nextBtn) {
-				nextBtn.addEventListener('click', function () {
-					if (currentPage < totalPages) {
-						currentPage += 1;
-						renderList();
-						document.getElementById('post-list').scrollIntoView({ block: 'start' });
-					}
-				});
-			}
+			});
 		}
 
 		async function loadPosts() {
@@ -475,7 +128,7 @@
 				});
 
 				if (posts.length === 0) {
-					listEl.innerHTML = '<p class="state-msg">아직 글이 없어요. "+ 알림 붙이기"로 첫 글을 남겨보세요.</p>';
+					listEl.innerHTML = '<p class="state-msg">아직 글이 없어요. "+ 글 남기기"로 첫 글을 남겨보세요.</p>';
 					return;
 				}
 
@@ -485,9 +138,7 @@
 				posts.forEach(function (p) {
 					if (!p.category) return;
 					var slug = p.category.slug;
-					if (!categoryMap[slug]) {
-						categoryMap[slug] = { slug: slug, name: p.category.name, emoji: p.category.emoji, count: 0 };
-					}
+					if (!categoryMap[slug]) categoryMap[slug] = { slug: slug, name: p.category.name, count: 0 };
 					categoryMap[slug].count += 1;
 				});
 				var categories = Object.values(categoryMap).sort(function (a, b) {
