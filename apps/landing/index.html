@@ -57,13 +57,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-
 /* ── 눕혀 쌓은 DVD 케이스 ──────────────── */
 /* 검은 플라스틱 케이스 옆면에 색 표지(insert)가 끼워져 있고, 위쪽으로 유광 반사가 지나간다.
    더미가 반듯하지 않게 케이스마다 오른쪽 끝을 조금씩(--off) 어긋나게 둔다. */
-.spine { position: relative; display: flex; width: calc(100% - var(--off, 0px)); height: 46px; padding: 3px 4px; border: 0; border-radius: 4px; background: linear-gradient(180deg, #2a2e35, #121418 45%, #1b1e23); color: var(--ink-c, #fff); text-align: left; cursor: pointer;
+.spine { position: relative; display: flex; width: calc(100% - var(--off, 0px)); height: 46px; padding: 3px 4px; border: 0; border-radius: 4px; background: linear-gradient(180deg, #2a2e35, #121418 45%, #1b1e23); color: var(--ink-c, #fff); text-align: left; text-decoration: none; cursor: pointer;
   box-shadow: 0 2px 3px #000a, inset 0 0 0 1px #ffffff17;
   transition: transform .22s cubic-bezier(.3,1.4,.5,1), box-shadow .22s; }
 .spine::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   background: linear-gradient(180deg, #ffffff3a 0, #ffffff12 14%, transparent 32%, transparent 68%, #ffffff17 78%, transparent 90%), linear-gradient(90deg, #ffffff10, transparent 3%, transparent 97%, #00000040); }
 .spine:hover { transform: translateX(8px); }
-.spine[aria-expanded="true"] { transform: translateX(14px); box-shadow: 0 2px 6px #000b, 0 0 0 2px var(--gold); z-index: 2; }
+.spine:focus-visible { transform: translateX(8px); }
 .insert { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 2px 2px 2px 12px; background: var(--bg); border-radius: 1px; box-shadow: inset 0 0 0 1px #0003; }
 .spine-title { flex: 1; min-width: 0; align-self: stretch; display: flex; align-items: center; overflow: hidden; }
 .sub-text { display: block; width: 100%; font: 800 var(--fs, 12px)/1.3 'Gothic A1', 'Noto Sans KR', sans-serif; letter-spacing: -.01em; word-break: keep-all; text-shadow: 0 1px 0 #0003; }
@@ -100,34 +100,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-
 .corner-tag { margin: 0 0 6px; color: #f3e3c4; font: 400 15px/1.2 'SSRONET', sans-serif; }
 .corner-discs { display: flex; flex-direction: column; gap: 2px; }
 
-/* ── 꺼낸 케이스(대여 카드 팝업) ────────── */
-dialog { width: min(700px, calc(100% - 24px)); padding: 0; border: 0; background: transparent; color: inherit; overflow: visible; }
-dialog::backdrop { background: #05090dd0; }
-dialog[open] { animation: slide-in .26s ease-out; }
-@keyframes slide-in { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
-.pullout { position: relative; padding: 26px; background: #0a1016; border: 1px solid #3a4b5b; border-radius: 8px; box-shadow: 0 30px 60px -20px #000; }
-.pullout-inner { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 28px; align-items: center; }
-.cover { position: relative; aspect-ratio: 5 / 7; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 12px 14px 20px; border-radius: 3px 5px 5px 3px; color: var(--ink-c, #fff); overflow: hidden; box-shadow: 6px 8px 0 #0006, 0 0 0 1px #0007;
-  background: linear-gradient(155deg, #ffffff2e 0, transparent 46%), linear-gradient(0deg, #0000004d, transparent 40%), var(--bg); }
-.cover::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 9px; background: linear-gradient(90deg, #0006, #ffffff1f 60%, #0003); }
-.cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 38%, #ffffff1a 40%, transparent 52%); pointer-events: none; }
-.cover-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; font: 700 8px/1.3 'Noto Sans KR', sans-serif; letter-spacing: .12em; opacity: .85; }
-.cover-art { font-size: 62px; line-height: 1; text-align: center; filter: drop-shadow(0 4px 3px #0005); }
-.cover-title { margin: 0; font: 400 26px/1.15 'Jua', sans-serif; text-shadow: 0 2px 0 #0005; word-break: keep-all; }
-.pullout-info { min-width: 0; }
-.info-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; padding: 0; list-style: none; }
-.info-tags li { padding: 3px 10px; border: 1px solid #3a4b5b; border-radius: 99px; color: var(--muted); font-size: 12px; }
-.info-tags li b { color: var(--gold); font-weight: 500; }
-.info-title { margin: 0; font: 400 34px/1.2 'Jua', sans-serif; color: var(--paper); }
-.info-desc { margin: 8px 0 0; max-width: 46ch; color: #b9c2c8; font-size: 15px; line-height: 1.75; word-break: keep-all; overflow-wrap: anywhere; }
-.info-meta { margin: 12px 0 0; color: var(--muted); font: 400 16px/1.5 'SSRONET', sans-serif; }
-.info-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 18px; }
-.rent { display: inline-flex; align-items: center; gap: 8px; padding: 11px 24px; background: var(--gold); border-radius: 4px; color: var(--plate-ink); font: 400 20px/1.2 'Jua', sans-serif; text-decoration: none; box-shadow: 0 4px 0 var(--gold-deep); transition: transform .12s, box-shadow .12s; }
-.rent:hover { transform: translateY(-1px); box-shadow: 0 5px 0 var(--gold-deep); }
-.rent:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--gold-deep); }
-.put-back { padding: 10px 14px; border: 1px solid #3a4b5b; border-radius: 4px; background: transparent; color: var(--muted); cursor: pointer; font-size: 13px; }
-.put-back:hover { color: var(--ink); border-color: var(--muted); }
-
 /* ── 좁은 화면: 카운터는 선반 아래로, 분류 칸은 줄바꿈 ─ */
 @media (max-width: 860px) {
   .row { flex-wrap: wrap; }
@@ -141,17 +113,8 @@ dialog[open] { animation: slide-in .26s ease-out; }
   .case { border-width: 10px; outline-offset: -10px; }
   .bay, .counter { flex-basis: 100%; }
   .counter-body { grid-template-columns: 1fr; }
-  .pullout { padding: 18px; }
-  .pullout-inner { grid-template-columns: 116px minmax(0, 1fr); gap: 16px; align-items: start; }
-  .cover { padding: 9px 9px 10px 15px; }
-  .cover-art { font-size: 40px; }
-  .cover-title { font-size: 18px; }
-  .cover-head { font-size: 7px; }
-  .info-title { font-size: 26px; }
-  .info-desc { font-size: 14px; }
 }
-@media (max-width: 400px) { .pullout-inner { grid-template-columns: 1fr; } .cover { width: 130px; } }
-@media (prefers-reduced-motion: reduce) { .spine, .rent, .desk-link { transition: none; } dialog[open] { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .spine, .desk-link { transition: none; } }
 </style>
 </head>
 <body>
@@ -190,7 +153,6 @@ dialog[open] { animation: slide-in .26s ease-out; }
     </section>
   </template>
 </main>
-<dialog id="card" aria-label="대여 정보"></dialog>
 
 <script>
 // 디스크 한 장 = 세계관/캐릭터 페이지 하나. desc는 예전 차림표의 부제를 그대로 쓴다.
@@ -242,25 +204,21 @@ function makeCase(id, bay, i) {
   var d = DISCS[id];
   var labelName = d.label || d.name;
   var code = bay.code + '-' + pad(i + 1);
-  var b = el('button', 'spine' + (d.box ? ' box' : ''),
+  var b = el('a', 'spine' + (d.box ? ' box' : ''),
     '<span class="insert">' +
     '<span class="spine-title"><span class="sub-text">' + d.desc + '</span></span>' +
     '<span class="spine-label" aria-hidden="true"><span class="lab-emoji">' + d.emoji + '</span><span class="lab-text"><b class="lab-name">' + labelName + '</b><span class="lab-code">' + code + '<i class="lab-bar"></i></span></span></span></span>');
-  b.type = 'button';
+  b.href = d.href;
   b.dataset.id = id;
   b.style.setProperty('--bg', d.bg);
   b.style.setProperty('--ink-c', d.ink);
   b.style.setProperty('--nf', [12, 12, 12, 12, 11.5, 11, 10][Math.min(labelName.length, 7) - 1] + 'px');
   b.style.setProperty('--off', [0, 9, 3, 12, 6][i % 5] + 'px');
-  b.setAttribute('aria-expanded', 'false');
-  b.setAttribute('aria-label', d.name + ' · ' + d.desc + ' · 대여 정보 보기');
-  b.addEventListener('click', function () { opener = b; show(id, bay, code); });
+  b.setAttribute('aria-label', d.name + ' · ' + d.desc);
   return b;
 }
 
 var shelves = document.getElementById('shelves');
-var card = document.getElementById('card');
-var opener = null;
 
 ROWS.forEach(function (row, ri) {
   var rowEl = el('div', 'row');
@@ -305,33 +263,6 @@ fit();
 window.addEventListener('resize', fit);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 
-function show(id, bay, code) {
-  var d = DISCS[id];
-  card.innerHTML =
-    '<div class="pullout"><div class="pullout-inner">' +
-      '<div class="cover" style="--bg:' + d.bg + ';--ink-c:' + d.ink + '">' +
-        '<div class="cover-head"><span>' + code + '</span></div>' +
-        '<div class="cover-art" aria-hidden="true">' + d.emoji + '</div>' +
-        '<p class="cover-title">' + d.name + '</p>' +
-      '</div>' +
-      '<div class="pullout-info">' +
-        '<ul class="info-tags"><li>' + ({ series: '시리즈', genre: '장르', repair: '상태' })[bay.kind] + ' <b>' + bay.name + '</b></li><li>분류 <b>' + code + '</b></li></ul>' +
-        '<h3 class="info-title">' + d.name + '</h3>' +
-        '<p class="info-desc">' + d.desc + '</p>' +
-        '<p class="info-meta">반납일 · 마음 내킬 때 &nbsp;/&nbsp; 연체료 · 없음</p>' +
-        '<div class="info-actions"><a class="rent" href="' + d.href + '">대여하기 <span aria-hidden="true">↗</span></a><button type="button" class="put-back">제자리에 꽂기</button></div>' +
-      '</div>' +
-    '</div></div>';
-  card.querySelector('.put-back').addEventListener('click', function () { card.close(); });
-  opener.setAttribute('aria-expanded', 'true');
-  card.showModal();
-}
-card.addEventListener('click', function (e) { if (e.target === card) card.close(); });
-card.addEventListener('close', function () {
-  if (!opener) return;
-  opener.setAttribute('aria-expanded', 'false');
-  opener.focus();
-});
 </script>
 </body>
 </html>
