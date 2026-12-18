@@ -33,7 +33,7 @@
 	--blue: #2c5aa8;
 	--veil: rgba(243, 238, 227, .86);
 	--shadow: 0 1px 2px rgba(31, 42, 55, .06), 0 10px 30px rgba(31, 42, 55, .08);
-	--body-size: 17px;
+	--body-size: 15px;
 	--paper-rgb: 243, 238, 227;
 	--night-opacity: 0;
 	color-scheme: light;
@@ -100,9 +100,27 @@
 	--veil: rgba(28, 41, 53, .9); --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 30px rgba(0, 0, 0, .35);
 	color-scheme: dark;
 }
+:root[data-read-theme="sonata"] {
+	--paper: #EAE4D8; --paper-rgb: 234, 228, 216; --paper-2: #F7F3EA; --letter-bg: #EAE4D8;
+	--ink: #403832; --ink-en: #554238; --ink-soft: #786B5F; --muted: #786B5F;
+	--gold: #947345; --title: var(--gold); --sea: var(--gold); --ribbon: var(--gold); --rule: #D8CDBB;
+	--veil: rgba(var(--paper-rgb), .93); color-scheme: light;
+}
+:root[data-read-theme="pastorale"] {
+	--paper: #DCE3D9; --paper-rgb: 220, 227, 217; --paper-2: #EFF2EA; --letter-bg: #DCE3D9;
+	--ink: #354039; --ink-en: #365747; --ink-soft: #647267; --muted: #647267;
+	--gold: #9B5E65; --title: var(--gold); --sea: var(--gold); --ribbon: var(--gold); --rule: #C5D1C2;
+	--veil: rgba(var(--paper-rgb), .93); color-scheme: light;
+}
+:root[data-read-theme="nocturne"] {
+	--paper: #191F2B; --paper-rgb: 25, 31, 43; --paper-2: #232B39; --letter-bg: #191F2B;
+	--ink: #DEDCD5; --ink-en: #C3CDE5; --ink-soft: #A3AEC0; --muted: #A3AEC0;
+	--gold: #D1B682; --title: var(--gold); --sea: var(--gold); --ribbon: var(--gold); --rule: #3D485C;
+	--veil: rgba(var(--paper-rgb), .93); color-scheme: dark;
+}
 :root[data-read-theme][data-read-theme] .letter:not(.is-from) { background: var(--letter-bg); }
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"])[data-read-theme] .telegram { background: #2a2a22; color: #e8dfc4; }
-:root[data-read-theme]:not([data-read-theme="cabin"]):not([data-read-theme="moon"])[data-read-theme] .telegram { background: #ece0bf; color: #2a2418; }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"])[data-read-theme] .telegram { background: #2a2a22; color: #e8dfc4; }
+:root[data-read-theme]:not([data-read-theme="cabin"]):not([data-read-theme="moon"], [data-read-theme="nocturne"])[data-read-theme] .telegram { background: #ece0bf; color: #2a2418; }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; }
@@ -909,8 +927,8 @@ html.paged .tide { transition: width .4s ease; }
 .prose .letter.ltr-erich .morse { color: var(--nv); }
 
 /* 어두운 화면에서는 종이를 살짝 낮춘다 */
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"]) .prose .letter.ltr-erich { filter: brightness(.9); }
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"]) .prose .letter.ltr-eliz { filter: brightness(.9) drop-shadow(0 4px 10px rgba(0, 0, 0, .35)); }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"]) .prose .letter.ltr-erich { filter: brightness(.9); }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"]) .prose .letter.ltr-eliz { filter: brightness(.9) drop-shadow(0 4px 10px rgba(0, 0, 0, .35)); }
 /* 주의: 페이지형(다단)에서 opacity를 쓰면 안쪽 장식이 안 그려지는 문제가 있어 filter로 낮춘다 */
 .prose .morse { text-align: center; color: var(--sea); font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: .9em; letter-spacing: .08em; line-height: 2.1; word-break: break-all; }
 
@@ -1024,12 +1042,12 @@ html.paged .note-rule { break-after: avoid; }
 .note-rule { margin: .2em 0 1em; border: 0; border-top: 1.5px solid rgba(34, 54, 92, .7); }
 .prose .note .note-title { margin: 0 0 .4em; font-weight: 700; letter-spacing: .04em; color: var(--nt); }
 .prose .note > :last-child { margin-bottom: 0; }
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"]) .prose .note { filter: brightness(.9); }
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"]) .prose .memo:not(.is-torn) { filter: brightness(.9); }
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"]) .prose .sketch img { filter: brightness(.9); }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"]) .prose .note { filter: brightness(.9); }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"]) .prose .memo:not(.is-torn) { filter: brightness(.9); }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"]) .prose .sketch img { filter: brightness(.9); }
 /* 여러 쪽에 걸친 큰 블록에 filter를 걸면 첫 쪽 머리가 안 그려져서, 종이 색 자체를 낮춘다 */
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"]) .prose .settle { --sp: #DDD3BB; --si: #28211A; --sk: #5C5041; }
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"]) .prose .memo.is-torn { filter: brightness(.9) drop-shadow(0 4px 10px rgba(0, 0, 0, .35)); }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"]) .prose .settle { --sp: #DDD3BB; --si: #28211A; --sk: #5C5041; }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"]) .prose .memo.is-torn { filter: brightness(.9) drop-shadow(0 4px 10px rgba(0, 0, 0, .35)); }
 @media (max-width: 560px) { .note { --ml: 34px; } .note-meta { margin-left: 0; text-align: left; width: 100%; } }
 
 /* ── 타자기로 친 글씨: 원통에서 막 들어 올린 종이 한 장 ── */
@@ -1050,10 +1068,10 @@ html.paged .note-rule { break-after: avoid; }
 .typed .tk { display: inline-block; color: rgba(var(--tk), var(--o, 1)); transform: translate(var(--dx, 0), var(--dy, 0)) rotate(var(--r, 0)); text-shadow: 0 0 .4px rgba(var(--tk), .6); }
 /* 세게 눌러 가장자리가 번진 글자: {A} */
 .typed .tk-heavy { color: rgb(var(--tk)); text-shadow: 0 0 .7px rgba(var(--tk), 1), .6px .4px 1.6px rgba(var(--tk), .7), -.5px -.3px 3px rgba(var(--tk), .45), .3px .8px 4px rgba(var(--tk), .25); }
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"]) .typed-sheet { filter: brightness(.9); }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"]) .typed-sheet { filter: brightness(.9); }
 /* 양피지 배경과 겹치지 않게 누렇게 바랜 종이 */
-:root:is([data-read-theme="paper"], [data-read-theme="freesia"]) .typed { --tp: #E8DCC2; }
-:root:is([data-read-theme="paper"], [data-read-theme="freesia"]) .typed-sheet { box-shadow: 0 0 0 1px rgba(120, 95, 60, .12), 0 1px 2px rgba(60, 40, 20, .16), 0 10px 24px rgba(60, 40, 20, .16); }
+:root:is([data-read-theme="paper"], [data-read-theme="freesia"], [data-read-theme="sonata"]) .typed { --tp: #E8DCC2; }
+:root:is([data-read-theme="paper"], [data-read-theme="freesia"], [data-read-theme="sonata"]) .typed-sheet { box-shadow: 0 0 0 1px rgba(120, 95, 60, .12), 0 1px 2px rgba(60, 40, 20, .16), 0 10px 24px rgba(60, 40, 20, .16); }
 /* ── 엘리자베스의 기고문: 신문 지면 오려 낸 조각 ── */
 .essay {
 	--np: #EEE8DA; --nk: #2B2722; --nm: #6E665A; --nr: #3A342C;
@@ -1090,7 +1108,7 @@ html.paged .note-rule { break-after: avoid; }
 /* 넓은 스크롤 화면에서는 신문처럼 두 단으로 */
 @media (min-width: 760px) { html:not(.paged) .essay-body { columns: 2; column-gap: 28px; column-rule: 1px solid color-mix(in srgb, var(--nr) 25%, transparent); } }
 html.paged .essay { break-before: column; margin-top: 0; }
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"]) .prose .essay { filter: brightness(.9); }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"]) .prose .essay { filter: brightness(.9); }
 /* ── 신문 기사 스크랩: 사교란 기사 한 단을 가위로 오려 낸 좁은 지면 ── */
 .news { --np: #ECE6D5; --nk: #24211C; --nm: #6B6356; --nr: #2E2A24; width: min(100%, 34em); margin: 2.4em auto; }
 .news-sheet {
@@ -1134,7 +1152,7 @@ html.paged .news { width: auto; margin: 1.6em 4px; }
 html.paged .news-sheet { box-shadow: 0 1px 2px rgba(40, 30, 15, .16), 0 10px 22px rgba(40, 30, 15, .12); }
 html.paged .news-mast, html.paged .news-head, html.paged .news-end { break-inside: avoid; }
 html.paged .news-mast, html.paged .news-head { break-after: avoid; }
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"]) .prose .news-sheet { filter: brightness(.9); }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"]) .prose .news-sheet { filter: brightness(.9); }
 @media (max-width: 560px) {
 	.news-sheet { padding: 18px 16px 20px; }
 	.prose .news .news-title { font-size: 1.34em; }
@@ -1218,7 +1236,7 @@ html.paged .nd-note, html.paged .nd-rev, html.paged .nd-stage { break-inside: av
 @keyframes tk-flutter { 0%, 100% { transform: none; } 30% { transform: rotate(2.6deg) translateY(-6px) skewY(-1deg); } 65% { transform: rotate(-1.2deg) translateY(2px) skewY(.6deg); } }
 html:not(.paged) .tickets.is-in .ticket.is-flutter { animation: tk-flutter 1.15s ease-in-out 3; }
 @media (prefers-reduced-motion: reduce) { .tickets.is-in .ticket.is-flutter { animation: none !important; } }
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"]) .prose .tk-card { --tp: #DCD3BC; }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"]) .prose .tk-card { --tp: #DCD3BC; }
 /* 긴 항구명은 절취부에서 세로로 읽는다. */
 .tk-stub-route { writing-mode: vertical-rl; transform: rotate(180deg); flex-direction: column; gap: 1px; align-items: center; }
 .tk-stub { gap: 6px; padding-block: 10px; }
@@ -1364,7 +1382,7 @@ html.paged .tickets { margin: 1.4em 4px 1.8em; }
 .bro-book > .bc-wrap { height:auto; aspect-ratio: 7/10; transform:rotate(-1deg); box-shadow: 1px 1px #967952,3px 3px #f0e5ca,4px 4px #937c5a,6px 6px #f5edd8,7px 7px #b39971,7px 14px 22px #35220f38; }
 .bro-hint { display:inline-block; margin-top:1.55em; border-bottom:1px solid; color:var(--muted); font:700 .86em/1.9 'Gowun Batang',serif; }
 .bro-book:hover .bro-hint { color:var(--ink); }
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"]) .prose .bro-book { filter: brightness(.9); }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"]) .prose .bro-book { filter: brightness(.9); }
 /* 모달: 잡지처럼 넘겨 본다. 넓은 화면은 두 쪽 펼침(표지는 오른쪽에 혼자), 좁은 화면은 한 쪽씩.
    내용은 판형(--pw × --ph)에 맞춰 쪽으로 나눠 두고(broPaginate), 넘길 때는 책등을 축으로 종이 한 장이 돌아간다 */
 html.bro-open, html.bro-open body { overflow: hidden; }
@@ -2024,6 +2042,9 @@ html.paged .memo { transform: none; margin: 1.4em auto 1.6em; }
 					<button type="button" role="menuitemradio" data-rt="freesia" data-set="karl" hidden><i style="background:#FAF5E9;border-color:#B38A42"></i><span><b>🌼 프리지아</b><small>Freesia</small></span></button>
 					<button type="button" role="menuitemradio" data-rt="tide" data-set="karl" hidden><i style="background:#E8F0ED;border-color:#52847D"></i><span><b>🐚 조수웅덩이</b><small>Tide Pool</small></span></button>
 					<button type="button" role="menuitemradio" data-rt="moon" data-set="karl" hidden><i style="background:#1C2935;border-color:#E4C887"></i><span><b>🪼 달빛해파리</b><small>Moon Jelly</small></span></button>
+					<button type="button" role="menuitemradio" data-rt="sonata" data-set="isir" hidden><i style="background:#F7F3EA;border-color:#947345"></i><span><b>🎼 Sonata · 소나타</b><small>Ivory &amp; Sonata</small></span></button>
+					<button type="button" role="menuitemradio" data-rt="pastorale" data-set="isir" hidden><i style="background:#EFF2EA;border-color:#9B5E65"></i><span><b>🌿 Pastorale · 전원곡</b><small>Laurel &amp; Rose</small></span></button>
+					<button type="button" role="menuitemradio" data-rt="nocturne" data-set="isir" hidden><i style="background:#232B39;border-color:#D1B682"></i><span><b>🪻 Nocturne · 야상곡</b><small>Bluebell Nocturne</small></span></button>
 					<div class="dlg-color">
 						<p class="dlg-color-head">대사 색 <small>(이 모드에만 적용)</small><button type="button" class="dlg-reset" id="dlg-reset">기본값</button></p>
 						<div class="dlg-row"><span>영문</span><input type="color" id="dlg-en-pick" aria-label="영문 대사 색"><input type="text" id="dlg-en-hex" maxlength="7" spellcheck="false" placeholder="#000000" aria-label="영문 대사 색 코드"></div>
@@ -4088,8 +4109,9 @@ html.paged .memo { transform: none; margin: 1.4em auto 1.6em; }
 		function pos() { return pageCount > 1 ? page / (pageCount - 1) || 0.0001 : 0; }
 		// 뷰어 색상 테마: 책(구역)마다 세 가지. 에리히의 책은 양피지·해무·야간 당직, 카를의 책은 프리지아·조수웅덩이·달빛해파리.
 		// 고른 테마는 책마다 따로 기억한다 (에리히 'wh-read-theme', 카를 'wh-read-theme-karl'). 테마 세트가 없는 책은 에리히의 것을 쓴다
-		var RT = { paper: '🪶', fog: '🌫️', cabin: '⚓', freesia: '🌼', tide: '🐚', moon: '🪼' };
-		var RT_SETS = { erich: { def: 'paper', ids: ['paper', 'fog', 'cabin'] }, karl: { def: 'freesia', ids: ['freesia', 'tide', 'moon'] } };
+		var RT = { paper: '🪶', fog: '🌫️', cabin: '⚓', freesia: '🌼', tide: '🐚', moon: '🪼', sonata: '🎼', pastorale: '🌿', nocturne: '🪻' };
+		var RT_SETS = { erich: { def: 'paper', ids: ['paper', 'fog', 'cabin'] }, karl: { def: 'freesia', ids: ['freesia', 'tide', 'moon'] },
+			isir: { def: 'sonata', ids: ['sonata', 'pastorale', 'nocturne'] } };
 		var rtPick = {}; // 이번에 고른 것 (저장소를 못 쓰는 환경에서도 유지)
 		function rtZone() {
 			var n = +location.hash.slice(2), z = n >= 1 && n <= CHAPTERS.length ? zoneOf(n) : ZONES[0].id;
@@ -4115,7 +4137,8 @@ html.paged .memo { transform: none; margin: 1.4em auto 1.6em; }
 		}
 		// 대사 색: 테마마다 따로 #RRGGBB로 저장, 없으면 테마 기본색
 		var DLG_DEF = { paper: { en: '#352D27', ko: '#74695D' }, fog: { en: '#25302B', ko: '#56635C' }, cabin: { en: '#EBE8DF', ko: '#A4B0BC' },
-			freesia: { en: '#463E34', ko: '#786D5D' }, tide: { en: '#304541', ko: '#596F69' }, moon: { en: '#D5DFE5', ko: '#9DAFBE' } };
+			freesia: { en: '#463E34', ko: '#786D5D' }, tide: { en: '#304541', ko: '#596F69' }, moon: { en: '#D5DFE5', ko: '#9DAFBE' },
+			sonata: { en: '#554238', ko: '#786B5F' }, pastorale: { en: '#365747', ko: '#647267' }, nocturne: { en: '#C3CDE5', ko: '#A3AEC0' } };
 		var dlgColors = {};
 		try { dlgColors = JSON.parse(store.get('wh-dlg') || '{}') || {}; } catch (e) {}
 		function hexOk(v) { return /^#[0-9a-f]{6}$/i.test(v); }
@@ -4285,13 +4308,13 @@ html.paged .memo { transform: none; margin: 1.4em auto 1.6em; }
 		addEventListener('scroll', onScroll, { passive: true });
 
 		// 글자 크기
-		var size = +store.get('wh-size') || 17;
+		var size = +store.get('wh-size') || 15;
 		function applySize() {
-			document.documentElement.style.setProperty('--body-size', size + 'px'); store.set('wh-size', size);
+			document.documentElement.style.setProperty('--body-size', size + 'px');
 			if (paged && isReading()) layoutPages(pos());
 		}
-		$('font-down').onclick = function () { size = Math.max(15, size - 1); applySize(); };
-		$('font-up').onclick = function () { size = Math.min(23, size + 1); applySize(); };
+		$('font-down').onclick = function () { size = Math.max(15, size - 1); store.set('wh-size', size); applySize(); };
+		$('font-up').onclick = function () { size = Math.min(23, size + 1); store.set('wh-size', size); applySize(); };
 		applySize();
 
 		// 테마
