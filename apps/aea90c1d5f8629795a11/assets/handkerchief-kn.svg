@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 142">
+<title>감색 실로 수놓은 혹등고래와 K. N.</title>
+<defs>
+ <pattern id="linen" width="4" height="4" patternUnits="userSpaceOnUse">
+  <rect width="4" height="4" fill="#fffdf6"/>
+  <path d="M0 1h4M1 0v4M3 2v2" stroke="#eae4d8" stroke-width=".65"/>
+  <path d="M0 3h2M3 0v2" stroke="#fff" stroke-width="1.4"/>
+ </pattern>
+ <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".28" stop-color="white"/><stop offset=".72" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+ <mask id="edges"><rect width="360" height="142" fill="url(#fade)"/></mask>
+ <pattern id="silk" width="4.2" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-16)">
+  <rect width="5" height="3" fill="#233a56"/>
+  <path stroke="#527394" stroke-width="1.4" d="M0 1h5"/>
+  <path stroke="#97adc0" stroke-width=".55" d="M0 .6h5"/>
+ </pattern>
+ <pattern id="cross" href="#silk" patternTransform="rotate(69)"/>
+ <filter id="lift" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx=".6" dy="1.4" stdDeviation=".85" flood-color="#493a32" flood-opacity=".48"/></filter>
+ <path id="seam" d="M0 25Q95 15 178 20T360 17M0 120Q110 112 182 118T360 114"/>
+</defs>
+<g mask="url(#edges)">
+ <path d="M0 16Q95 6 178 11T360 8V124Q265 133 182 128T0 130Z" fill="url(#linen)" stroke="#d4cbbb"/>
+ <g fill="none" stroke-dasharray="5 2" stroke-linecap="round">
+  <use href="#seam" stroke="#cebfae" stroke-width="2"/>
+  <use href="#seam" stroke="white" transform="translate(0 -1)"/>
+ </g>
+</g>
+<g filter="url(#lift)" stroke="#203a55" stroke-width=".85" stroke-linejoin="round" fill="url(#silk)">
+ <path d="M168 44h10l-1 53h-10zM248 44h5l-1 52h-5zM286 44h9l-2 55h-6z"/>
+ <path fill="url(#cross)" d="M158 42h29v4h-29zM157 94h29v4h-29zM176 70l29-25h-9v-3h24v3h-8l-26 23 23 26h8v4h-27v-4h6l-17-22-3 3zM249 43h10l31 49-1 8h-5l-35-52zM239 42h20v4h-20zM238 95l23-1v4l-23 1zM278 42l24 1v3l-24 1z"/>
+ <circle cx="225" cy="95" r="3.7"/><circle cx="307" cy="96" r="3.7"/>
+ <!-- 등이 둥글게 솟은 혹등고래 -->
+ <path d="M70 82Q73 71 70 67L62 60Q60 53 51 52Q58 47 65 52Q67 44 78 44Q72 50 71 57C79 77 83 51 108 55Q136 58 145 80Q148 85 141 91Q120 108 98 95Q84 88 77 73Z" />
+ <path d="M90 81Q115 95 143 81C136 102 105 104 90 81" fill="#f1e8d5"/>
+ <path d="M111 90q14 10 28-5m-21 7q8 7 17-4m-9 4 3-2" fill="none" stroke="#58728a" stroke-width="1.1"/>
+ <path d="M107 81Q94 88 88 107Q102 104 115 86" fill="url(#cross)"/>
+ <circle cx="127" cy="76" r="2.2" fill="#15273a" stroke="#fff5d9"/>
+ <path d="M122 57Q135 29 169 51M120 55Q121 38 110 36M117 56Q104 45 98 50" fill="none" stroke="#365774" stroke-dasharray="3 1" stroke-linecap="round" stroke-width="2.1"/>
+ <path d="M151 39l3 1m-26-4 2-3m-27 7-3-1" stroke="#527394" stroke-width="2" stroke-linecap="round"/>
+</g>
+</svg>

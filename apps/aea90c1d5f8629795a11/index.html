@@ -1702,6 +1702,9 @@ html.paged .engraved { margin: 1.5em 0 1.6em; }
 /* ── 리디아의 스케치: <sketch>이름</sketch>. 본문 사이에 그림만. 스케치 종이 색이 그대로 보이는 한 장 ── */
 .sketch { width: min(100%, 30em); margin: 1.8em auto 2em; break-inside: avoid; }
 .sketch img { display: block; width: 100%; height: auto; aspect-ratio: auto 3 / 2; border-radius: 2px; box-shadow: 0 1px 2px rgba(60, 45, 30, .12), 0 8px 20px rgba(60, 45, 30, .1); }
+.sketch[data-name="농어"] { width:min(100%, 21em, 45svh); }
+.sketch[data-name="농어"] img { aspect-ratio:auto 2 / 3; }
+html.paged .sketch[data-name="농어"] { width:min(100%, 21em, 60svh - 120px); }
 html.paged .sketch { margin: 1.4em auto 1.6em; }
 /* 파일이 없을 때: 이름이 틀렸는지 알아볼 수 있게 */
 /* 웹 부인의 혼례 앨범에서 꺼낸 수채화 */
@@ -2844,7 +2847,13 @@ html.paged .memo { transform: none; margin: 1.4em auto 1.6em; }
 		function paraHtml(para) {
 			para = para.trim();
 			if (!para) return '';
-			if (para === '<embroidery>E. N.</embroidery>') return '<div class="glove-monogram"><img src="assets/glove-en.svg" alt="E. N." width="360" height="142"></div>';
+			var embroidery = para.match(/^<embroidery>\s*([EK])\s*\.?\s*N\s*\.?\s*<\/embroidery>$/i);
+			if (embroidery) {
+				var karl = embroidery[1].toUpperCase() === 'K';
+				var image = karl ? 'handkerchief-kn' : 'glove-en';
+				var alt = karl ? '흰 손수건에 감색 실로 수놓은 K. N.과 물을 뿜는 혹등고래' : 'E. N.';
+				return '<div class="glove-monogram"><img src="assets/' + image + '.svg" alt="' + alt + '" width="360" height="142"></div>';
+			}
 			// 장면 전환: '* * *' 또는 전각 '＊　＊　＊'(사이 공백은 반각·전각 아무거나)
 			if (/^[*＊](?:[ \t　]*[*＊]){2}$/.test(para)) return '<svg class="scene" aria-hidden="true"><use href="#anchor"/></svg>';
 			var ending = para.match(/^The End\.\s*<sub>([^<]+)<\/sub>\s*<sub>([^<]+)<\/sub>$/);
