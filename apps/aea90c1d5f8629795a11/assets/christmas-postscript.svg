@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 62">
+<defs>
+ <g id="sprig">
+  <path d="M5 31H99m-76 3h52q12 0 17-9t-5-6q-6 3 1 5" fill="none" stroke="#b18c4f" stroke-width=".9"/>
+  <path d="m11 27 4 4-4 4-4-4zm55-11 1 5 4 1-4 1-1 5-1-5-4-1 4-1z" fill="#c29b56"/>
+  <path d="M144 30Q129 28 117 8Q116 16 105 12Q110 20 97 23Q112 25 110 33Q120 28 125 36Q131 29 144 30" fill="#34604d" stroke="#74845d"/>
+  <path d="M140 31Q118 27 114 40Q106 38 98 45Q108 44 109 51Q115 44 121 49Q122 41 130 43Q130 37 140 31" fill="#54765b"/>
+  <path d="M104 23Q127 22 145 32M116 23l-6-6m11 6-6 5m-11 16q21-4 34-14" fill="none" stroke="#cebb83" stroke-width=".85"/>
+  <g fill="#ad3540" stroke="#822637"><circle cx="132" cy="29" r="4"/><circle cx="126" cy="35" r="3.6"/><circle cx="135" cy="37" r="3.8"/></g>
+  <path d="M131 27h1m-7 6h1m8 2h1" stroke="#ffd1a2" stroke-linecap="round" stroke-width="1.7"/>
+  <path d="M150 28Q137 7 127 11Q120 22 150 30Q142 36 133 52L141 49L143 56Q143 44 153 30Z" fill="#9c273b" stroke="#762638"/>
+  <path d="M128 14Q137 15 147 27M148 33Q142 41 141 46" fill="none" stroke="#dd8273" stroke-width="1.4"/>
+ </g>
+</defs>
+<use href="#sprig"/><use href="#sprig" transform="translate(300) scale(-1 1)"/>
+<rect x="145" y="24" width="10" height="11" rx="3" fill="#b93d48" stroke="#792835"/>
+<path d="M148 26v6" stroke="#f49d85" stroke-linecap="round"/>
+</svg>

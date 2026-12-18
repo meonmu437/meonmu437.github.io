@@ -1,0 +1,36 @@
+// 갤러리 그림 목록 — dev/gallery-sync.py가 원본 폴더를 읽어 만든다.
+// [파일 이름, 가로, 세로]. 원본은 gallery/, 목록용 작은 그림은 gallery/thumb/(같은 이름의 .webp).
+// 태그 = 파일 이름에서 확장자와 끝의 숫자를 뺀 것 (christmas3.webp → christmas). 순서 = 이 목록 순서.
+var GALLERY = [
+	["angel.webp", 832, 1216],
+	["angel2.webp", 832, 1216],
+	["angel3.webp", 832, 1216],
+	["angel4.webp", 832, 1216],
+	["angel5.webp", 832, 1216],
+	["angel6.webp", 832, 1216],
+	["angel7.webp", 832, 1216],
+	["angel8.webp", 832, 1216],
+	["angel9.webp", 832, 1216],
+	["angel10.webp", 832, 1216],
+	["angel11.webp", 832, 1216],
+	["christmas.webp", 1216, 832],
+	["christmas2.webp", 1216, 832],
+	["christmas3.webp", 1216, 832],
+	["christmas4.webp", 1216, 832],
+	["christmas5.webp", 1216, 832],
+	["christmas6.webp", 1216, 832],
+	["christmas7.webp", 1216, 832],
+	["christmas8.webp", 1216, 832],
+	["confess.webp", 1216, 832],
+	["confess2.webp", 1216, 832],
+	["confess3.webp", 1216, 832],
+	["confess4.webp", 1216, 832],
+	["confess5.webp", 1216, 832],
+	["flower.webp", 1216, 832],
+	["ribbon.webp", 1216, 832],
+	["ribbon2.webp", 1216, 832],
+	["skate.webp", 1216, 832],
+	["skate2.webp", 1216, 832],
+	["sketch.webp", 1216, 832],
+	["sketch2.webp", 1216, 832]
+];

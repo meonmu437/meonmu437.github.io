@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
+  <filter id="wash" x="-10%" y="-10%" width="120%" height="120%">
+    <feGaussianBlur stdDeviation="3.6" result="edge"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".054" numOctaves="4" seed="17" result="paper"/>
+    <feDisplacementMap in="edge" in2="paper" scale="19" xChannelSelector="R" yChannelSelector="G" result="bleed"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".36" numOctaves="2" seed="3" result="grain"/>
+    <feDisplacementMap in="bleed" in2="grain" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <rect x="8" y="8" width="304" height="304" rx="18" fill="white" filter="url(#wash)"/>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 142">
+<title>흰 장갑 손목에 수놓은 E. N.</title>
+<defs>
+ <pattern id="linen" width="4" height="4" patternUnits="userSpaceOnUse">
+  <rect width="4" height="4" fill="#fffdf6"/>
+  <path d="M0 1h4M1 0v4M3 2v2" stroke="#eae4d8" stroke-width=".65"/>
+  <path d="M0 3h2M3 0v2" stroke="#fff" stroke-width="1.4"/>
+ </pattern>
+ <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".28" stop-color="white"/><stop offset=".72" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+ <mask id="edges"><rect width="360" height="142" fill="url(#fade)"/></mask>
+ <pattern id="silk" width="4.2" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-16)">
+  <rect width="5" height="3" fill="#233a56"/>
+  <path stroke="#527394" stroke-width="1.4" d="M0 1h5"/>
+  <path stroke="#97adc0" stroke-width=".55" d="M0 .6h5"/>
+ </pattern>
+ <pattern id="cross" href="#silk" patternTransform="rotate(69)"/>
+ <filter id="lift" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx=".6" dy="1.4" stdDeviation=".85" flood-color="#493a32" flood-opacity=".48"/></filter>
+ <path id="seam" d="M0 25Q95 15 178 20T360 17M0 120Q110 112 182 118T360 114"/>
+</defs>
+<g mask="url(#edges)">
+ <path d="M0 16Q95 6 178 11T360 8V124Q265 133 182 128T0 130Z" fill="url(#linen)" stroke="#d4cbbb"/>
+ <g fill="none" stroke-dasharray="5 2" stroke-linecap="round">
+  <use href="#seam" stroke="#cebfae" stroke-width="2"/>
+  <use href="#seam" stroke="white" transform="translate(0 -1)"/>
+ </g>
+</g>
+<g filter="url(#lift)" stroke="#203a55" stroke-width=".85" stroke-linejoin="round" fill="url(#silk)">
+ <path d="M114 42h11l-2 54h-10zM193 43h5l-1 52h-5zM231 43h9l-2 55h-6z"/>
+ <path d="M194 42h10l31 49-1 8h-5l-35-52z" fill="url(#cross)"/>
+ <path fill="url(#cross)" d="M103 41q25 2 49 0l2 14-3 1q-3-10-13-10l-35-1zM121 67l14-1q6 0 7-8h3l-1 21h-3q0-9-8-9h-12zM102 94q43 2 49-7l5-7 2 1-5 14q-13 5-51 3zM184 41h20v4h-20zM183 94l23-1v4l-23 1zM223 41l24 1v3l-24 1z"/>
+ <circle cx="168" cy="94" r="4"/><circle cx="251" cy="95" r="4"/>
+</g>
+<path d="M243 54v.4m-.4 4v.5m-.2 4v.5m-.3 4v.5" stroke="#ac9880" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

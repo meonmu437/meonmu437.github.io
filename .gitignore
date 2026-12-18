@@ -6,3 +6,4 @@ dist/
 .env.production
 npm-debug.log*
 apps/anemoi/HANDOFF.md
+/apps/aea90c1d5f8629795a11/dev/

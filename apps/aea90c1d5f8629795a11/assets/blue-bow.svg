@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 100">
+ <defs>
+  <filter id="wash" x="-15%" y="-20%" width="130%" height="145%">
+   <feTurbulence type="fractalNoise" baseFrequency=".17" numOctaves="4" result="grain"/>
+   <feDisplacementMap in="SourceGraphic" in2="grain" scale="3.6" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <linearGradient id="blue" x2=".2" y2="1">
+   <stop stop-color="#5988bb"/><stop offset=".46" stop-color="#aed5ee"/><stop offset="1" stop-color="#4777ae"/>
+  </linearGradient>
+  <g id="loop">
+   <path fill="url(#blue)" d="M91 41Q31 -12 18 14C13 26 6 46 21 52Q43 61 91 47Z"/>
+   <path fill="#28548e" opacity=".66" d="M86 45Q30 26 18 43Q12 62 86 45"/>
+   <path fill="#d6edfa" opacity=".58" d="M20 22Q23 -4 77 35Q29 9 20 22M28 52Q40 45 69 48Q36 56 28 52"/>
+   <path fill="#35659a" opacity=".63" d="M91 45L44 25L82 45L58 41L87 49Z"/>
+  </g>
+ </defs>
+ <g filter="url(#wash)" opacity=".94" transform="rotate(-4 90 44)">
+  <path fill="url(#blue)" d="M89 39C59 40 66 76 9 66L20 77L9 84C66 94 71 50 94 49Z"/>
+  <path fill="url(#blue)" d="M88 43C112 36 120 80 168 70L156 79L166 88Q121 93 89 49Z"/>
+  <path fill="#28568f" opacity=".5" d="M23 81Q58 84 87 43L92 49Q55 88 23 81M94 45Q133 82 155 81Q128 85 94 54"/>
+  <use href="#loop"/>
+  <use href="#loop" transform="translate(180 0) scale(-1 1) rotate(5 90 43)"/>
+  <path fill="url(#blue)" stroke="#4879ae" d="M82 34Q92 30 99 36L97 54Q89 58 80 51Q84 43 82 34"/>
+ </g>
+</svg>

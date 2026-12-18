@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 웨스트헤이븐: 파도가 일렁이는 잉크병 (소금과 잉크) -->
+  <defs>
+    <clipPath id="b"><path d="M15 33c0-4 3-7 7-7h20c4 0 7 3 7 7v15c0 4-3 7-7 7H22c-4 0-7-3-7-7z"/></clipPath>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#1D252F"/>
+  <g transform="translate(32 35) scale(1.16) translate(-32 -35)">
+  <g clip-path="url(#b)">
+    <path d="M10 41c4-4 8-4 11 0s8 4 11 0 8-4 11 0 8 4 11 0V60H10z" fill="#3E8A92"/>
+    <path d="M10 41c4-4 8-4 11 0s8 4 11 0 8-4 11 0 8 4 11 0" fill="none" stroke="#F5F0E6" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <path d="M15 33c0-4 3-7 7-7h20c4 0 7 3 7 7v15c0 4-3 7-7 7H22c-4 0-7-3-7-7z" fill="none" stroke="#CFB58A" stroke-width="3.2"/>
+  <path d="M25 26v-6h14v6" fill="none" stroke="#CFB58A" stroke-width="3.2" stroke-linejoin="round"/>
+  <rect x="22.5" y="14" width="19" height="6" rx="2" fill="#CFB58A"/>
+  </g>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<title>No. 7, Margate Lane.</title>
+<defs>
+ <linearGradient id="oak" x2=".9" y2=".6">
+  <stop stop-color="#182f28"/><stop offset=".42" stop-color="#455949"/><stop offset="1" stop-color="#10231e"/>
+ </linearGradient>
+ <linearGradient id="metal" x2="1" y2=".32">
+  <stop stop-color="#8d5929"/><stop offset=".12" stop-color="#d4a760"/><stop offset=".34" stop-color="#ffe5a0"/><stop offset=".52" stop-color="#dbb068"/><stop offset=".76" stop-color="#b08240"/><stop offset="1" stop-color="#efd08a"/>
+ </linearGradient>
+ <radialGradient id="stud" cx=".3" cy=".2" r=".78">
+  <stop stop-color="#fff4c4"/><stop offset=".56" stop-color="#c8a065"/><stop offset="1" stop-color="#624022"/>
+ </radialGradient>
+ <filter id="wood"><feTurbulence baseFrequency=".24 .003" numOctaves="4" stitchTiles="stitch"/></filter>
+ <filter id="grain"><feTurbulence baseFrequency=".035 .72" numOctaves="3"/></filter>
+ <filter id="shade"><feDropShadow dx="3" dy="10" stdDeviation="9" flood-opacity=".56"/></filter>
+ <g id="bolt"><circle r="15" fill="url(#stud)" stroke="#5d4226" stroke-width="2"/><path d="M-11 0h22" stroke="#503822" stroke-width="3"/></g>
+ <path id="moulding" d="M-10 0H1210" stroke-width="66"/>
+ <text id="address" x="600" y="405" text-anchor="middle" font-family="Baskerville, Georgia, serif" font-size="91" letter-spacing="2">No. 7, Margate Lane.</text>
+</defs>
+<rect width="1200" height="800" fill="url(#oak)"/>
+<g stroke="#10251f"><use href="#moulding" y="50"/><use href="#moulding" y="750"/></g>
+<g stroke="url(#oak)"><use href="#moulding" y="60"/><use href="#moulding" y="763"/></g>
+<path d="M0 90H1200M0 729H1200" stroke="#a8a278" stroke-width="6" opacity=".46"/>
+<rect width="1200" height="800" filter="url(#wood)" opacity=".23" style="mix-blend-mode:soft-light"/>
+<g filter="url(#shade)">
+ <rect x="103" y="231" width="994" height="350" rx="6" fill="#69451e"/>
+ <rect x="103" y="226" width="994" height="348" rx="6" fill="url(#metal)" stroke="#ffe4a2" stroke-width="3"/>
+ <rect x="109" y="232" width="982" height="336" fill="#613611" filter="url(#grain)" opacity=".28" style="mix-blend-mode:multiply"/>
+ <use href="#bolt" transform="translate(140 264) rotate(32)"/><use href="#bolt" transform="translate(1060 264) rotate(-18)"/>
+ <use href="#bolt" transform="translate(140 535) rotate(77)"/><use href="#bolt" transform="translate(1060 535) rotate(12)"/>
+ <use href="#address" y="3" fill="#fff2be"/><use href="#address" fill="#362513"/>
+</g>
+</svg>
