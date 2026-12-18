@@ -418,6 +418,8 @@ html:not(.intro-done) .after-intro .reveal.is-in { opacity: 0; transform: transl
 }
 .locket img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; border-radius: 50%; }
 /* 사진이 아직 없는 자리: 연보라 바탕에 머리글자 한 자 */
+.locket-crop { display:block; height:100%; overflow:hidden; border-radius:50%; }
+.locket .locket-crop img { border-radius:0; transform:scale(1.27); transform-origin:82% 12%; }
 .locket-blank {
 	display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%;
 	background: radial-gradient(120% 90% at 50% 26%, #f3ecf4 0%, #dcd2e6 62%, #c7bad8 100%);
@@ -900,6 +902,17 @@ html.paged .tide { transition: width .4s ease; }
 .prose .letter.is-from { box-shadow: none; }
 .prose .letter.is-from::before { display: none; }
 
+/* 카를의 조가비 돋을새김 편지지 */
+.prose .letter.ltr-shell {
+	--ink:#293d51; --ink-en:#213950; --ink-soft:#655942; --muted:#75664e; --gold:#bda77e;
+	color:var(--ink); background:#fbf3df; padding:10px clamp(6px,2vw,18px) 14px;
+	border:clamp(22px,6vw,28px) solid transparent;
+	border-image:url("assets/shell-border.svg") 30 round;
+	box-shadow:inset 0 0 0 1px #d9caaa, 0 2px #e7d9bc, 0 3px #cbb996, 0 6px 12px #38281320;
+}
+.prose .letter.ltr-shell .ltr-en { font-style:italic; }
+.prose .letter.ltr-shell .ltr-sign { margin-top:.45em; }
+
 /* 엘리자베스: 파스텔 색지 + 레이스 가장자리 + 수놓은 듯한 안쪽 점선 */
 .prose .letter.ltr-eliz, .p-letter.is-eliz {
 	--lp: #F3E8E4; --lp-deep: #CDB0AF; --lt: #4A3D3E; --ls: #887675;
@@ -1202,6 +1215,29 @@ html:not(.paged) .news.is-draft .news-sheet {
 .nd-ed-l { margin-right: .4em; font-style: normal; font-weight: 700; font-size: .8em; letter-spacing: .1em; text-transform: uppercase; }
 .nd-ed .news-ko b { margin-right: .4em; color: var(--nk); }
 html.paged .nd-note, html.paged .nd-rev, html.paged .nd-stage { break-inside: avoid; }
+/* 카를 19장 · 항구 개방일 배포용 순서표 */
+.harbour-sheet {
+	box-sizing:border-box; width:min(100%, 410px); margin:2em auto; padding:12px clamp(12px,4%,24px) 18px;
+	background:#f7efd9; color:#253951; border:4px double #354865; outline:1px solid #b89d72;
+	box-shadow:1px 4px 10px #2015091c; text-align:center; text-indent:0; word-break:keep-all;
+	font:normal 14px/1.55 Georgia,"Noto Serif KR",serif; letter-spacing:0; break-inside:avoid;
+}
+.harbour-sheet svg { display:block; width:100%; height:32px; margin:0 auto 5px }
+.harbour-sheet .hp-port { font:bold 12px Georgia,serif; letter-spacing:.19em }
+.harbour-sheet .hp-title { font:bold clamp(23px,6vw,32px)/1.2 Georgia,serif; color:#893732; margin:4px 0 }
+.harbour-sheet .hp-date { font-size:13px }
+.harbour-sheet .hp-list { margin:12px 0; border-block:3px double #384961; text-align:left }
+.harbour-sheet .hp-row { display:grid; grid-template-columns:6em 1fr; padding:8px 0; align-items:baseline }
+.harbour-sheet .hp-row + .hp-row { border-top:1px dotted #a99a81 }
+.harbour-sheet .hp-time { color:#853631; font-size:13px; font-weight:bold }
+.harbour-sheet .hp-detail { display:block; font-size:12px; color:#535045; margin-top:2px }
+.harbour-sheet .hp-mark { position:relative }
+.harbour-sheet .hp-mark::after { content:""; position:absolute; inset:auto -3px -2px; height:4px; border-top:1.5px solid #794a3988; border-radius:50%; transform:rotate(-3deg) }
+.harbour-sheet .hp-extra { font-size:12px; line-height:1.8 }
+.harbour-sheet .hp-extra strong { display:block; color:#893732; letter-spacing:.14em }
+html.paged .harbour-sheet { margin:8px auto; padding-block:7px }
+html.paged .harbour-sheet .hp-row { padding:4px 0 }
+
 /* ── 승선표·차표: <ticket>. 담황색 카드에 한 가지 잉크로 찍은 표, 왼쪽은 절취선으로 떼는 부본, 번호는 붉은 숫자 ── */
 .tickets { display: grid; grid-template-columns: minmax(0, 520px); justify-content: center; gap: 16px; margin: 2em 0 2.2em; break-inside: avoid; font-size: 13.5px; }
 /* 글씨가 또렷하게: 쉬는 동안엔 돌리지 않고, 그림자는 filter 대신 box-shadow, 반달 홈은 mask 대신 종이색 원 */
@@ -2329,7 +2365,7 @@ html.paged .memo { transform: none; margin: 1.4em auto 1.6em; }
 			<div class="person reveal">
 				<div class="locket">
 					<svg class="locket-bail" viewBox="0 0 80 60" aria-hidden="true"><use href="#bail" style="--ribbon-c:#FFFFFF"/></svg>
-					<div class="locket-frame"><img src="assets/daphne.webp?v=f" alt="다프네 리브스" style="object-position:50% 0%" loading="lazy" /></div>
+					<div class="locket-frame"><span class="locket-crop"><img src="assets/daphne.webp?v=f" alt="다프네 리브스" style="object-position:50% 0%" loading="lazy" /></span></div>
 					<svg class="locket-charm" viewBox="0 0 40 51" role="img" aria-label="월계수 장식">
 						<use href="#charm-ring"/>
 						<path transform="translate(2 12) scale(.9)" d="M6 38Q18 24 22 13Q20 5 33 2Q33 12 24 14L20 22Q26 14 37 17Q32 27 19 24L13 32Q23 26 30 31Q23 38 11 34Z M18 23Q7 18 14 6Q22 11 18 23 M10 32Q0 30 4 18Q12 21 10 32" fill="url(#charm-brass)" fill-rule="evenodd" stroke="#775224" stroke-width="1.15" stroke-linejoin="round"/>
@@ -2844,9 +2880,33 @@ html.paged .memo { transform: none; margin: 1.4em auto 1.6em; }
 		// 번역 자막: 앞뒤 따옴표를 떼어 낸다
 		function unquote(t) { return t.trim().replace(/^[“"‘']+/, '').replace(/[”"’']+$/, '').trim(); }
 		var MORSE = /^[\s　·−\-\.]+$/;
+		function harbourProgramme(raw) {
+			var rows = raw.trim().split('\n').map(function(line) {
+				var fields = line.split('|').map(function(field) { return esc(field.trim()); });
+				var title = fields[1] === '포술 시범' ? '<span class="hp-mark">포술 시범</span>' : fields[1];
+				return '<div class="hp-row"><span class="hp-time">' + fields[0] + '</span><div><strong>' + title +
+					'</strong>' + (fields[2] ? '<span class="hp-detail">' + fields[2] + '</span>' : '') + '</div></div>';
+			});
+			var flags = '';
+			for (var i = 0; i < 8; i++) {
+				var x = 6 + i * 17;
+				flags += '<path transform="translate(' + x + ' ' + (3 + x * (142-x) / 500) + ') rotate(' + (142-2*x)/9 + ')" fill="' +
+					(i % 2 ? '#263e60' : '#a14239') + '" d="M-6 0H6L0 12Z"/>';
+			}
+			return '<section class="harbour-sheet" aria-label="웨스트헤이븐 항구 개방일 행사 순서표">' +
+				'<svg viewBox="0 0 320 32" aria-hidden="true"><g id="hp-flags"><path d="M0 3Q71 23 142 3" fill="none" stroke="currentColor"/>' + flags +
+				'</g><use href="#hp-flags" transform="translate(320 0) scale(-1 1)"/>' +
+				'<g stroke="currentColor" stroke-width="2" fill="none"><circle cx="160" cy="5" r="3"/><path d="M160 8V28M153 11H167M148 17Q149 25 160 28Q171 25 172 17M146 22L148 17L152 20M168 20L172 17L174 22"/></g></svg>' +
+				'<div class="hp-port">WESTHAVEN HARBOUR</div><div class="hp-title">PROGRAMME</div>' +
+				'<div class="hp-date">항구 개방일 행사 순서표　·　8월 10일 금요일</div>' +
+				'<div class="hp-list">' + rows.join('') + '</div>' +
+				'<div class="hp-extra"><strong>전시 및 다과</strong>동쪽 부두　·　항해 기구 전시<br>흰 천막　·　해양 생물 전시<br>다과 천막에서 레모네이드를 드실 수 있습니다.</div></section>';
+		}
 		function paraHtml(para) {
 			para = para.trim();
 			if (!para) return '';
+			var programme = para.match(/^<programme>([\s\S]+)<\/programme>$/);
+			if (programme) return harbourProgramme(programme[1]);
 			var embroidery = para.match(/^<embroidery>\s*([EK])\s*\.?\s*N\s*\.?\s*<\/embroidery>$/i);
 			if (embroidery) {
 				var karl = embroidery[1].toUpperCase() === 'K';
@@ -2880,7 +2940,9 @@ html.paged .memo { transform: none; margin: 1.4em auto 1.6em; }
 			return '';
 		}
 		function letterHtml(inner, attrs, idx) {
-			var from = letterFrom(inner, attrs);
+			// 편지지 타입을 지정하면 수신인에 따른 자동 판정보다 우선한다.
+			var shell = /(?:^|\s)type\s*=\s*(?:"shell"|'shell'|shell)(?=\s|$)/i.test(attrs || '');
+			var from = shell ? 'shell' : letterFrom(inner, attrs);
 			var paras = inner.trim().split(/\n\s*\n/).map(function (x) { return x.trim(); }).filter(Boolean);
 			var psAt = paras.findIndex(function (x) { return /^추신/.test(x); });
 			var lastBody = (psAt > -1 ? psAt : paras.length) - 1;

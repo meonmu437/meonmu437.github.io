@@ -91,7 +91,7 @@ var CHAPTERS = [
 	{ part: 7, title: '조개 무늬 편지지', en: 'Writing Paper Edged with Seashells', body: '' },
 	{ part: 7, title: '신부보다 많이 우는 사람', en: 'The Girl Who Cried More Than the Bride', body: '' },
 	{ part: 7, title: '매주 한 통이라는 약속', en: 'The Promise of a Letter a Week', body: '' },
-	{ part: 7, title: '애슈워스 대위의 대단히 유감스러운 전근', en: 'Captain Ashworth’s Most Regrettable Transfer', body: '' },
+	{ part: 7, title: '벨러미 중위의 대단히 유감스러운 전근', en: 'Lieutenant Bellamy’s Most Regrettable Transfer', body: '' },
 	{ part: 7, title: '해양생물 백과사전의 은밀한 쓰임새', en: 'The Secret Uses of an Encyclopaedia of Marine Life', body: '' },
 	{ part: 7, title: '물범 월터의 연애 사정', en: 'The Love Affairs of Walter the Seal', body: '' },
 	{ part: 7, title: '답장이 오지 않는 동안', en: 'While No Reply Came', body: '' },
