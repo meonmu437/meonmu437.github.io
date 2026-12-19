@@ -130,9 +130,45 @@
 	--gold: #D1B682; --title: var(--gold); --sea: var(--gold); --ribbon: var(--gold); --rule: #3D485C;
 	--veil: rgba(var(--paper-rgb), .93); color-scheme: dark;
 }
+:root[data-read-theme="chart"] {
+	--paper: #E8DFCF; --paper-rgb: 232, 223, 207; --paper-2: #F6EFE2; --letter-bg: var(--paper-2);
+	--ink: #40372F; --ink-en: #593F32; --ink-soft: #776858; --muted: var(--ink-soft);
+	--gold: #94622F; --title: var(--gold); --sea: var(--gold); --ribbon: var(--gold); --rule: #D9C9AF;
+	--veil: rgba(var(--paper-rgb), .93); color-scheme: light;
+}
+:root[data-read-theme="breeze"] {
+	--paper: #D6E4E1; --paper-rgb: 214, 228, 225; --paper-2: #EDF4F1; --letter-bg: var(--paper-2);
+	--ink: #293E40; --ink-en: #255B5C; --ink-soft: #607273; --muted: var(--ink-soft);
+	--gold: #A3543D; --title: var(--gold); --sea: var(--gold); --ribbon: var(--gold); --rule: #BFD4CF;
+	--veil: rgba(var(--paper-rgb), .93); color-scheme: light;
+}
+:root[data-read-theme="storm"] {
+	--paper: #141E23; --paper-rgb: 20, 30, 35; --paper-2: #1E2D33; --letter-bg: var(--paper-2);
+	--ink: #DCE3DF; --ink-en: #AED7D3; --ink-soft: #9FAFB3; --muted: var(--ink-soft);
+	--gold: #E0B47C; --title: var(--gold); --sea: var(--gold); --ribbon: var(--gold); --rule: #384D54;
+	--veil: rgba(var(--paper-rgb), .93); color-scheme: dark;
+}
+:root[data-read-theme="fireside"] {
+	--paper: #E8DED5; --paper-rgb: 232, 222, 213; --paper-2: #F6EFE8; --letter-bg: var(--paper-2);
+	--ink: #423632; --ink-en: #63443D; --ink-soft: #786762; --muted: var(--ink-soft);
+	--gold: #8D4C50; --title: var(--gold); --sea: var(--gold); --ribbon: var(--gold); --rule: #DBC9BF;
+	--veil: rgba(var(--paper-rgb), .93); color-scheme: light;
+}
+:root[data-read-theme="snowfall"] {
+	--paper: #DFE1EA; --paper-rgb: 223, 225, 234; --paper-2: #F1F2F7; --letter-bg: var(--paper-2);
+	--ink: #373947; --ink-en: #504E6D; --ink-soft: #6C6D80; --muted: var(--ink-soft);
+	--gold: #85617F; --title: var(--gold); --sea: var(--gold); --ribbon: var(--gold); --rule: #CFD1DF;
+	--veil: rgba(var(--paper-rgb), .93); color-scheme: light;
+}
+:root[data-read-theme="midnight"] {
+	--paper: #1C1C28; --paper-rgb: 28, 28, 40; --paper-2: #282836; --letter-bg: var(--paper-2);
+	--ink: #E1DFE5; --ink-en: #CEC4DD; --ink-soft: #AAA6BB; --muted: var(--ink-soft);
+	--gold: #D8BB92; --title: var(--gold); --sea: var(--gold); --ribbon: var(--gold); --rule: #454457;
+	--veil: rgba(var(--paper-rgb), .93); color-scheme: dark;
+}
 :root[data-read-theme][data-read-theme] .letter:not(.is-from) { background: var(--letter-bg); }
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"])[data-read-theme] .telegram { background: #2a2a22; color: #e8dfc4; }
-:root[data-read-theme]:not([data-read-theme="cabin"]):not([data-read-theme="moon"], [data-read-theme="nocturne"])[data-read-theme] .telegram { background: #ece0bf; color: #2a2418; }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"])[data-read-theme] .telegram { background: #2a2a22; color: #e8dfc4; }
+:root[data-read-theme]:not([data-read-theme="cabin"]):not([data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"])[data-read-theme] .telegram { background: #ece0bf; color: #2a2418; }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; }
@@ -871,6 +907,16 @@ html.paged .tide { transition: width .4s ease; }
 /* 첫 글자: 붉은 리본색 머리글자 */
 .prose > p:first-child::first-letter { float: left; margin: .12em .12em 0 0; font-size: 3.1em; line-height: .9; color: var(--ribbon); }
 .prose .scene { display: block; width: 28px; height: 28px; margin: 2.2em auto; color: var(--gold); }
+.prose .scene .scene-shell, .prose .scene .scene-rose { display: none; }
+.prose .scene .scene-compass, .prose .scene .scene-snow { display: none; }
+#reader[data-zone="roybert"] .scene .scene-anchor,
+#reader[data-zone="winster"] .scene .scene-anchor { display: none; }
+#reader[data-zone="roybert"] .scene .scene-compass,
+#reader[data-zone="winster"] .scene .scene-snow { display: inline; }
+#reader[data-zone="karl"] .scene .scene-anchor,
+#reader[data-zone="isir"] .scene .scene-anchor { display: none; }
+#reader[data-zone="karl"] .scene .scene-shell,
+#reader[data-zone="isir"] .scene .scene-rose { display: inline; }
 
 /* 영어 대사 + 바로 아래 한글 번역 */
 .dlg { margin: 0 0 1.2em; }
@@ -952,8 +998,8 @@ html.paged .tide { transition: width .4s ease; }
 .prose .letter.ltr-erich .morse { color: var(--nv); }
 
 /* 어두운 화면에서는 종이를 살짝 낮춘다 */
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"]) .prose .letter.ltr-erich { filter: brightness(.9); }
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"]) .prose .letter.ltr-eliz { filter: brightness(.9) drop-shadow(0 4px 10px rgba(0, 0, 0, .35)); }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"]) .prose .letter.ltr-erich { filter: brightness(.9); }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"]) .prose .letter.ltr-eliz { filter: brightness(.9) drop-shadow(0 4px 10px rgba(0, 0, 0, .35)); }
 /* 주의: 페이지형(다단)에서 opacity를 쓰면 안쪽 장식이 안 그려지는 문제가 있어 filter로 낮춘다 */
 .prose .morse { text-align: center; color: var(--sea); font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: .9em; letter-spacing: .08em; line-height: 2.1; word-break: break-all; }
 
@@ -1067,12 +1113,12 @@ html.paged .note-rule { break-after: avoid; }
 .note-rule { margin: .2em 0 1em; border: 0; border-top: 1.5px solid rgba(34, 54, 92, .7); }
 .prose .note .note-title { margin: 0 0 .4em; font-weight: 700; letter-spacing: .04em; color: var(--nt); }
 .prose .note > :last-child { margin-bottom: 0; }
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"]) .prose .note { filter: brightness(.9); }
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"]) .prose .memo:not(.is-torn) { filter: brightness(.9); }
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"]) .prose .sketch img { filter: brightness(.9); }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"]) .prose .note { filter: brightness(.9); }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"]) .prose .memo:not(.is-torn) { filter: brightness(.9); }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"]) .prose .sketch img { filter: brightness(.9); }
 /* 여러 쪽에 걸친 큰 블록에 filter를 걸면 첫 쪽 머리가 안 그려져서, 종이 색 자체를 낮춘다 */
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"]) .prose .settle { --sp: #DDD3BB; --si: #28211A; --sk: #5C5041; }
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"]) .prose .memo.is-torn { filter: brightness(.9) drop-shadow(0 4px 10px rgba(0, 0, 0, .35)); }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"]) .prose .settle { --sp: #DDD3BB; --si: #28211A; --sk: #5C5041; }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"]) .prose .memo.is-torn { filter: brightness(.9) drop-shadow(0 4px 10px rgba(0, 0, 0, .35)); }
 @media (max-width: 560px) { .note { --ml: 34px; } .note-meta { margin-left: 0; text-align: left; width: 100%; } }
 
 /* ── 타자기로 친 글씨: 원통에서 막 들어 올린 종이 한 장 ── */
@@ -1093,7 +1139,7 @@ html.paged .note-rule { break-after: avoid; }
 .typed .tk { display: inline-block; color: rgba(var(--tk), var(--o, 1)); transform: translate(var(--dx, 0), var(--dy, 0)) rotate(var(--r, 0)); text-shadow: 0 0 .4px rgba(var(--tk), .6); }
 /* 세게 눌러 가장자리가 번진 글자: {A} */
 .typed .tk-heavy { color: rgb(var(--tk)); text-shadow: 0 0 .7px rgba(var(--tk), 1), .6px .4px 1.6px rgba(var(--tk), .7), -.5px -.3px 3px rgba(var(--tk), .45), .3px .8px 4px rgba(var(--tk), .25); }
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"]) .typed-sheet { filter: brightness(.9); }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"]) .typed-sheet { filter: brightness(.9); }
 /* 양피지 배경과 겹치지 않게 누렇게 바랜 종이 */
 :root:is([data-read-theme="paper"], [data-read-theme="freesia"], [data-read-theme="sonata"]) .typed { --tp: #E8DCC2; }
 :root:is([data-read-theme="paper"], [data-read-theme="freesia"], [data-read-theme="sonata"]) .typed-sheet { box-shadow: 0 0 0 1px rgba(120, 95, 60, .12), 0 1px 2px rgba(60, 40, 20, .16), 0 10px 24px rgba(60, 40, 20, .16); }
@@ -1133,7 +1179,7 @@ html.paged .note-rule { break-after: avoid; }
 /* 넓은 스크롤 화면에서는 신문처럼 두 단으로 */
 @media (min-width: 760px) { html:not(.paged) .essay-body { columns: 2; column-gap: 28px; column-rule: 1px solid color-mix(in srgb, var(--nr) 25%, transparent); } }
 html.paged .essay { break-before: column; margin-top: 0; }
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"]) .prose .essay { filter: brightness(.9); }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"]) .prose .essay { filter: brightness(.9); }
 /* ── 신문 기사 스크랩: 사교란 기사 한 단을 가위로 오려 낸 좁은 지면 ── */
 .news { --np: #ECE6D5; --nk: #24211C; --nm: #6B6356; --nr: #2E2A24; width: min(100%, 34em); margin: 2.4em auto; }
 .news-sheet {
@@ -1177,7 +1223,7 @@ html.paged .news { width: auto; margin: 1.6em 4px; }
 html.paged .news-sheet { box-shadow: 0 1px 2px rgba(40, 30, 15, .16), 0 10px 22px rgba(40, 30, 15, .12); }
 html.paged .news-mast, html.paged .news-head, html.paged .news-end { break-inside: avoid; }
 html.paged .news-mast, html.paged .news-head { break-after: avoid; }
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"]) .prose .news-sheet { filter: brightness(.9); }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"]) .prose .news-sheet { filter: brightness(.9); }
 @media (max-width: 560px) {
 	.news-sheet { padding: 18px 16px 20px; }
 	.prose .news .news-title { font-size: 1.34em; }
@@ -1284,7 +1330,7 @@ html.paged .harbour-sheet .hp-row { padding:4px 0 }
 @keyframes tk-flutter { 0%, 100% { transform: none; } 30% { transform: rotate(2.6deg) translateY(-6px) skewY(-1deg); } 65% { transform: rotate(-1.2deg) translateY(2px) skewY(.6deg); } }
 html:not(.paged) .tickets.is-in .ticket.is-flutter { animation: tk-flutter 1.15s ease-in-out 3; }
 @media (prefers-reduced-motion: reduce) { .tickets.is-in .ticket.is-flutter { animation: none !important; } }
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"]) .prose .tk-card { --tp: #DCD3BC; }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"]) .prose .tk-card { --tp: #DCD3BC; }
 /* 긴 항구명은 절취부에서 세로로 읽는다. */
 .tk-stub-route { writing-mode: vertical-rl; transform: rotate(180deg); flex-direction: column; gap: 1px; align-items: center; }
 .tk-stub { gap: 6px; padding-block: 10px; }
@@ -1430,7 +1476,7 @@ html.paged .tickets { margin: 1.4em 4px 1.8em; }
 .bro-book > .bc-wrap { height:auto; aspect-ratio: 7/10; transform:rotate(-1deg); box-shadow: 1px 1px #967952,3px 3px #f0e5ca,4px 4px #937c5a,6px 6px #f5edd8,7px 7px #b39971,7px 14px 22px #35220f38; }
 .bro-hint { display:inline-block; margin-top:1.55em; border-bottom:1px solid; color:var(--muted); font:700 .86em/1.9 'Gowun Batang',serif; }
 .bro-book:hover .bro-hint { color:var(--ink); }
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"]) .prose .bro-book { filter: brightness(.9); }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"]) .prose .bro-book { filter: brightness(.9); }
 /* 모달: 잡지처럼 넘겨 본다. 넓은 화면은 두 쪽 펼침(표지는 오른쪽에 혼자), 좁은 화면은 한 쪽씩.
    내용은 판형(--pw × --ph)에 맞춰 쪽으로 나눠 두고(broPaginate), 넘길 때는 책등을 축으로 종이 한 장이 돌아간다 */
 html.bro-open, html.bro-open body { overflow: hidden; }
@@ -1892,6 +1938,27 @@ html.paged .memo { transform: none; margin: 1.4em auto 1.6em; }
 .album-caption b { letter-spacing:.16em; }
 .album-copy { font:400 calc(1em - 2px)/1.85 'Gowun Batang',serif; text-wrap:balance; }
 .album-copy span { display:block; margin-top:.7em; color:#764635; }
+/* 도도호의 접힌 해도 */
+.bro-book.crew-map { width:min(92%, 21em, 62svh); }
+.crew-fold {
+	display:grid; grid-template-columns:repeat(3,1fr); position:relative;
+	aspect-ratio:1.85; transform:rotate(-3deg); color:#70432b;
+	filter:drop-shadow(2px 6px 4px #39281138);
+}
+.crew-fold i {
+	background:#eddaba url("sketch/도도호 승조원.webp") 100% 20% / 1800% auto;
+	border:1px solid #b49b71;
+	transform:skewY(-6deg); box-shadow:inset -7px 0 12px #70522717,0 2px #dfc599;
+}
+.crew-fold i:nth-child(2) { transform:skewY(6deg); background-position:0 53%; filter:brightness(.92); }
+.crew-fold i:nth-child(3) { background-position:100% 55%; }
+.crew-fold strong {
+	position:absolute; inset:24% 14%; display:grid; place-content:center;
+	background:#f6e8cb; border:3px double #9e8059; box-shadow:1px 2px 3px #44351b33;
+	font:700 1.04em/1.5 'Gowun Batang',serif;
+}
+.crew-fold svg { display:block; margin:0 auto .2em; width:1.65em; height:1.65em; --paper:#f6e8cb; }
+html:has(.album-zoom[open]) { overflow:hidden; }
 .album-zoom { padding:0; border:0; background:transparent; max-width:96vw; max-height:96dvh; }
 .album-zoom::backdrop { background:#0c110ff2; }
 .album-zoom img { display:block; max-width:96vw; max-height:94dvh; cursor:zoom-out; }
@@ -2096,6 +2163,12 @@ html.paged .memo { transform: none; margin: 1.4em auto 1.6em; }
 					<button type="button" role="menuitemradio" data-rt="sonata" data-set="isir" hidden><i style="background:#F7F3EA;border-color:#947345"></i><span><b>🎼 Sonata · 소나타</b><small>Ivory &amp; Sonata</small></span></button>
 					<button type="button" role="menuitemradio" data-rt="pastorale" data-set="isir" hidden><i style="background:#EFF2EA;border-color:#9B5E65"></i><span><b>🌿 Pastorale · 전원곡</b><small>Laurel &amp; Rose</small></span></button>
 					<button type="button" role="menuitemradio" data-rt="nocturne" data-set="isir" hidden><i style="background:#232B39;border-color:#D1B682"></i><span><b>🪻 Nocturne · 야상곡</b><small>Bluebell Nocturne</small></span></button>
+					<button type="button" role="menuitemradio" data-rt="chart" data-set="roybert" hidden><i style="background:#F6EFE2;border-color:#94622F"></i><span><b>🗺️ Chart · 해도</b><small>The Old Chart</small></span></button>
+					<button type="button" role="menuitemradio" data-rt="breeze" data-set="roybert" hidden><i style="background:#EDF4F1;border-color:#A3543D"></i><span><b>🧭 Breeze · 산들바람</b><small>Mediterranean Breeze</small></span></button>
+					<button type="button" role="menuitemradio" data-rt="storm" data-set="roybert" hidden><i style="background:#1E2D33;border-color:#E0B47C"></i><span><b>🌪️ Storm · 폭풍</b><small>Eye of the Storm</small></span></button>
+					<button type="button" role="menuitemradio" data-rt="fireside" data-set="winster" hidden><i style="background:#F6EFE8;border-color:#8D4C50"></i><span><b>🕯️ Fireside · 난롯가</b><small>By the Fireside</small></span></button>
+					<button type="button" role="menuitemradio" data-rt="snowfall" data-set="winster" hidden><i style="background:#F1F2F7;border-color:#85617F"></i><span><b>❄️ Snowfall · 눈 내리는 날</b><small>The First Snow</small></span></button>
+					<button type="button" role="menuitemradio" data-rt="midnight" data-set="winster" hidden><i style="background:#282836;border-color:#D8BB92"></i><span><b>🌙 Midnight · 한밤중</b><small>Winter Anchorage</small></span></button>
 					<div class="dlg-color">
 						<p class="dlg-color-head">대사 색 <small>(이 모드에만 적용)</small><button type="button" class="dlg-reset" id="dlg-reset">기본값</button></p>
 						<div class="dlg-row"><span>영문</span><input type="color" id="dlg-en-pick" aria-label="영문 대사 색"><input type="text" id="dlg-en-hex" maxlength="7" spellcheck="false" placeholder="#000000" aria-label="영문 대사 색 코드"></div>
@@ -2413,7 +2486,7 @@ html.paged .memo { transform: none; margin: 1.4em auto 1.6em; }
 				<div class="person-body" style="--c:#963D35">
 					<p class="role"><span class="seal"></span>Of the Storm</p>
 					<p class="role-ko">거침없는 폭풍</p>
-					<h3 lang="en">Roybert Burns</h3>
+					<h3 lang="en">Royberr Burns</h3>
 					<figure class="p-letter is-erich">
 						<div class="ltr-crest" aria-hidden="true"><svg><use href="#anchor"/></svg><span>H.M.S. ROWAN</span></div>
 						<blockquote class="pl-body">
@@ -2677,6 +2750,19 @@ html.paged .memo { transform: none; margin: 1.4em auto 1.6em; }
 		<symbol id="anchor" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
 			<circle cx="14" cy="5" r="2.2"/><path d="M14 7.2V24M9 11h10M5 17c0 4 4.5 7 9 7s9-3 9-7M3.5 18.5 5 17l1.8 1.3M24.5 18.5 23 17l-1.8 1.3"/>
 		</symbol>
+		<symbol id="scene-shell" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+			<path d="M10 22C7 19 2.5 15 3 11c.2-2 2-3.2 3.7-2.9.4-2.5 2.7-3.5 4.7-2.6 1.3-2.1 4-2.1 5.3 0 2-.9 4.3.1 4.7 2.6C23 7.8 24.8 9 25 11c.5 4-4 8-7 11l1 2H9zM10 22h8M12 20 7 11m6 9-2-12m3 12V7m1 13 2-12m-1 12 5-9"/>
+		</symbol>
+		<symbol id="scene-rose" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+			<path d="M11 15C7 15 5 12 6 9 4 6 7 3 10 4c2-3 6-2 8 0 4-1 6 3 4 5 1 3-2 6-6 6zM9 11c-1-2 .4-5 3-5 2-1 5 0 6 2 1 3-2 5-5 4-2-.5-2-2-.4-3.1 1.1-.7 2.3-.1 2.5.9M14 15c0 4-.8 7-2 10m2-5c1-3 4-4 7-3-1 3-3 4-7 3m-1 2c-1-3-4-4-7-3 1 3 4 4 7 3"/>
+		</symbol>
+		<symbol id="scene-compass" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="14" cy="14" r="8.8"/>
+			<path d="m14 3 2.5 8.5L25 14l-8.5 2.5L14 25l-2.5-8.5L3 14l8.5-2.5z" fill="var(--paper)"/>
+		</symbol>
+		<symbol id="scene-snow" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+			<path d="M14 2v24M3.6 8l20.8 12M3.6 20 24.4 8M11 5l3 3 3-3m-6 18 3-3 3 3M4.7 12.1l4.1-1.1-1.1-4.1m12.6 14.2-1.1-4.1 4.1-1.1M4.7 15.9 8.8 17l-1.1 4.1M20.3 6.9 19.2 11l4.1 1.1"/>
+		</symbol>
 	</svg>
 
 	<div id="yt-holder"><div id="yt-player"></div></div>
@@ -2715,7 +2801,7 @@ html.paged .memo { transform: none; margin: 1.4em auto 1.6em; }
 			5: { zone: 'karl', ko: '해파리에게도 심장이 있는가', en: 'Do Jellyfish Have Hearts?' },
 			6: { zone: 'karl', ko: '친구라는 대단히 불쾌한 단어', en: 'That Most Disagreeable Word, “Friend”' },
 			7: { zone: 'karl', ko: '물범은 편지를 쓰지 않는다', en: 'Seals Do Not Write Letters' },
-			8: { zone: 'karl', ko: '이번에는 물범 이야기가 아닙니다', en: 'This Time, It Is Not About the Seal' },
+			8: { zone: 'karl', ko: '봄은 첫 기차로 온다', en: 'Spring Takes the First Train' },
 			9: { zone: 'isir', en: 'A Trifling Difficulty for a Ladies’ Man', ko: '바람둥이에게 생긴 사소한 문제' },
 			10: { zone: 'isir', en: 'On the Captain’s Ignorance of Love Letters', ko: '연애편지에 관한 함장님의 무지' },
 			11: { zone: 'isir', en: 'The Binding Force of a Promise to Return', ko: '돌아오겠다는 약속의 효력' },
@@ -2748,7 +2834,7 @@ html.paged .memo { transform: none; margin: 1.4em auto 1.6em; }
 			{ id: 'erich', ko: '에리히 노스윈 · 엘리자베스 리브스', en: 'Erich Northwin & Elizabeth Reeves' },
 			{ id: 'karl', ko: '카를 노스윈 · 리디아 리브스', en: 'Karl Northwin & Lydia Reeves' },
 			{ id: 'isir', ko: '이시르 에버레인 · 다프네 리브스', en: 'Isir Everlaine & Daphne Reeves' },
-			{ id: 'roybert', ko: '로이베르 번즈 · 에스텔라 로세티', en: 'Roybert Burns & Estella Rossetti' },
+			{ id: 'roybert', ko: '로이베르 번즈 · 에스텔라 로세티', en: 'Royberr Burns & Estella Rossetti' },
 			{ id: 'winster', ko: '윈스터 체트윈드 · 아즈로흐 아라비스', en: 'Winster Chetwynd & Azrooh Aravis' }
 		];
 		function partOf(n) { return PARTS[CHAPTERS[n - 1].part] || {}; }
@@ -2915,7 +3001,7 @@ html.paged .memo { transform: none; margin: 1.4em auto 1.6em; }
 				return '<div class="glove-monogram"><img src="assets/' + image + '.svg" alt="' + alt + '" width="360" height="142"></div>';
 			}
 			// 장면 전환: '* * *' 또는 전각 '＊　＊　＊'(사이 공백은 반각·전각 아무거나)
-			if (/^[*＊](?:[ \t　]*[*＊]){2}$/.test(para)) return '<svg class="scene" aria-hidden="true"><use href="#anchor"/></svg>';
+			if (/^[*＊](?:[ \t　]*[*＊]){2}$/.test(para)) return '<svg class="scene" aria-hidden="true"><use class="scene-anchor" href="#anchor"/><use class="scene-shell" href="#scene-shell"/><use class="scene-rose" href="#scene-rose"/><use class="scene-compass" href="#scene-compass"/><use class="scene-snow" href="#scene-snow"/></svg>';
 			var ending = para.match(/^The End\.\s*<sub>([^<]+)<\/sub>\s*<sub>([^<]+)<\/sub>$/);
 			if (ending) return '<div class="book-end"><img src="assets/blue-bow.svg" width="180" height="100" alt="">' +
 				'<strong lang="en">The End.</strong><small lang="en">' + esc(ending[1]) + '</small><small>' + esc(ending[2]) + '</small></div>';
@@ -3403,7 +3489,7 @@ html.paged .memo { transform: none; margin: 1.4em auto 1.6em; }
 				'<div class="album-caption"><i lang="en">'+esc(title)+'</i><b>'+esc(room)+'</b></div>'+
 				'<p class="album-copy">'+esc(text)+'<span>'+esc(note).replace(/\n/g, '<br>')+'</span></p>';
 		}
-		function enlargeAlbum(image) {
+		function enlargeAlbum(image, host = BK.modal) {
 			const dialog = document.createElement('dialog');
 			dialog.className = 'album-zoom';
 			dialog.setAttribute('aria-label',image.alt);
@@ -3411,7 +3497,7 @@ html.paged .memo { transform: none; margin: 1.4em auto 1.6em; }
 			dialog.insertAdjacentHTML('beforeend','<button type="button" aria-label="확대 보기 닫기">×</button>');
 			dialog.onclick = () => dialog.close();
 			dialog.onclose = () => dialog.remove();
-			BK.modal.appendChild(dialog);
+			host.appendChild(dialog);
 			dialog.showModal();
 		}
 
@@ -3849,7 +3935,7 @@ html.paged .memo { transform: none; margin: 1.4em auto 1.6em; }
 		document.addEventListener('click', function (e) {
 			var album = e.target.closest('.album-link');
 			if (album) { openBrochure('margate', album); return; }
-			var book = e.target.closest('.bro-book');
+			var book = e.target.closest('.bro-book[data-bro]');
 			if (book) { openBrochure(book.dataset.bro, book); return; }
 			if (!BK || !e.target.closest('.bro-modal')) return;
 			if (e.target.closest('.bro-close') || e.target.classList.contains('bro-backdrop')) { closeBrochure(); return; }
@@ -3964,8 +4050,21 @@ html.paged .memo { transform: none; margin: 1.4em auto 1.6em; }
 			return '<div class="engraved">' + rows + ko + '</div>';
 		}
 		// 리디아의 스케치: <sketch>해파리</sketch> — sketch/해파리.webp 한 장을 본문 사이에 그림만 넣는다 (dev/sketch-sync.py로 만든 파일)
+		$('prose').addEventListener('click', function (event) {
+			var button = event.target.closest('.crew-map');
+			if (!button) return;
+			var image = new Image();
+			image.src = button.dataset.src;
+			image.alt = '에스텔라가 해도에 그린 도도호 승조원 명부';
+			enlargeAlbum(image, document.body);
+		});
 		function sketchHtml(inner, watercolour) {
 			var name = inner.trim().replace(/\s+/g, ' ').normalize('NFC');
+			if (name === '도도호 승조원') {
+				return '<div class="bro"><button type="button" class="bro-book crew-map" aria-haspopup="dialog" data-src="sketch/' + encodeURIComponent(name) + '.webp">' +
+					'<span class="crew-fold"><i></i><i></i><i></i><strong><svg aria-hidden="true"><use href="#scene-compass"/></svg>도도호 승조원 명부</strong></span>' +
+					'<span class="bro-hint">접힌 해도 펼치기　›</span></button></div>';
+			}
 			return '<figure class="sketch' + (watercolour ? ' watercolour' : '') + '" data-name="' + esc(name) + '"><img src="sketch/' + encodeURIComponent(name) + '.webp" alt="' + esc(name) + '" decoding="async" onerror="this.parentNode.classList.add(\'is-missing\')" onload="window.WH && WH.relayout()"></figure>';
 		}
 		// 리디아의 수첩: <memo>연필로 적은 줄</memo>
@@ -4144,6 +4243,7 @@ html.paged .memo { transform: none; margin: 1.4em auto 1.6em; }
 			// 장에서 바로 시작했다면 표지가 숨겨진 채라 문구 폭을 못 맞췄다: 표지가 보일 때 다시 맞춘다
 			if (!reading) fitLines();
 			$('reader').hidden = !reading;
+			$('reader').dataset.zone = reading ? zoneOf(n) : '';
 			$('bar').classList.toggle('is-reading', reading);
 			var drawerOpen = {}; if (reading) drawerOpen[CHAPTERS[n - 1].part] = true;
 			$('drawer-toc').innerHTML = tocHtml(n, drawerOpen);
@@ -4192,9 +4292,12 @@ html.paged .memo { transform: none; margin: 1.4em auto 1.6em; }
 		function pos() { return pageCount > 1 ? page / (pageCount - 1) || 0.0001 : 0; }
 		// 뷰어 색상 테마: 책(구역)마다 세 가지. 에리히의 책은 양피지·해무·야간 당직, 카를의 책은 프리지아·조수웅덩이·달빛해파리.
 		// 고른 테마는 책마다 따로 기억한다 (에리히 'wh-read-theme', 카를 'wh-read-theme-karl'). 테마 세트가 없는 책은 에리히의 것을 쓴다
-		var RT = { paper: '🪶', fog: '🌫️', cabin: '⚓', freesia: '🌼', tide: '🐚', moon: '🪼', sonata: '🎼', pastorale: '🌿', nocturne: '🪻' };
+		var RT = { paper: '🪶', fog: '🌫️', cabin: '⚓', freesia: '🌼', tide: '🐚', moon: '🪼', sonata: '🎼', pastorale: '🌿', nocturne: '🪻',
+			chart: '🗺️', breeze: '🧭', storm: '🌪️', fireside: '🕯️', snowfall: '❄️', midnight: '🌙' };
 		var RT_SETS = { erich: { def: 'paper', ids: ['paper', 'fog', 'cabin'] }, karl: { def: 'freesia', ids: ['freesia', 'tide', 'moon'] },
-			isir: { def: 'sonata', ids: ['sonata', 'pastorale', 'nocturne'] } };
+			isir: { def: 'sonata', ids: ['sonata', 'pastorale', 'nocturne'] },
+			roybert: { def: 'breeze', ids: ['chart', 'breeze', 'storm'] },
+			winster: { def: 'snowfall', ids: ['fireside', 'snowfall', 'midnight'] } };
 		var rtPick = {}; // 이번에 고른 것 (저장소를 못 쓰는 환경에서도 유지)
 		function rtZone() {
 			var n = +location.hash.slice(2), z = n >= 1 && n <= CHAPTERS.length ? zoneOf(n) : ZONES[0].id;
@@ -4221,7 +4324,13 @@ html.paged .memo { transform: none; margin: 1.4em auto 1.6em; }
 		// 대사 색: 테마마다 따로 #RRGGBB로 저장, 없으면 테마 기본색
 		var DLG_DEF = { paper: { en: '#352D27', ko: '#74695D' }, fog: { en: '#25302B', ko: '#56635C' }, cabin: { en: '#EBE8DF', ko: '#A4B0BC' },
 			freesia: { en: '#463E34', ko: '#786D5D' }, tide: { en: '#304541', ko: '#596F69' }, moon: { en: '#D5DFE5', ko: '#9DAFBE' },
-			sonata: { en: '#554238', ko: '#786B5F' }, pastorale: { en: '#365747', ko: '#647267' }, nocturne: { en: '#C3CDE5', ko: '#A3AEC0' } };
+			sonata: { en: '#554238', ko: '#786B5F' }, pastorale: { en: '#365747', ko: '#647267' }, nocturne: { en: '#C3CDE5', ko: '#A3AEC0' },
+			chart: { en: '#593F32', ko: '#776858' },
+			breeze: { en: '#255B5C', ko: '#607273' },
+			storm: { en: '#AED7D3', ko: '#9FAFB3' },
+			fireside: { en: '#63443D', ko: '#786762' },
+			snowfall: { en: '#504E6D', ko: '#6C6D80' },
+			midnight: { en: '#CEC4DD', ko: '#AAA6BB' } };
 		var dlgColors = {};
 		try { dlgColors = JSON.parse(store.get('wh-dlg') || '{}') || {}; } catch (e) {}
 		function hexOk(v) { return /^#[0-9a-f]{6}$/i.test(v); }
@@ -4417,7 +4526,7 @@ html.paged .memo { transform: none; margin: 1.4em auto 1.6em; }
 		$('drawer-back').onclick = closeDrawer;
 		addEventListener('keydown', function (e) {
 			if (e.key === 'Escape') closeDrawer();
-			if ($('reader').hidden || e.target.closest('input, textarea')) return;
+			if ($('reader').hidden || e.target.closest('input, textarea, .album-zoom, .crew-map')) return;
 			var n = +location.hash.slice(2);
 			if (paged) {
 				if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); turn(-1); }
