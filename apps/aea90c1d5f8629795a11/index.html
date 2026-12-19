@@ -414,6 +414,7 @@ html:not(.intro-done) .after-intro .reveal.is-in { opacity: 0; transform: transl
 
 .divider { display: block; width: min(88%, 380px); height: auto; margin: 56px auto; color: var(--gold); overflow: visible; }
 /* 프로필 바로 아래에 목차가 이어진다 (사이에 구분선 없이 여백만) */
+.persons .p-letter:empty { min-height: 150px; }
 .persons + .contents { margin-top: clamp(72px, 9vw, 96px); }
 
 /* 두 사람의 표제와 로켓에 매단 황동 장식 */
@@ -467,7 +468,7 @@ html:not(.intro-done) .after-intro .reveal.is-in { opacity: 0; transform: transl
 .person .role-ko { margin: 4px 0 0; color: var(--ink); font-size: 14px; font-weight: 700; line-height: 1.5; letter-spacing: .1em; text-indent: .1em; }
 .person .role-ko + h3 { margin-top: 8px; }
 .person h3 { margin: 2px 0 6px; font: 400 clamp(28px, 3.6vw, 36px)/1.15 'Pinyon Script', cursive; }
-.person .seal { display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; vertical-align: 2px; background: var(--c); }
+.person .seal { display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; vertical-align: 2px; background: var(--ribbon-c); }
 .person-body { display: flex; flex-direction: column; align-items: center; width: 100%; }
 /* 로켓에 딸린 편지: 본문 편지지와 같은 종이, 손글씨 서명 */
 .p-letter {
@@ -541,6 +542,55 @@ html:not(.intro-done) .after-intro .reveal.is-in { opacity: 0; transform: transl
 }
 
 /* ── 서문: 독자에게 부치는 글. 교정지 한 장(실물 종이라 테마와 상관없이 밝은 종이). 접으면 제목만 남는다 ── */
+:root {
+	--karl-ribbon: #263D50;
+	--isir-ribbon: #79BFEA;
+	--royberr-ribbon: #963D35;
+	--winster-ribbon: #646C78;
+	--alistair-ribbon: #439DAB;
+}
+.chronicle {
+	margin: 42px auto 58px; padding: 24px 0 28px; text-align: center;
+	border-block: 3px double var(--rule); color: var(--ink);
+}
+.chronicle h2 { margin: 0; font: 500 14px/1.6 'Gowun Batang',serif; letter-spacing: .06em; }
+.chronicle h2 span { display: block; font: 400 clamp(30px,5vw,42px)/1.35 'Pinyon Script',cursive; color: var(--gold); letter-spacing: normal; }
+.chronicle [data-person="erich"] { --dot: var(--blue); }
+.chronicle [data-person="karl"] { --dot: var(--karl-ribbon); }
+.chronicle [data-person="isir"] { --dot: var(--isir-ribbon); }
+.chronicle [data-person="royberr"] { --dot: var(--royberr-ribbon); }
+.chronicle [data-person="winster"] { --dot: var(--winster-ribbon); }
+.chronicle [data-person="alistair"] { --dot: var(--alistair-ribbon); }
+.chron-key {
+	display: flex; flex-wrap: wrap; justify-content: center; gap: 6px clamp(8px,2vw,22px);
+	list-style: none; padding: 0; margin: 12px 0 22px; font-size: clamp(12px,2.8vw,14px);
+}
+.chron-key li { display: flex; align-items: center; gap: 5px; }
+.chron-years { display: flex; }
+.chron-years > div { flex: var(--count); min-width: 0; }
+.chron-years > div + div { border-left: 1px solid var(--rule); }
+.chron-years h3 { margin: 0 3px 16px; font: 600 21px/1.5 'EB Garamond',serif; color: var(--gold); border-bottom: 1px solid var(--rule); }
+.chron-years ol { display: grid; grid-template-columns: repeat(var(--count),1fr); list-style: none; padding: 0; margin: 0; }
+.chron-years li { position: relative; padding-top: 13px; border-top: 1px solid var(--rule); font-size: 13px; line-height: 1.7; }
+.chron-key li::before, .chron-years li::before {
+	content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--dot);
+}
+.chron-years li::before { position: absolute; top: 0; left: 50%; transform: translate(-50%,-50%); }
+.chron-years small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.chron-years time { display: block; font-size: 12px; color: var(--ink-soft); }
+.chron-years b { font-weight: 700; letter-spacing: -.04em; }
+@media (max-width: 1030px) {
+	.chronicle { max-width: 490px; padding-block: 18px; }
+	.chron-years { display: block; text-align: left; }
+	.chron-years > div { display: grid; grid-template-columns: 16% 1fr; }
+	.chron-years > div + div { border-left: 0; border-top: 1px solid var(--rule); margin-top: 8px; padding-top: 8px; }
+	.chron-years h3 { margin: 0; border: 0; font-size: 18px; line-height: 36px; }
+	.chron-years ol { display: block; }
+	.chron-years li { display: grid; grid-template-columns: 42% 1fr; align-items: center; min-height: 36px; padding: 4px 0 4px 12px; border: 0; border-left: 1px solid var(--rule); word-break: keep-all; }
+	.chron-years li::before { top: 50%; left: 0; }
+	.chron-years b { font-size: clamp(12px,3.4vw,14px); }
+}
+
 .preface {
 	--pp: #F6F0E2; --pt: #2E2824; --ps: #75695C; --pg: #A8864A; --eink: #6E3C41;
 	/* 에리히의 교정: 또렷한 파란 잉크 (표지 인물 소개에서 에리히를 나타내는 파랑) */
@@ -920,6 +970,23 @@ html.paged .tide { transition: width .4s ease; }
 
 /* 영어 대사 + 바로 아래 한글 번역 */
 .dlg { margin: 0 0 1.2em; }
+.sea-signal {
+	display: flex; align-items: center; gap: .85em; width: fit-content;
+	max-width: 94%; margin: 1.7em 0; text-align: left;
+}
+.sea-signal.rowan { margin-left: auto; flex-direction: row-reverse; text-align: right; }
+.sea-signal svg { width: 2.5em; flex: none; color: var(--gold); }
+.sea-signal header {
+	display: flex; align-items: center; gap: .65em; margin-bottom: .35em;
+	font: 600 .88em/1.4 'EB Garamond',serif; letter-spacing: .09em;
+	text-transform: uppercase; color: var(--ink-soft);
+}
+.sea-signal header::after { content: ''; flex: 1; border-top: 1px solid var(--rule); }
+.sea-signal.rowan header::after { order: -1; }
+.sea-signal header strong { color: var(--ink); }
+.sea-signal header span { color: var(--gold); }
+.prose .sea-signal p { margin: 0; text-indent: 0; text-align: inherit; }
+.prose .sea-signal .dlg-ko::before { display: none; }
 .prose .dlg p { margin: 0; text-indent: 0; }
 .prose .dlg-en { font-family: 'EB Garamond', 'Cormorant Garamond', serif; font-size: 1.118em; line-height: 1.6; font-weight: 400; color: var(--dlg-en, var(--ink-en, var(--ink))); }
 .prose .dlg-ko { margin-top: .25em; color: var(--dlg-ko, var(--ink-soft)); font-size: .882em; line-height: 1.75; letter-spacing: .01em; }
@@ -2271,19 +2338,70 @@ html:has(.album-zoom[open]) { overflow:hidden; }
 			</div>
 		</details>
 
+		<section class="chronicle" aria-labelledby="chronicle-title">
+			<h2 id="chronicle-title"><span lang="en">The Westhaven Chronicle</span>웨스트헤이븐 연보 · 1886–1890</h2>
+			<ul class="chron-key" aria-label="인물별 색상">
+				<li data-person="erich">에리히</li>
+				<li data-person="karl">카를</li>
+				<li data-person="isir">이시르</li>
+				<li data-person="royberr">로이베르</li>
+				<li data-person="winster">윈스터</li>
+				<li data-person="alistair">알리스터</li>
+			</ul>
+			<div class="chron-years">
+				<div style="--count:1">
+					<h3>1886</h3>
+					<ol>
+						<li data-person="royberr" title="로이베르 · 1886년 여름"><small>로이베르</small><time datetime="1886">여름</time><b>악연의 시작</b></li>
+					</ol>
+				</div>
+				<div style="--count:5">
+					<h3>1887</h3>
+					<ol>
+						<li data-person="erich" title="에리히 · 1887-05-15"><small>에리히</small><time datetime="1887-05-15">5월 15일</time><b>첫 만남</b></li>
+						<li data-person="royberr" title="로이베르 · 1887-06-04"><small>로이베르</small><time datetime="1887-06-04">6월 4일 오전</time><b>본격 추적</b></li>
+						<li data-person="isir" title="이시르 · 1887-06-04"><small>이시르</small><time datetime="1887-06-04">6월 4일 저녁</time><b>첫 소개</b></li>
+						<li data-person="isir" title="이시르 · 1887-06-14 · 부두에서 길 잃은 다프네를 안내하다"><small>이시르</small><time datetime="1887-06-14">6월 14일</time><b>길 잃은 다프네</b></li>
+						<li data-person="erich" title="에리히 · 1887-08-19"><small>에리히</small><time datetime="1887-08-19">8월 19일</time><b>푸른 리본</b></li>
+					</ol>
+				</div>
+				<div style="--count:3">
+					<h3>1888</h3>
+					<ol>
+						<li data-person="karl" title="카를 · 1888-06-02"><small>카를</small><time datetime="1888-06-02">6월 2일</time><b>리디아와 재회</b></li>
+						<li data-person="erich" title="에리히 · 1888-08-14"><small>에리히</small><time datetime="1888-08-14">8월 14일</time><b>청혼</b></li>
+						<li data-person="isir" title="이시르 · 1888-08-25"><small>이시르</small><time datetime="1888-08-25">8월 25일</time><b>결혼식</b></li>
+					</ol>
+				</div>
+				<div style="--count:1">
+					<h3>1889</h3>
+					<ol>
+						<li data-person="erich" title="에리히 · 1889-08-23"><small>에리히</small><time datetime="1889-08-23">8월 23일</time><b>결혼식</b></li>
+					</ol>
+				</div>
+				<div style="--count:2">
+					<h3>1890</h3>
+					<ol>
+						<li data-person="winster" title="윈스터 · 1890-07-03"><small>윈스터</small><time datetime="1890-07-03">7월 3일</time><b>파혼 선고</b></li>
+						<li data-person="alistair" title="알리스터 · 1890-09-18"><small>알리스터</small><time datetime="1890-09-18">9월 18일</time><b>아리아 근무 시작</b></li>
+					</ol>
+				</div>
+			</div>
+		</section>
+
 		<h2 class="pair-title reveal"><i lang="en">Of the Sea and Letters</i><sub>바다와 문학</sub></h2>
 
 		<section class="persons" aria-label="등장인물">
-			<div class="person reveal">
+			<div class="person reveal" style="--ribbon-c:var(--blue)">
 				<div class="locket">
-					<svg class="locket-bail" viewBox="0 0 80 60" aria-hidden="true"><use href="#bail" style="--ribbon-c:var(--blue)"/></svg>
+					<svg class="locket-bail" viewBox="0 0 80 60" aria-hidden="true"><use href="#bail"/></svg>
 					<div class="locket-frame"><img src="assets/erich.jpg" alt="에리히 노스윈" /></div>
 					<svg class="locket-charm" viewBox="0 0 40 51" role="img" aria-label="닻 장식">
 						<use href="#charm-ring"/>
 						<path transform="translate(2 12) scale(.9)" d="M18 7a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M20 2a5 5 0 1 0 0 10a5 5 0 1 0 0-10 M18 12H10V16H18V32Q10 30 8 24L12 23L3 19L4 29L6 27Q11 36 20 39Q30 35 34 27L36 29L37 19L28 23L32 24Q30 30 22 32V16H30V12H22Z" fill="url(#charm-brass)" fill-rule="evenodd" stroke="#775224" stroke-width="1.15" stroke-linejoin="round"/>
 					</svg>
 				</div>
-				<div class="person-body" style="--c:var(--blue)">
+				<div class="person-body">
 					<p class="role"><span class="seal"></span>Of the Salt</p>
 					<p class="role-ko">바다의 소금기</p>
 					<h3>Erich Northwin</h3>
@@ -2301,16 +2419,16 @@ html:has(.album-zoom[open]) { overflow:hidden; }
 					</div>
 				</div>
 			</div>
-			<div class="person reveal" style="transition-delay:.12s">
+			<div class="person reveal" style="--ribbon-c:var(--ribbon); transition-delay:.12s">
 				<div class="locket">
-					<svg class="locket-bail" viewBox="0 0 80 60" aria-hidden="true"><use href="#bail" style="--ribbon-c:var(--ribbon)"/></svg>
+					<svg class="locket-bail" viewBox="0 0 80 60" aria-hidden="true"><use href="#bail"/></svg>
 					<div class="locket-frame"><img src="assets/elizabeth.webp" style="object-position:50% 0%" alt="엘리자베스 리브스" /></div>
 					<svg class="locket-charm" viewBox="0 0 40 51" role="img" aria-label="깃펜 장식">
 						<use href="#charm-ring"/>
 						<path transform="translate(2 12) scale(.9)" d="M4 38L13 25Q6 9 36 2L33 13L26 16L32 15Q28 26 15 27L6 39Z M12 29L29 10" fill="url(#charm-brass)" fill-rule="evenodd" stroke="#775224" stroke-width="1.15" stroke-linejoin="round"/>
 					</svg>
 				</div>
-				<div class="person-body" style="--c:var(--ribbon)">
+				<div class="person-body">
 					<p class="role"><span class="seal"></span>Of the Ink</p>
 					<p class="role-ko">펜 끝의 잉크</p>
 					<h3>Elizabeth Reeves</h3>
@@ -2342,16 +2460,16 @@ html:has(.album-zoom[open]) { overflow:hidden; }
 		<h2 class="pair-title reveal"><i lang="en">Of the Deep and Blossoms</i><sub>심해와 꽃향기</sub></h2>
 
 		<section class="persons" aria-label="등장인물: 카를 · 리디아" data-zone="karl">
-			<div class="person reveal">
+			<div class="person reveal" style="--ribbon-c:var(--karl-ribbon)">
 				<div class="locket">
-					<svg class="locket-bail" viewBox="0 0 80 60" aria-hidden="true"><use href="#bail" style="--ribbon-c:#263D50"/></svg>
+					<svg class="locket-bail" viewBox="0 0 80 60" aria-hidden="true"><use href="#bail"/></svg>
 					<div class="locket-frame"><img src="assets/karl.webp" alt="카를 노스윈" style="object-position: 50% 8%" /></div>
 					<svg class="locket-charm" viewBox="0 0 40 51" role="img" aria-label="조개 장식">
 						<use href="#charm-ring"/>
 						<path transform="translate(2 12) scale(.9)" d="M16 35L5 22Q-1 12 7 11Q7 5 14 6Q20 -1 26 6Q33 5 33 11Q41 12 35 22L24 35L26 38H14Z M7 11L17 32M14 6L19 32M26 6L21 32M33 11L23 32" fill="url(#charm-brass)" fill-rule="evenodd" stroke="#775224" stroke-width="1.15" stroke-linejoin="round"/>
 					</svg>
 				</div>
-				<div class="person-body" style="--c:#263D50">
+				<div class="person-body">
 					<p class="role"><span class="seal"></span>Of the Deep</p>
 					<p class="role-ko">심해의 고요</p>
 					<h3>Karl Northwin</h3>
@@ -2369,16 +2487,16 @@ html:has(.album-zoom[open]) { overflow:hidden; }
 					</div>
 				</div>
 			</div>
-			<div class="person reveal" style="transition-delay:.12s">
+			<div class="person reveal" style="--ribbon-c:#F2CD72; transition-delay:.12s">
 				<div class="locket">
-					<svg class="locket-bail" viewBox="0 0 80 60" aria-hidden="true"><use href="#bail" style="--ribbon-c:#F2CD72"/></svg>
+					<svg class="locket-bail" viewBox="0 0 80 60" aria-hidden="true"><use href="#bail"/></svg>
 					<div class="locket-frame"><img src="assets/lydia.webp?v=f" alt="리디아 리브스" /></div>
 					<svg class="locket-charm" viewBox="0 0 40 51" role="img" aria-label="꽃 장식">
 						<use href="#charm-ring"/>
 						<path transform="translate(2 12) scale(.9)" d="M20 15C8 -5 32 -5 20 15C25 -7 43 11 24 17C46 9 43 32 25 22C43 34 24 45 21 25C23 46 4 39 16 24C-2 40 -5 16 15 20C-6 18 7 -3 17 16Z M15 20a5 5 0 1 0 10 0a5 5 0 1 0-10 0" fill="url(#charm-brass)" fill-rule="evenodd" stroke="#775224" stroke-width="1.15" stroke-linejoin="round"/>
 					</svg>
 				</div>
-				<div class="person-body" style="--c:#F2CD72">
+				<div class="person-body">
 					<p class="role"><span class="seal"></span>Of the Freesia</p>
 					<p class="role-ko">프리지아의 향기</p>
 					<h3>Lydia Reeves</h3>
@@ -2408,16 +2526,16 @@ html:has(.album-zoom[open]) { overflow:hidden; }
 
 		<h2 class="pair-title reveal"><i lang="en">Of Return and Refuge</i><sub>귀환과 안식처</sub></h2>
 		<section class="persons extra-pair" aria-label="등장인물: 이시르 · 다프네">
-			<div class="person reveal">
+			<div class="person reveal" style="--ribbon-c:var(--isir-ribbon)">
 				<div class="locket">
-					<svg class="locket-bail" viewBox="0 0 80 60" aria-hidden="true"><use href="#bail" style="--ribbon-c:#466993"/></svg>
+					<svg class="locket-bail" viewBox="0 0 80 60" aria-hidden="true"><use href="#bail"/></svg>
 					<div class="locket-frame"><img src="assets/isir.png" alt="이시르 에버레인" style="object-position:50% 20%" loading="lazy" /></div>
 					<svg class="locket-charm" viewBox="0 0 40 51" role="img" aria-label="파도 장식">
 						<use href="#charm-ring"/>
 						<path transform="translate(2 12) scale(.9)" d="M2 31C14 30 8 2 28 6Q38 8 36 19Q30 12 25 17Q36 16 31 25Q24 18 21 26Q20 34 38 30Q29 40 18 34Q9 38 2 31Z M9 31Q16 29 18 17Q21 10 27 10" fill="url(#charm-brass)" fill-rule="evenodd" stroke="#775224" stroke-width="1.15" stroke-linejoin="round"/>
 					</svg>
 				</div>
-				<div class="person-body" style="--c:#466993">
+				<div class="person-body">
 					<p class="role"><span class="seal"></span>Of the Tide</p>
 					<p class="role-ko">돌아오는 밀물</p>
 					<h3 lang="en">Isir Everlaine</h3>
@@ -2435,16 +2553,16 @@ html:has(.album-zoom[open]) { overflow:hidden; }
 					</div>
 				</div>
 			</div>
-			<div class="person reveal">
+			<div class="person reveal" style="--ribbon-c:#FFFFFF">
 				<div class="locket">
-					<svg class="locket-bail" viewBox="0 0 80 60" aria-hidden="true"><use href="#bail" style="--ribbon-c:#FFFFFF"/></svg>
+					<svg class="locket-bail" viewBox="0 0 80 60" aria-hidden="true"><use href="#bail"/></svg>
 					<div class="locket-frame"><span class="locket-crop"><img src="assets/daphne.webp?v=f" alt="다프네 리브스" style="object-position:50% 0%" loading="lazy" /></span></div>
 					<svg class="locket-charm" viewBox="0 0 40 51" role="img" aria-label="월계수 장식">
 						<use href="#charm-ring"/>
 						<path transform="translate(2 12) scale(.9)" d="M6 38Q18 24 22 13Q20 5 33 2Q33 12 24 14L20 22Q26 14 37 17Q32 27 19 24L13 32Q23 26 30 31Q23 38 11 34Z M18 23Q7 18 14 6Q22 11 18 23 M10 32Q0 30 4 18Q12 21 10 32" fill="url(#charm-brass)" fill-rule="evenodd" stroke="#775224" stroke-width="1.15" stroke-linejoin="round"/>
 					</svg>
 				</div>
-				<div class="person-body" style="--c:#FFFFFF">
+				<div class="person-body">
 					<p class="role"><span class="seal"></span>Of the Laurel</p>
 					<p class="role-ko">뿌리내린 월계수</p>
 					<h3 lang="en">Daphne Reeves</h3>
@@ -2474,16 +2592,16 @@ html:has(.album-zoom[open]) { overflow:hidden; }
 
 		<h2 class="pair-title reveal"><i lang="en">Of Storms and Freedom</i><sub>폭풍과 자유</sub></h2>
 		<section class="persons extra-pair" aria-label="등장인물: 로이베르 · 에스텔라">
-			<div class="person reveal">
+			<div class="person reveal" style="--ribbon-c:var(--royberr-ribbon)">
 				<div class="locket">
-					<svg class="locket-bail" viewBox="0 0 80 60" aria-hidden="true"><use href="#bail" style="--ribbon-c:#963D35"/></svg>
+					<svg class="locket-bail" viewBox="0 0 80 60" aria-hidden="true"><use href="#bail"/></svg>
 					<div class="locket-frame"><img src="assets/roybert.webp" alt="로이베르 번즈" style="object-position:50% 20%" loading="lazy" /></div>
 					<svg class="locket-charm" viewBox="0 0 40 51" role="img" aria-label="폭풍 장식">
 						<use href="#charm-ring"/>
 						<path transform="translate(2 12) scale(.9)" d="M2 9Q13 1 37 6L34 10Q18 7 2 13Z M5 16Q18 11 36 13L30 18Q20 16 7 20Z M11 23L30 20L24 25L15 27Z M17 29L26 27L22 32L27 38Q17 37 17 29Z" fill="url(#charm-brass)" fill-rule="evenodd" stroke="#775224" stroke-width="1.15" stroke-linejoin="round"/>
 					</svg>
 				</div>
-				<div class="person-body" style="--c:#963D35">
+				<div class="person-body">
 					<p class="role"><span class="seal"></span>Of the Storm</p>
 					<p class="role-ko">거침없는 폭풍</p>
 					<h3 lang="en">Royberr Burns</h3>
@@ -2501,16 +2619,16 @@ html:has(.album-zoom[open]) { overflow:hidden; }
 					</div>
 				</div>
 			</div>
-			<div class="person reveal">
+			<div class="person reveal" style="--ribbon-c:#D68C28">
 				<div class="locket">
-					<svg class="locket-bail" viewBox="0 0 80 60" aria-hidden="true"><use href="#bail" style="--ribbon-c:#D68C28"/></svg>
+					<svg class="locket-bail" viewBox="0 0 80 60" aria-hidden="true"><use href="#bail"/></svg>
 					<div class="locket-frame"><img src="assets/estella.webp?v=f" alt="에스텔라 로세티" style="object-position:50% 100%" loading="lazy" /></div>
 					<svg class="locket-charm" viewBox="0 0 40 51" role="img" aria-label="나침반 장식">
 						<use href="#charm-ring"/>
 						<path transform="translate(2 12) scale(.9)" d="M20 2a18 18 0 1 1 0 36a18 18 0 1 1 0-36 M20 5a15 15 0 1 0 0 30a15 15 0 1 0 0-30 M30 10L23 23L10 30L17 17Z M17 17L23 23M20 5V9M20 31V35M5 20H9M31 20H35" fill="url(#charm-brass)" fill-rule="evenodd" stroke="#775224" stroke-width="1.15" stroke-linejoin="round"/>
 					</svg>
 				</div>
-				<div class="person-body" style="--c:#D68C28">
+				<div class="person-body">
 					<p class="role"><span class="seal"></span>Of the Compass</p>
 					<p class="role-ko">자유의 나침반</p>
 					<h3 lang="en">Estella Rossetti</h3>
@@ -2552,18 +2670,18 @@ html:has(.album-zoom[open]) { overflow:hidden; }
 			</div>
 		</section>
 
-		<h2 class="pair-title reveal"><i lang="en">Of Drifting and Waiting</i><sub>표류와 기다림</sub></h2>
+		<h2 class="pair-title reveal"><i lang="en">Of Summer and Eternity</i><sub>여름과 영원</sub></h2>
 		<section class="persons extra-pair" aria-label="등장인물: 윈스터 · 아즈로흐">
-			<div class="person reveal">
+			<div class="person reveal" style="--ribbon-c:var(--winster-ribbon)">
 				<div class="locket">
-					<svg class="locket-bail" viewBox="0 0 80 60" aria-hidden="true"><use href="#bail" style="--ribbon-c:#646C78"/></svg>
+					<svg class="locket-bail" viewBox="0 0 80 60" aria-hidden="true"><use href="#bail"/></svg>
 					<div class="locket-frame"><img src="assets/winster.png" alt="윈스터 체트윈드" style="object-position:50% 20%" loading="lazy" /></div>
 					<svg class="locket-charm" viewBox="0 0 40 51" role="img" aria-label="돛단배 장식">
 						<use href="#charm-ring"/>
 						<path transform="translate(2 12) scale(.9)" d="M20 2V28H4Q15 18 20 2Z M23 8Q31 15 36 28H23Q27 20 23 8Z M2 31H38L31 37H10Z" fill="url(#charm-brass)" fill-rule="evenodd" stroke="#775224" stroke-width="1.15" stroke-linejoin="round"/>
 					</svg>
 				</div>
-				<div class="person-body" style="--c:#646C78">
+				<div class="person-body">
 					<p class="role"><span class="seal"></span>Of the Drift</p>
 					<p class="role-ko">느긋한 표류</p>
 					<h3 lang="en">Winster Chetwynd</h3>
@@ -2581,16 +2699,16 @@ html:has(.album-zoom[open]) { overflow:hidden; }
 					</div>
 				</div>
 			</div>
-			<div class="person reveal">
+			<div class="person reveal" style="--ribbon-c:#A8D7ED">
 				<div class="locket">
-					<svg class="locket-bail" viewBox="0 0 80 60" aria-hidden="true"><use href="#bail" style="--ribbon-c:#A8D7ED"/></svg>
+					<svg class="locket-bail" viewBox="0 0 80 60" aria-hidden="true"><use href="#bail"/></svg>
 					<div class="locket-frame"><img src="assets/azrooh-v3.webp?v=f" alt="아즈로흐 아라비스" style="object-position:50% 20%" loading="lazy" /></div>
 					<svg class="locket-charm" viewBox="0 0 40 51" role="img" aria-label="눈꽃 장식">
 						<use href="#charm-ring"/>
 						<path transform="translate(2 12) scale(.9)" d="M18 2H22V9L27 5L29 8L22 14V17L32 11L34 15L25 20L34 25L32 29L22 23V26L29 32L27 35L22 31V38H18V31L13 35L11 32L18 26V23L8 29L6 25L15 20L6 15L8 11L18 17V14L11 8L13 5L18 9Z" fill="url(#charm-brass)" fill-rule="evenodd" stroke="#775224" stroke-width="1.15" stroke-linejoin="round"/>
 					</svg>
 				</div>
-				<div class="person-body" style="--c:#A8D7ED">
+				<div class="person-body">
 					<p class="role"><span class="seal"></span>Of the Winter</p>
 					<p class="role-ko">기다림의 겨울</p>
 					<h3 lang="en">Azrooh Aravis</h3>
@@ -2615,6 +2733,50 @@ html:has(.album-zoom[open]) { overflow:hidden; }
 			<div class="cover-actions" data-zone="winster" hidden>
 				<a class="btn" href="#/1">처음부터 읽기</a>
 				<a class="btn ghost" href="#/1" hidden>이어 읽기</a>
+			</div>
+		</section>
+
+		<h2 class="pair-title reveal"><i lang="en">Of Adventure and Astronomy</i><sub>모험과 천문학</sub></h2>
+		<section class="persons extra-pair" aria-label="등장인물: 알리스터 · 아리아">
+			<div class="person reveal" style="--ribbon-c:var(--alistair-ribbon)">
+				<div class="locket">
+					<svg class="locket-bail" viewBox="0 0 80 60" aria-hidden="true"><use href="#bail"/></svg>
+					<div class="locket-frame"><img src="assets/alistair.avif" alt="알리스터 프레이저" loading="lazy" /></div>
+					<svg class="locket-charm" viewBox="0 0 40 51" role="img" aria-label="사탕 장식">
+						<use href="#charm-ring"/>
+						<path transform="translate(2 12) scale(.9)" d="M12 20L1 13L3 21L1 29L12 23Z M28 20L39 13L37 21L39 29L28 23Z M20 11a10 10 0 1 0 0 20a10 10 0 1 0 0-20Z M14 27Q21 23 22 12 M19 31Q26 26 27 15" fill="url(#charm-brass)" fill-rule="evenodd" stroke="#775224" stroke-width="1.15" stroke-linejoin="round"/>
+					</svg>
+				</div>
+				<div class="person-body">
+					<p class="role"><span class="seal"></span>Of the Current</p>
+					<p class="role-ko">유쾌한 해류</p>
+					<h3 lang="en">Alistair Fraser</h3>
+					<figure class="p-letter is-erich" aria-hidden="true"></figure>
+					<div class="p-caption">
+						<p class="who">알리스터 프레이저 · 25세 · HMS Rowan 부관</p>
+						<p>함장의 명령에는 가끔 토를 달아도,<br>좋아한다는 말에는 한 치의 망설임도 없는 부관.</p>
+					</div>
+				</div>
+			</div>
+			<div class="person reveal" style="--ribbon-c:#7786C5">
+				<div class="locket">
+					<svg class="locket-bail" viewBox="0 0 80 60" aria-hidden="true"><use href="#bail"/></svg>
+					<div class="locket-frame"><span class="locket-blank" aria-hidden="true">A</span></div>
+					<svg class="locket-charm" viewBox="0 0 40 51" role="img" aria-label="별 장식">
+						<use href="#charm-ring"/>
+						<path transform="translate(2 12) scale(.9)" d="M20 2L25 14L38 15L28 24L31 37L20 30L9 37L12 24L2 15L15 14Z" fill="url(#charm-brass)" fill-rule="evenodd" stroke="#775224" stroke-width="1.15" stroke-linejoin="round"/>
+					</svg>
+				</div>
+				<div class="person-body">
+					<p class="role"><span class="seal"></span>Of the Stars</p>
+					<p class="role-ko">종이 위의 별자리</p>
+					<h3 lang="en">Aria Whitmore</h3>
+					<figure class="p-letter is-eliz" style="--lp:#EDF0F8; --lp-deep:#ACB7D4" aria-hidden="true"></figure>
+					<div class="p-caption">
+						<p class="who">아리아 휘트모어 · 21세 · 수로국 해도제작원</p>
+						<p>바다 위 암초는 하나도 놓치지 않으면서,<br>머리에 꽂은 연필은 한참을 찾는 해도제작원.</p>
+					</div>
+				</div>
 			</div>
 		</section>
 
@@ -2988,9 +3150,33 @@ html:has(.album-zoom[open]) { overflow:hidden; }
 				'<div class="hp-list">' + rows.join('') + '</div>' +
 				'<div class="hp-extra"><strong>전시 및 다과</strong>동쪽 부두　·　항해 기구 전시<br>흰 천막　·　해양 생물 전시<br>다과 천막에서 레모네이드를 드실 수 있습니다.</div></section>';
 		}
+		// 신호서 여백에 그린 장식용 기류. 마지막 도도호 신호에는 스카프도 매단다.
+		function seaSignal(from, to, en, ko) {
+			var rowan = from === 'HMS Rowan';
+			var scarf = !rowan && en.includes('♡');
+			var patterns = [
+				'<path fill="#f8edcf" d="M0 0H30V20H0Z"/><path fill="#b84537" d="M12 0H18V20H12ZM0 7H30V13H0Z"/>',
+				'<path fill="#214766" d="M0 0H30V20H0Z"/><path fill="#f2bf48" d="M0 10L15 0L30 10L15 20Z"/>',
+				'<path fill="#f8edcf" d="M0 0H30V20H0Z"/><path fill="#214766" d="M0 0H10V10H0ZM20 0H30V10H20ZM10 10H20V20H10Z"/>',
+				'<path fill="#bb4535" d="M0 0H30L21 10L30 20H0Z"/>',
+				'<path fill="#efbc46" d="M0 0H30V20H0Z"/><path fill="#234665" d="M0 0L30 20H0Z"/>'
+			];
+			var flags = [rowan ? 0 : 4, 1 + en.length % 3, 1 + (en.length + 1) % 3].map(function (n, i) {
+				return '<g transform="translate(5 ' + (8 + i * 25) + ') skewY(' + (i === 1 ? 4 : -5) + ')">' +
+					patterns[n] + '<path fill="#37281b" opacity=".12" d="M5 0H12L10 20H4Z"/></g>';
+			}).join('');
+			return '<section class="sea-signal' + (rowan ? ' rowan' : '') + '">' +
+				'<svg aria-hidden="true" viewBox="0 0 40 ' + (scarf ? 112 : 86) + '"><g' + (rowan ? ' transform="translate(40) scale(-1 1)"' : '') + '>' +
+				'<path stroke="currentColor" stroke-width="1.6" d="M4 3V84"/><circle fill="currentColor" cx="4" cy="3" r="2.5"/>' + flags +
+				(scarf ? '<path fill="#813630" d="M4 83Q2 102 21 110L18 101L24 100Q11 97 4 83Z"/><path fill="#c95c45" d="M2 81C19 78 16 96 40 88L35 94L39 98C14 101 18 87 2 87Z"/>' : '') +
+				'</g></svg><div><header lang="en"><strong>' + esc(from) + '</strong><span>⟶</span>' + esc(to) +
+				'</header><p lang="en" class="dlg-en">' + esc(en) + '</p><p class="dlg-ko">' + esc(ko) + '</p></div></section>';
+		}
 		function paraHtml(para) {
 			para = para.trim();
 			if (!para) return '';
+			var signal = para.match(/^<signal from="([^"]+)" to="([^"]+)">\s*([^<]+?)\s*<sub>([^<]+)<\/sub>\s*<\/signal>$/);
+			if (signal) return seaSignal(signal[1], signal[2], signal[3], signal[4]);
 			var programme = para.match(/^<programme>([\s\S]+)<\/programme>$/);
 			if (programme) return harbourProgramme(programme[1]);
 			var embroidery = para.match(/^<embroidery>\s*([EK])\s*\.?\s*N\s*\.?\s*<\/embroidery>$/i);
