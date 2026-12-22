@@ -1,0 +1,422 @@
+:root {
+  color-scheme: dark;
+  --night: #0d1626;
+  --ink: #e1ebf5;
+  --quiet: #bec6d1;
+  --gold: #b6d9f7;
+  --line: #b6d9f750;
+  --serif: "Songti SC", "Batang", "Noto Serif CJK KR", serif;
+  font: 16px/1.75 var(--serif);
+  background: var(--night);
+  color: var(--ink);
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 104px; }
+body { margin: 0; }
+a { color: inherit; text-underline-offset: .3em; }
+a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+p { margin: .65em 0; }
+:where(h1,h2,h3) { line-height: 1.25; margin: 0; }
+h1 > span { font-size: clamp(3rem, 8vw, 6.25rem); font-weight: 500; letter-spacing: .12em; padding-left: .12em; }
+h1 > small { display: block; font-size: .9rem; letter-spacing: .17em; color: var(--gold); margin-top: .55rem; }
+.country-notes { position:relative; width: min(100%, 610px); margin: 0 auto; text-align: left; }
+.country { border-top:1px solid; border-image:var(--fade) 1; padding: 1rem .8rem; }
+.minor { font-size: .78rem; color: var(--quiet); margin: 0 0 .4rem; }
+@font-face {
+  font-family: Shilla;
+  src: url('./shilla-culture-m.woff2') format('woff2');
+  font-display: swap;
+}
+:root {
+  --wash:#1b2d45; --mist:#233c59;
+  --fade:linear-gradient(90deg,transparent,var(--line) 25% 75%,transparent);
+  --trail:linear-gradient(90deg,var(--line),transparent);
+}
+body {
+  word-break:keep-all; overflow-wrap:anywhere;
+}
+/* 밤하늘: 화면에 고정된 별 몇 개만, 글이 놓이는 가운데는 비워 둔다 */
+body::before {
+  content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:radial-gradient(1.6px 1.6px at 6% 12%, rgb(225 238 255 / 0.7), transparent 60%),
+    radial-gradient(1.1px 1.1px at 17% 30%, rgb(225 238 255 / 0.45), transparent 60%),
+    radial-gradient(1.3px 1.3px at 29% 7%, rgb(225 238 255 / 0.55), transparent 60%),
+    radial-gradient(1px 1px at 47% 4%, rgb(225 238 255 / 0.4), transparent 60%),
+    radial-gradient(1.2px 1.2px at 71% 9%, rgb(225 238 255 / 0.5), transparent 60%),
+    radial-gradient(1.5px 1.5px at 86% 22%, rgb(225 238 255 / 0.65), transparent 60%),
+    radial-gradient(1px 1px at 95% 38%, rgb(225 238 255 / 0.45), transparent 60%),
+    radial-gradient(1.3px 1.3px at 4% 47%, rgb(225 238 255 / 0.55), transparent 60%),
+    radial-gradient(1px 1px at 12% 68%, rgb(225 238 255 / 0.4), transparent 60%),
+    radial-gradient(1.3px 1.3px at 90% 57%, rgb(225 238 255 / 0.55), transparent 60%),
+    radial-gradient(1.1px 1.1px at 97% 76%, rgb(225 238 255 / 0.45), transparent 60%),
+    radial-gradient(1.4px 1.4px at 7% 88%, rgb(225 238 255 / 0.5), transparent 60%),
+    radial-gradient(1px 1px at 82% 91%, rgb(225 238 255 / 0.4), transparent 60%),
+    radial-gradient(1px 1px at 38% 95%, rgb(225 238 255 / 0.35), transparent 60%),
+    linear-gradient(#0b1220,#0f1b2e 50%,#13263a);
+}
+.bar {
+  display:flex; align-items:center; height:3.5rem; padding-inline:1rem;
+  position:sticky; top:0; z-index:5; background:var(--night);
+  border-bottom:1px solid var(--line); font-size:14px;
+}
+.bar a { text-decoration:none; }
+.bar a:hover, .bar summary:hover { color:var(--gold); }
+.bar > a, .bar summary {
+  display:flex; align-items:center; justify-content:center; height:44px;
+  line-height:1; white-space:nowrap;
+}
+.bar > a:first-child { padding:.25rem; margin-inline:-.25rem .6rem; }
+.brand { font-size:2rem; line-height:1.35; padding:.1rem .2rem; letter-spacing:.08em; margin-right:.1rem; }
+.bar details { position:relative; }
+.bar summary { min-width:1.4rem; cursor:pointer; list-style:none; }
+.bar summary::-webkit-details-marker { display:none; }
+.bar summary::after, #toc i {
+  content:''; width:7px; height:7px; border:solid currentColor;
+  border-width:0 1.5px 1.5px 0; transform:translateY(-2px) rotate(45deg);
+}
+.bar details[open] summary::after { transform:translateY(2px) rotate(225deg); }
+#toc { margin-left:1rem; width:clamp(12rem,25vw,22rem); min-width:0; }
+#toc summary {
+  justify-content:flex-start; gap:.4rem; padding:.45rem .85rem;
+  height:auto; line-height:1.5; font: .875rem/1.5 system-ui,sans-serif;
+  border:1px solid var(--line); border-radius:999px;
+}
+#toc summary::after { margin-left:auto; flex-shrink:0; }
+#toc .toc-label { color:var(--quiet); }
+#toc .toc-current { font-weight:600; overflow:hidden; text-overflow:ellipsis; }
+#toc i { width:6px; height:6px; transform:rotate(-45deg); color:var(--quiet); }
+
+.bar nav {
+  position:absolute; top:calc(100% + 8px); left:-12px; background:var(--night);
+  width:226px; max-height:72vh; overflow:auto; border:1px solid var(--line); padding:10px;
+  box-shadow:0 14px 32px #0003;
+}
+.bar nav a,.bar nav strong { display:block; padding:7px 12px; }
+.bar nav strong { font-size:12px; color:var(--gold); border-top:1px solid var(--line); }
+#toc nav { width:100%; left:0; }
+.atlas { padding:32px 16px 48px; text-align:center; }
+:is(h1,h2,.country h3) > span,.brand { font-family:"Yuji Boku",var(--serif); font-weight:400; }
+h1 > span { font-size:clamp(48px,6vw,80px); }
+.chart { max-width:min(460px,54vh); margin:auto; }
+.chart svg { display:block; width:100%; border-radius:50%; background:var(--night); box-shadow:0 0 65px #679cdb20; }
+.chart text { text-anchor:middle; fill:#ddeeff; }
+.chart a { cursor:pointer; }
+.gem-glow { opacity:.64; pointer-events:none; }
+.gem-orbit { display:none; transform-origin:0 0; pointer-events:none; }
+.chart a[aria-current=true] .gem-orbit { display:block; }
+.chart a[aria-current=true] .gem-glow { opacity:.92; }
+.chart a:is(:hover,:focus,[aria-current=true]) text { fill:white; font-weight:bold; }
+.rim,.orbit { transform-origin:120px 120px; }
+@keyframes spin { to { transform:rotate(360deg); } }
+@keyframes gem-shimmer {
+  0%, 100% { opacity:.36; }
+  50% { opacity:1; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .rim { animation:spin 120s linear infinite; }
+  .orbit { animation:spin 88s linear infinite reverse; }
+  .gem-glow { animation:gem-shimmer 5s ease-in-out infinite; }
+  .chart a[aria-current=true] .gem-orbit { animation:spin 6s linear infinite; }
+}
+.country { text-align:center; }
+@media(min-width:50em) {
+  .bar { height:4rem; padding-inline:1.5rem; }
+}
+@media(max-width:650px) {
+  .bar > a:first-child { margin-right:.35rem; }
+  .bar details:first-of-type nav { position:fixed; left:1rem; top:3.5rem; }
+  .brand { font-size:1.65rem; }
+  #toc { flex:1; width:auto; max-width:22rem; margin-left:.5rem; }
+  #toc summary { padding-inline:.55rem; gap:.25rem; }
+  #toc .toc-label { display:none; }
+}
+@media(max-width:620px) {
+  .chart { max-width:min(400px,100%); }
+}
+
+.atlas h1 { position:relative; max-width:760px; margin:auto; }
+.cloud { position:absolute; width:26%; top:12%; left:0; color:#6090b4; opacity:.72; }
+.cloud.right { left:auto; right:0; transform:scaleX(-1); }
+@media(max-width:460px) { .cloud { width:20%; top:28%; } }
+
+[data-star="화성"] { color:#ffa697; }
+[data-star="금성"] { color:#f1d08a; }
+[data-star="수성"] { color:#87d7ff; }
+[data-star="달"] { color:#f4f0df; }
+[data-star="태양"] { color:#ffb465; }
+[data-star="목성"] { color:#90dfbf; }
+[data-star="토성"] { color:#ceb7fa; }
+.country .facts + p { text-wrap:balance; line-height:1.95; }
+.country-step {
+  position:absolute; top:2.45rem; left:2%; width:48px; height:48px;
+  display:grid; place-items:center; padding:0; border:0;
+  background:transparent; color:var(--gold); cursor:pointer;
+}
+.country-step[data-step="1"] { left:auto; right:2%; transform:rotate(180deg); }
+:is(.country-step,.turn)::before,:is(.country-step,.turn)::after {
+  content:""; grid-area:1/1; transform:rotate(45deg);
+}
+:is(.country-step,.turn)::before {
+  width:27px; height:27px; border:1px solid var(--line);
+  outline:1px solid var(--line); outline-offset:-4px;
+}
+:is(.country-step,.turn)::after {
+  width:9px; height:9px; margin-left:4px; border:solid currentColor; border-width:0 0 2px 2px;
+}
+:is(.country-step,.turn:enabled):is(:hover,:focus-visible)::before { background:var(--wash); border-color:currentColor; }
+:is(.country-step,.turn)::after { position:relative; }
+
+/* 본문: 장식은 제목에만 두고, 읽는 글은 고딕으로 */
+.chapter { font-family:system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; }
+.chapter { width:min(100% - 36px,800px); margin:0 auto; padding:clamp(48px,7vw,72px) 0; position:relative; }
+/* 장 구분선: 성도 한가운데의 쌍둥이 별자리. 양끝은 밤하늘로 스러진다 */
+.chapter::before {
+  content:''; position:absolute; inset:-26px 0 auto; height:34px; pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 34'%3E%3Cg fill='none' stroke='%23b6d9f7' stroke-opacity='.45' stroke-width='.8'%3E%3Cpath d='M8 26L24 12L40 20L54 6L70 14'/%3E%3Cpath d='M142 26L126 12L110 20L96 6L80 14'/%3E%3C/g%3E%3Cg fill='%23b6d9f7' fill-opacity='.16'%3E%3Ccircle cx='8' cy='26' r='4.5'/%3E%3Ccircle cx='24' cy='12' r='4.5'/%3E%3Ccircle cx='40' cy='20' r='4.5'/%3E%3Ccircle cx='54' cy='6' r='4.5'/%3E%3Ccircle cx='70' cy='14' r='4.5'/%3E%3C/g%3E%3Cg fill='%23e1ebf5'%3E%3Ccircle cx='8' cy='26' r='1.5'/%3E%3Ccircle cx='24' cy='12' r='1.7'/%3E%3Ccircle cx='40' cy='20' r='1.4'/%3E%3Ccircle cx='54' cy='6' r='2.1'/%3E%3Ccircle cx='70' cy='14' r='1.6'/%3E%3C/g%3E%3Cg fill='%23b6d9f7' fill-opacity='.16'%3E%3Ccircle cx='142' cy='26' r='4.5'/%3E%3Ccircle cx='126' cy='12' r='4.5'/%3E%3Ccircle cx='110' cy='20' r='4.5'/%3E%3Ccircle cx='96' cy='6' r='4.5'/%3E%3Ccircle cx='80' cy='14' r='4.5'/%3E%3C/g%3E%3Cg fill='%23e1ebf5'%3E%3Ccircle cx='142' cy='26' r='1.5'/%3E%3Ccircle cx='126' cy='12' r='1.7'/%3E%3Ccircle cx='110' cy='20' r='1.4'/%3E%3Ccircle cx='96' cy='6' r='2.1'/%3E%3Ccircle cx='80' cy='14' r='1.6'/%3E%3C/g%3E%3C/svg%3E") center/150px 34px no-repeat,
+    linear-gradient(90deg,transparent,var(--line)) left 0 top 26px/calc(50% - 74px) 1px no-repeat,
+    linear-gradient(270deg,transparent,var(--line)) right 0 top 26px/calc(50% - 74px) 1px no-repeat;
+}
+.chapter h2 { font-size:clamp(2.1rem,5vw,2.75rem); font-weight:400; text-align:center; margin-bottom:1.5rem; }
+.chapter h2 > span { letter-spacing:.12em; margin-right:-.12em; }
+.chapter h2 > small { display:block; margin-top:.5rem; font:400 1.45rem/1.3 Shilla,var(--serif); color:var(--gold); }
+.chapter h3 { font-size:1.1rem; font-weight:700; color:var(--gold); margin-bottom:.5rem; }
+.chapter h3 span { font:400 .85em var(--serif); color:var(--quiet); margin-left:.3em; }
+.chapter .country h3 { font-size:1.75rem; font-weight:400; color:var(--ink); margin:0; }
+.chapter .country h3 > span { font:inherit; font-family:"Yuji Boku",var(--serif); color:inherit; letter-spacing:.1em; margin:0 -.1em 0 0; }
+.country h3 > small { display:block; margin-top:.3rem; font:400 1.2rem/1.3 Shilla,var(--serif); color:var(--gold); }
+.verse { margin:0 auto 1.4rem; text-align:center; text-wrap:balance; font:1.075rem/1.9 var(--serif); color:var(--gold); }
+.line { display:block; text-wrap:balance; }
+.chapter-lede { max-width:36em; margin:0 auto 1.8rem; text-align:center; text-wrap:balance; }
+.chapter ul,.chapter ol { margin:.65em 0; padding-left:1.15em; }
+.chapter li { margin:.45em 0; }
+.chapter li::marker { color:var(--gold); }
+/* 수호자 · 성빈 카드: 수호자는 별빛의 푸른색, 성빈은 대성헌 가운데 방과 같은 등불색 */
+.cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; margin-top:2rem; }
+.card,.pair {
+  --tone:#b6d9f7; --gem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11'%3E%3Cpath d='M5.5 1L10 5.5L5.5 10L1 5.5Z' fill='%230d1626' stroke='%236f93b3'/%3E%3C/svg%3E");
+  position:relative; padding:2.2rem 1.9rem 1.7rem; text-align:center;
+  border:1px solid color-mix(in srgb,var(--tone) 32%,transparent);
+  background:radial-gradient(75% 210px at 50% 70px,color-mix(in srgb,var(--tone) 15%,transparent),transparent),color-mix(in srgb,var(--wash) 55%,transparent);
+}
+.card.guest { --tone:#ffe3a7; --gem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11'%3E%3Cpath d='M5.5 1L10 5.5L5.5 10L1 5.5Z' fill='%230d1626' stroke='%23a08c62'/%3E%3C/svg%3E"); }
+:is(.card,.pair)::before {
+  content:''; position:absolute; inset:7px; pointer-events:none;
+  border:1px solid color-mix(in srgb,var(--tone) 16%,transparent);
+}
+:is(.card,.pair)::after {
+  content:''; position:absolute; inset:2px; pointer-events:none;
+  background:var(--gem) left top/11px no-repeat,var(--gem) right top/11px no-repeat,
+    var(--gem) left bottom/11px no-repeat,var(--gem) right bottom/11px no-repeat;
+}
+.emblem { display:block; width:84px; margin:0 auto 1rem; overflow:visible; fill:none; stroke:color-mix(in srgb,var(--tone) 50%,transparent); }
+.emblem .stars { fill:var(--tone); stroke:none; filter:drop-shadow(0 0 4px color-mix(in srgb,var(--tone) 60%,transparent)); }
+.card h3 { font:400 1.7rem/1.3 Shilla,var(--serif); color:var(--tone); }
+.card > p { margin:.5rem 0 1.3rem; text-wrap:balance; }
+.card dl { margin:0; text-align:left; font-size:.94rem; }
+.card dl div { display:flex; gap:.9rem; padding:.7rem 0; border-top:1px solid; border-image:linear-gradient(90deg,color-mix(in srgb,var(--tone) 32%,transparent),transparent) 1; }
+.card dt { flex:0 0 2.4rem; font-weight:700; color:var(--tone); }
+.card dd { margin:0; }
+.callout { margin:2rem 0 0; text-align:center; font:1.25rem/1.6 var(--serif); color:var(--gold); }
+#world .callout { font:1.65rem/1.5 Shilla,var(--serif); text-wrap:balance; }
+
+
+.facts { display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem 1.4rem; margin:1rem 0; font-size:.92rem; }
+.facts div { display:flex; gap:.5rem; }
+.facts dt { color:var(--quiet); }
+.facts dd { margin:0; font-weight:600; }
+
+.season-index { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin:1.8rem 0 1.4rem; }
+.season-index h3 { font-size:.95rem; margin:0 .6rem .3rem; }
+.season-index small { color:var(--quiet); font-weight:400; margin-left:.25em; }
+.season-index ul { list-style:none; padding:0; margin:0; }
+.season-index li { margin:0; }
+.season-index a { display:flex; justify-content:space-between; align-items:baseline; white-space:nowrap; padding:.4rem .6rem; border-radius:6px; text-decoration:none; }
+.season-index a:hover { background:var(--wash); }
+.season-index a[aria-current=true] { background:var(--mist); }
+
+
+/* 쌍둥이 페어 프로필: 가운데 이름표를 축으로 왼쪽은 운서(연청), 오른쪽은 운결(남청) */
+.pair { padding:1.4rem 1.4rem 1.8rem; background:color-mix(in srgb,var(--wash) 55%,transparent); }
+.elder { --tone:#b6d9f7; }
+.younger { --tone:#9db4f5; }
+.pair-faces { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.pair-faces img { display:block; width:100%; height:auto; -webkit-mask:linear-gradient(#000 72%,transparent); mask:linear-gradient(#000 72%,transparent); }
+.pair-faces h3 { position:relative; margin:-3.4rem 0 0; font-size:clamp(1.7rem,5vw,2.4rem); font-weight:400; color:var(--ink); text-shadow:0 0 14px var(--night),0 0 4px var(--night); }
+.pair-faces h3 > span { font:inherit; font-family:"Yuji Boku",var(--serif); color:inherit; letter-spacing:.12em; margin:0 -.12em 0 0; }
+.pair-faces h3 > small { display:block; margin-top:.3rem; font:400 1.35rem/1.3 Shilla,var(--serif); color:var(--tone); }
+.pair-same { margin:1.1rem 0 1rem; font-weight:600; }
+.pair-same span { font-weight:400; color:var(--quiet); margin-right:.3em; }
+.pair table { width:100%; border-collapse:collapse; table-layout:fixed; }
+.pair tr { background:var(--fade) left top/100% 1px no-repeat; }
+.pair :is(td,th) { padding:.65rem .4rem; vertical-align:middle; text-wrap:balance; }
+.pair tbody th { font-weight:400; font-size:.88rem; color:var(--quiet); }
+.pair .sr :is(td,th) { padding:0; line-height:0; font-size:0; }
+.pair .sr td { width:6.5rem; }
+.mentor { padding:1.7rem .6rem 1.6rem; background:var(--fade) left top/100% 1px no-repeat; }
+.mentor p { margin:.6rem 0 0; }
+.mentor-name { font-weight:600; }
+.mentor-name span { margin-right:.3em; font:400 1.35rem/1 "Yuji Boku",var(--serif); letter-spacing:.08em; }
+.voices h4 { grid-column:1/-1; }
+.voices { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem 1.6rem; padding:1.7rem .6rem .6rem; background:var(--fade) left top/100% 1px no-repeat; }
+.pair h4 { margin:0; font:400 1.35rem/1.3 Shilla,var(--serif); color:var(--gold); }
+.vow { margin:0 0 1.3rem; color:var(--quiet); font-size:.94rem; }
+/* 대사 두루마리: 양옆에 축이 달린 감색 종이에 은빛 글씨. 끝에 낙관을 찍는다 */
+.scroll {
+  position:relative; margin:0 9px; padding:1.5rem 1.4rem 1.2rem;
+  border-block:1px solid color-mix(in srgb,var(--tone) 30%,transparent);
+  background:radial-gradient(80% 90% at 50% 45%,color-mix(in srgb,var(--tone) 13%,transparent),transparent),#101d33;
+}
+.scroll::before,.scroll::after {
+  content:''; position:absolute; top:-9px; bottom:-9px; width:9px; border-radius:3px;
+  background:linear-gradient(var(--tone) 6px,transparent 6px calc(100% - 6px),var(--tone) calc(100% - 6px)),linear-gradient(90deg,#4d6b8d,#22364f);
+}
+.scroll::before { left:-5px; }
+.scroll::after { right:-5px; }
+.scroll blockquote { margin:0; text-align:center; font:400 1.25rem/2 Shilla,var(--serif); color:var(--tone); }
+.scroll blockquote span { display:block; white-space:nowrap; }
+.scroll figcaption { margin-top:.9rem; }
+.seal { display:block; width:max-content; margin-left:auto; writing-mode:vertical-rl; padding:.3em .22em; border-radius:3px; background:#a8433a; color:#fbeee4; font:400 1rem/1.1 "Yuji Boku",var(--serif); }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+
+
+/* 가장자리가 안개처럼 밤하늘로 스며든다 */
+.painting {
+  display:block; width:100%; height:auto; margin:0 0 1.2rem;
+  mask:linear-gradient(90deg,transparent,#000 7% 93%,transparent) intersect,linear-gradient(transparent,#000 9% 91%,transparent);
+}
+/* 세 방: 모서리를 꺾어 접은 겹선 문양틀 */
+.rooms { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:2rem; text-align:center; }
+.rooms > div {
+  --frame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg fill='none' stroke='%237396b5'%3E%3Cg transform='translate(45 45) scale(1 1) translate(-45 -45)'%3E%3Cpath d='M45 1.5H13V13H1.5V45M45 6.5H18V18H6.5V45'/%3E%3Cpath d='M2.5 2.5H8.5V8.5H2.5Z'/%3E%3C/g%3E%3Cg transform='translate(45 45) scale(1 -1) translate(-45 -45)'%3E%3Cpath d='M45 1.5H13V13H1.5V45M45 6.5H18V18H6.5V45'/%3E%3Cpath d='M2.5 2.5H8.5V8.5H2.5Z'/%3E%3C/g%3E%3Cg transform='translate(45 45) scale(-1 1) translate(-45 -45)'%3E%3Cpath d='M45 1.5H13V13H1.5V45M45 6.5H18V18H6.5V45'/%3E%3Cpath d='M2.5 2.5H8.5V8.5H2.5Z'/%3E%3C/g%3E%3Cg transform='translate(45 45) scale(-1 -1) translate(-45 -45)'%3E%3Cpath d='M45 1.5H13V13H1.5V45M45 6.5H18V18H6.5V45'/%3E%3Cpath d='M2.5 2.5H8.5V8.5H2.5Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  padding:.5rem .1rem .7rem; border:30px solid transparent; border-image:var(--frame) 30/30px stretch;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--tone) 13%,transparent),transparent) border-box;
+}
+.rooms .younger { --frame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg fill='none' stroke='%236f80bd'%3E%3Cg transform='translate(45 45) scale(1 1) translate(-45 -45)'%3E%3Cpath d='M45 1.5H13V13H1.5V45M45 6.5H18V18H6.5V45'/%3E%3Cpath d='M2.5 2.5H8.5V8.5H2.5Z'/%3E%3C/g%3E%3Cg transform='translate(45 45) scale(1 -1) translate(-45 -45)'%3E%3Cpath d='M45 1.5H13V13H1.5V45M45 6.5H18V18H6.5V45'/%3E%3Cpath d='M2.5 2.5H8.5V8.5H2.5Z'/%3E%3C/g%3E%3Cg transform='translate(45 45) scale(-1 1) translate(-45 -45)'%3E%3Cpath d='M45 1.5H13V13H1.5V45M45 6.5H18V18H6.5V45'/%3E%3Cpath d='M2.5 2.5H8.5V8.5H2.5Z'/%3E%3C/g%3E%3Cg transform='translate(45 45) scale(-1 -1) translate(-45 -45)'%3E%3Cpath d='M45 1.5H13V13H1.5V45M45 6.5H18V18H6.5V45'/%3E%3Cpath d='M2.5 2.5H8.5V8.5H2.5Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+.rooms .lit {
+  --tone:#ffe3a7; --frame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg fill='none' stroke='%23c9a966'%3E%3Cg transform='translate(45 45) scale(1 1) translate(-45 -45)'%3E%3Cpath d='M45 1.5H13V13H1.5V45M45 6.5H18V18H6.5V45'/%3E%3Cpath d='M2.5 2.5H8.5V8.5H2.5Z'/%3E%3C/g%3E%3Cg transform='translate(45 45) scale(1 -1) translate(-45 -45)'%3E%3Cpath d='M45 1.5H13V13H1.5V45M45 6.5H18V18H6.5V45'/%3E%3Cpath d='M2.5 2.5H8.5V8.5H2.5Z'/%3E%3C/g%3E%3Cg transform='translate(45 45) scale(-1 1) translate(-45 -45)'%3E%3Cpath d='M45 1.5H13V13H1.5V45M45 6.5H18V18H6.5V45'/%3E%3Cpath d='M2.5 2.5H8.5V8.5H2.5Z'/%3E%3C/g%3E%3Cg transform='translate(45 45) scale(-1 -1) translate(-45 -45)'%3E%3Cpath d='M45 1.5H13V13H1.5V45M45 6.5H18V18H6.5V45'/%3E%3Cpath d='M2.5 2.5H8.5V8.5H2.5Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-image:radial-gradient(closest-side,rgb(255 214 148 / .24),transparent);
+}
+.rooms small { display:block; color:var(--quiet); }
+.rooms small span { display:block; margin-bottom:.35rem; font:400 1.9rem/1 "Yuji Boku",var(--serif); color:var(--tone); }
+.rooms h3 { margin:.35rem 0 0; font:400 1.45rem/1.3 Shilla,var(--serif); color:var(--tone); }
+.rooms p { margin:.4rem -.6rem 0; font-size:.9rem; text-wrap:balance; }
+.keepsakes { display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem 1.8rem; text-align:center; }
+.keepsakes h3 { font:400 1.35rem/1.3 Shilla,var(--serif); }
+.keepsakes p { margin:0; font-size:.94rem; text-wrap:balance; }
+/* 성빈록: 표지부터 넘겨 보는 책. 짝수째 쪽은 오른쪽(낱장의 앞면), 홀수째 쪽은 왼쪽(뒷면)이다. 넘기는 동작은 book.js */
+.book { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin:2.4rem 0 0; perspective:2200px; touch-action:pan-y; transition:translate .9s ease-in-out; }
+.page {
+  --gutter:90deg; position:relative; box-sizing:border-box; display:flex; flex-direction:column; min-height:31rem; padding:2.5rem 2.2rem 2.2rem; color:#2b2720;
+  font:1.04rem/1.95 var(--serif); background:linear-gradient(var(--gutter),rgb(60 46 26 / .5),rgb(60 46 26 / .12) 5%,transparent 14%),radial-gradient(120% 90% at 50% 40%,#dcd4c1,#c6bca6);
+}
+.page:nth-child(even) { --gutter:270deg; }
+.page::before { content:''; position:absolute; inset:1rem; border:1px solid #7a6e58; outline:2px solid #7a6e58; outline-offset:3px; pointer-events:none; }
+.page h3 { margin:0 0 .8rem; font:400 1.6rem/1.3 Shilla,var(--serif); color:#2b2720; }
+.page p { margin:0; text-wrap:pretty; }
+.page .sign { margin-top:.7rem; text-align:right; font-size:.88em; color:#5d5346; }
+.page .sign::before { content:'— '; }
+.page aside { margin:auto 0 0 .8rem; padding:.2rem 0 .2rem .9rem; border-left:2px solid #8f3a31; color:#7d2f27; rotate:-1.2deg; }
+.page aside p { font:1.12rem/1.65 Shilla,var(--serif); color:inherit; }
+.page aside .sign { margin-top:.3rem; font-size:1rem; color:inherit; }
+.ruled { flex:1; margin-top:1rem; background:repeating-linear-gradient(transparent 0 2.1rem,rgb(109 98 78 / .4) 2.1rem calc(2.1rem + 1px)); }
+/* 표지: 능화문 비단에 실로 맨 오침안정, 흰 제첨 */
+.book .cover {
+  align-items:center; justify-content:space-between; padding-left:3.6rem; color:#c7d8e8;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' fill='none' stroke='%23a9c4de' stroke-opacity='.13'%3E%3Cpath d='M18 0L36 18L18 36L0 18ZM18 9L27 18L18 27L9 18Z'/%3E%3Ccircle cx='18' cy='18' r='2.5'/%3E%3C/svg%3E"),linear-gradient(100deg,#152741,#28456a 45%,#1b3252);
+  box-shadow:0 0 0 7px #1b3252,0 22px 44px rgb(0 0 0 / .4);
+}
+.cover::before {
+  inset:-7px auto -7px -7px; width:34px; border:0; outline:0; border-right:2px solid #d9cda9;
+  background:linear-gradient(#d9cda9,#d9cda9) 0 7%/100% 2px no-repeat,linear-gradient(#d9cda9,#d9cda9) 0 28.5%/100% 2px no-repeat,linear-gradient(#d9cda9,#d9cda9) 0 50%/100% 2px no-repeat,linear-gradient(#d9cda9,#d9cda9) 0 71.5%/100% 2px no-repeat,linear-gradient(#d9cda9,#d9cda9) 0 93%/100% 2px no-repeat;
+}
+.cover strong { padding:1.3rem .75rem 1.1rem; writing-mode:vertical-rl; font:400 3.5rem/1 "Yuji Boku",var(--serif); letter-spacing:.14em; color:#231f1a; background:#ded6c3; border:1px solid #7a6e58; outline:4px solid #ded6c3; box-shadow:0 0 0 5px #7a6e58,0 6px 16px rgb(0 0 0 / .35); }
+.cover svg { width:9.5rem; fill:none; stroke:rgb(199 216 232 / .5); stroke-width:.8; }
+.cover svg g { fill:#e6eff7; stroke:none; }
+/* 마지막 장 */
+.last { align-items:center; justify-content:center; gap:2.4rem; text-align:center; }
+.page .farewell { font:1.85rem/1.6 Shilla,var(--serif); }
+.chat-links { display:flex; gap:.7rem; }
+.chat-links a { --seal:#a8433a; min-width:4.6rem; padding:.75rem .5rem .6rem; border:1px solid var(--seal); outline:1px solid var(--seal); outline-offset:-5px; color:var(--seal); text-decoration:none; font:1.3rem/1.2 Shilla,var(--serif); }
+.chat-links .univers { --seal:#a82a68; }
+.chat-links .elyn { --seal:#6d3d99; }
+.chat-links .teapot { --seal:#2c683f; }
+.chat-links a[href]:is(:hover,:focus-visible) { background:var(--seal); color:#f6efe0; outline-color:#f6efe0; }
+.chat-links a:not([href]) { --seal:#7b715f; }
+.chat-links a:not([href])::after { content:'준비 중'; display:block; font:.72rem/1.6 system-ui,sans-serif; }
+.book-nav:not([hidden]) { display:flex; align-items:center; justify-content:center; gap:1rem; margin-top:1.6rem; color:var(--quiet); font-size:.92rem; }
+.book-nav span { min-width:9.5rem; text-align:center; }
+.turn { display:grid; place-items:center; width:48px; height:48px; padding:0; border:0; background:transparent; color:var(--gold); cursor:pointer; }
+.turn[data-turn="1"] { rotate:180deg; }
+.turn:disabled { opacity:.25; cursor:default; }
+/* 넘길 준비가 되면 모든 쪽을 책등에 겹쳐 놓는다 */
+.book.bound .page { grid-row:1; grid-column:2; transform-origin:left; backface-visibility:hidden; transition:transform .9s ease-in-out; cursor:pointer; }
+.book.bound .page:nth-child(even) { grid-column:1; transform-origin:right; }
+.book.bound .page:is(:nth-child(2),:last-child) { box-shadow:0 0 0 7px #1b3252,0 22px 44px rgb(0 0 0 / .4); }
+.book.bound .page:not(.cover) { clip-path:inset(-70px -70px -70px 0); }
+.book.bound .page:nth-child(even) { clip-path:inset(-70px 0 -70px -70px); }
+@media(prefers-reduced-motion:reduce) { .book,.book.bound .page { transition:none; } }
+@media(max-width:620px) {
+  .verse { font-size:.9375rem; }
+  #world .callout { font-size:1.4rem; }
+  .cards { grid-template-columns:1fr; }
+  .pair { padding:1rem 1rem 1.2rem; }
+  .pair-faces h3 { margin-top:-2.4rem; }
+  .pair table { font-size:.92rem; }
+  .voices { grid-template-columns:1fr; gap:1.6rem; }
+  .scroll { padding-inline:1rem; }
+  .scroll blockquote { font-size:1.15rem; }
+  .pair .sr td { width:4.8rem; }
+  .pair :is(td,th) { padding-inline:.15rem; }
+  .season-index { grid-template-columns:repeat(2,1fr); }
+  .rooms,.keepsakes { grid-template-columns:1fr; }
+  #journal { overflow-x:clip; }
+  .book { grid-template-columns:minmax(0,1fr); margin-inline:8px; }
+  .page,.page:nth-child(even) { --gutter:90deg; padding-inline:1.9rem; }
+  .book.bound .page,.book.bound .page:nth-child(n) { grid-column:1; transform-origin:left; clip-path:none; }
+  .book.bound .page:nth-child(2) { box-shadow:none; }
+  .book .cover { padding-left:3.6rem; }
+  .page .farewell { font-size:1.6rem; }
+  .last { padding-inline:1.5rem; }
+  .chat-links { gap:.5rem; width:100%; }
+  .chat-links a { flex:1; min-width:0; padding-inline:.2rem; font-size:1.15rem; }
+  .rooms > div { padding:0; }
+}
+
+/* 서문: 가림막이나 움직임 없이, 글자 획이 먹처럼 번졌다가 또렷해진다 */
+.prose { position:relative; max-width:740px; margin:2.6rem auto 1.5rem; font-size:1.175rem; line-height:2; }
+.prose p { margin:0; }
+@media(min-width:621px) { .narrow { display:none; } }
+.intro-booting :is(.prose > p,h1 > *) { opacity:0; }
+@media(prefers-reduced-motion:no-preference) {
+  .ink { --wet:var(--ink); animation:ink 3.8s var(--delay,0ms) linear both; }
+  h1 > small .ink { --wet:var(--gold); }
+  html:not(.intro-booting) h1 .cloud { animation:cloud-in 4.5s ease-in-out both; }
+}
+/* 진해지는 정도와 번짐을 한 곡선에서 5%마다 찍은 값. 구간마다 멈칫하지 않도록 linear로 잇는다. */
+@keyframes ink {
+  0% { color:rgb(from var(--wet) r g b / 0.000); text-shadow:0 0 0.340em rgb(from var(--wet) r g b / 0.000); }
+  5% { color:rgb(from var(--wet) r g b / 0.007); text-shadow:0 0 0.327em rgb(from var(--wet) r g b / 0.040); }
+  10% { color:rgb(from var(--wet) r g b / 0.028); text-shadow:0 0 0.314em rgb(from var(--wet) r g b / 0.114); }
+  15% { color:rgb(from var(--wet) r g b / 0.061); text-shadow:0 0 0.301em rgb(from var(--wet) r g b / 0.202); }
+  20% { color:rgb(from var(--wet) r g b / 0.104); text-shadow:0 0 0.288em rgb(from var(--wet) r g b / 0.291); }
+  25% { color:rgb(from var(--wet) r g b / 0.156); text-shadow:0 0 0.275em rgb(from var(--wet) r g b / 0.370); }
+  30% { color:rgb(from var(--wet) r g b / 0.216); text-shadow:0 0 0.262em rgb(from var(--wet) r g b / 0.434); }
+  35% { color:rgb(from var(--wet) r g b / 0.282); text-shadow:0 0 0.249em rgb(from var(--wet) r g b / 0.477); }
+  40% { color:rgb(from var(--wet) r g b / 0.352); text-shadow:0 0 0.236em rgb(from var(--wet) r g b / 0.498); }
+  45% { color:rgb(from var(--wet) r g b / 0.425); text-shadow:0 0 0.223em rgb(from var(--wet) r g b / 0.496); }
+  50% { color:rgb(from var(--wet) r g b / 0.500); text-shadow:0 0 0.210em rgb(from var(--wet) r g b / 0.473); }
+  55% { color:rgb(from var(--wet) r g b / 0.575); text-shadow:0 0 0.197em rgb(from var(--wet) r g b / 0.432); }
+  60% { color:rgb(from var(--wet) r g b / 0.648); text-shadow:0 0 0.184em rgb(from var(--wet) r g b / 0.378); }
+  65% { color:rgb(from var(--wet) r g b / 0.718); text-shadow:0 0 0.171em rgb(from var(--wet) r g b / 0.314); }
+  70% { color:rgb(from var(--wet) r g b / 0.784); text-shadow:0 0 0.158em rgb(from var(--wet) r g b / 0.247); }
+  75% { color:rgb(from var(--wet) r g b / 0.844); text-shadow:0 0 0.145em rgb(from var(--wet) r g b / 0.181); }
+  80% { color:rgb(from var(--wet) r g b / 0.896); text-shadow:0 0 0.132em rgb(from var(--wet) r g b / 0.121); }
+  85% { color:rgb(from var(--wet) r g b / 0.939); text-shadow:0 0 0.119em rgb(from var(--wet) r g b / 0.070); }
+  90% { color:rgb(from var(--wet) r g b / 0.972); text-shadow:0 0 0.106em rgb(from var(--wet) r g b / 0.032); }
+  95% { color:rgb(from var(--wet) r g b / 0.993); text-shadow:0 0 0.093em rgb(from var(--wet) r g b / 0.008); }
+  100% { color:rgb(from var(--wet) r g b / 1.000); text-shadow:0 0 0.080em rgb(from var(--wet) r g b / 0.000); }
+}
+@keyframes cloud-in { from { opacity:0; } }
+@media(max-width:620px) {
+  .prose { font-size:.9375rem; margin:2rem auto 1rem; }
+}

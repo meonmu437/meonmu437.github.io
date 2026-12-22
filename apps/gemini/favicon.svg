@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<title>성빈을 기다리는 쌍둥이별</title>
+<circle cx="32" cy="32" r="30" fill="#14243c" stroke="#8fb4d6" stroke-width="3"/>
+<path d="M18 40 32 18 46 40" fill="none" stroke="#8fb4d6" stroke-width="2" opacity=".7"/>
+<path d="M18 26Q19.5 38.5 30 40 19.5 41.5 18 54 16.5 41.5 6 40 16.5 38.5 18 26Z" fill="#c4e2fb"/>
+<path d="M46 26Q47.5 38.5 58 40 47.5 41.5 46 54 44.5 41.5 34 40 44.5 38.5 46 26Z" fill="#9db4f5"/>
+<path d="M32 6Q33.5 17.5 43 19 33.5 20.5 32 32 30.5 20.5 21 19 30.5 17.5 32 6Z" fill="#ffd98a"/>
+</svg>
