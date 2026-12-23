@@ -5,7 +5,8 @@
   --quiet: #bec6d1;
   --gold: #b6d9f7;
   --line: #b6d9f750;
-  --serif: "Songti SC", "Batang", "Noto Serif CJK KR", serif;
+  /* 휴대전화에는 한글 명조가 없어 고운바탕(Google Fonts)을 받아 쓴다 */
+  --serif: "Songti SC", "AppleMyungjo", "Batang", "Gowun Batang", "Noto Serif KR", "Noto Serif CJK KR", serif;
   font: 16px/1.75 var(--serif);
   background: var(--night);
   color: var(--ink);
@@ -35,9 +36,10 @@ h1 > small { display: block; font-size: .9rem; letter-spacing: .17em; color: var
 body {
   word-break:keep-all; overflow-wrap:anywhere;
 }
+/* 위아래 끝은 --night 한 색으로 맞춰, 휴대전화 주소창 뒤로 비치는 바탕과 층이 지지 않게 한다 */
 /* 밤하늘: 화면에 고정된 별 몇 개만, 글이 놓이는 가운데는 비워 둔다 */
 body::before {
-  content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  content:''; position:fixed; inset:0 0 auto; height:100vh; height:100lvh; z-index:-1; pointer-events:none;
   background:radial-gradient(1.6px 1.6px at 6% 12%, rgb(225 238 255 / 0.7), transparent 60%),
     radial-gradient(1.1px 1.1px at 17% 30%, rgb(225 238 255 / 0.45), transparent 60%),
     radial-gradient(1.3px 1.3px at 29% 7%, rgb(225 238 255 / 0.55), transparent 60%),
@@ -52,7 +54,7 @@ body::before {
     radial-gradient(1.4px 1.4px at 7% 88%, rgb(225 238 255 / 0.5), transparent 60%),
     radial-gradient(1px 1px at 82% 91%, rgb(225 238 255 / 0.4), transparent 60%),
     radial-gradient(1px 1px at 38% 95%, rgb(225 238 255 / 0.35), transparent 60%),
-    linear-gradient(#0b1220,#0f1b2e 50%,#13263a);
+    linear-gradient(var(--night),#10203a 45% 55%,var(--night) 88%);
 }
 .bar {
   display:flex; align-items:center; height:3.5rem; padding-inline:1rem;
@@ -478,7 +480,7 @@ html:has(.scene[open]) { overflow:hidden; }
 
 /* 성빈록에서 맺음말까지 은하수가 내려갈수록 은은하게 짙어진다. 글을 번지게 하는 일은 outro.js */
 .finale { position:relative; isolation:isolate; }
-.galaxy { position:absolute; inset:0; z-index:-1; width:100%; height:100%; object-fit:cover; pointer-events:none; opacity:.55; mask-image:linear-gradient(transparent,rgb(0 0 0 / .3) 30%,rgb(0 0 0 / .65) 52%,#000 72%); }
+.galaxy { position:absolute; inset:0; z-index:-1; width:100%; height:100%; object-fit:cover; pointer-events:none; opacity:.55; mask-image:linear-gradient(transparent,rgb(0 0 0 / .3) 30%,rgb(0 0 0 / .65) 52%,#000 72% calc(100% - 9rem),transparent); }
 .outro { padding:3.5rem 18px 4rem; text-align:center; text-shadow:0 0 14px #0b1424,0 0 5px #0b1424; }
 .outro p { margin:0; }
 .poem { margin:0; }
