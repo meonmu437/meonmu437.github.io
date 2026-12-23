@@ -1,6 +1,7 @@
 // 카드 장식은 Canvas에 직접 그려 미리보기와 저장 이미지에 함께 반영한다.
 const cardThemes = {
  yuuki:{label:'8비트 RPG 챕터의 한 페이지',heading:'Galmuri,monospace'},
+ gemini:{label:'쌍둥이자리의 밤하늘과 붓꽃 날리는 구름',heading:'"Shilla Culture",serif'},
  minyul:{label:'도성야화의 한 장',heading:'"Shilla Culture",serif'},
  plain:{label:'무늬 없는 기본 카드',heading:'"Noto Sans KR",sans-serif'},
  ethan:{label:'레인보우 빌리지 홀리데이 카드',heading:'"Mountains of Christmas",serif'},
@@ -24,6 +25,7 @@ function themePalette(p,mode){
  if(p.theme.startsWith('yuuki'))return {...p,mode,paper:dark?'#182a28':'#f7f1df',ink:dark?'#dae1d3':'#3c514a',accent:dark?'#e4b1b7':'#9b5c6d',decoration:dark?'#a9bbb0':'#6c887b'};
  if(p.theme==='ethan')return {...p,mode,paper:dark?'#121a27':'#f6fafc',ink:dark?'#dbe5f1':'#29364c',accent:dark?'#9baecb':'#1f3a6b',decoration:'#1f3a6b'};
  if(p.theme==='florian')return {...p,mode,paper:dark?'#16161e':'#f2f2ee',ink:dark?'#e6e5de':'#2c2d34',accent:dark?'#a3e635':'#c4166f',decoration:dark?'#ff3d9a':'#6ea315'};
+ if(p.theme==='gemini')return {...p,mode,paper:dark?'#0d1626':'#fafbfd',ink:dark?'#d3dfec':'#434d60',accent:dark?'#b6d9f7':'#2b6480',decoration:dark?'#8fb4d6':'#7ea39a'};
  if(p.theme==='minyul')return {...p,mode,paper:dark?'#20251f':'#f7f2e6',ink:dark?'#ded9c8':'#34362f',accent:dark?'#ddbc79':'#8b622a',decoration:dark?'#8f9d80':'#a19f86'};
  if(p.theme==='plain'){
   const luminance=hex=>hex.slice(1).match(/../g).map(value=>{const c=parseInt(value,16)/255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4;}).reduce((sum,c,i)=>sum+c*[.2126,.7152,.0722][i],0);
@@ -39,6 +41,36 @@ function themePalette(p,mode){
  if(p.theme==='2004')return {...p,mode,paper:dark?'#202328':'#ffffff',ink:dark?'#d8dde4':'#35383d',accent:dark?'#a4bde6':'#0a246a',decoration:dark?'#a4bde6':'#0a246a'};
  if(p.theme==='1997')return {...p,mode,paper:dark?'#292824':'#faf6eb',ink:dark?'#d7d0c2':'#514b43',accent:dark?'#d9bc80':'#79613e',decoration:dark?'#d9bc80':'#79613e'};
  return {...p,mode,paper:dark?({julian:'#14151a',seungmin:'#0d1117',jude:'#182321',hanminwoo:'#18232b',nighthighway:'#181e23'}[p.theme]||'#1c2527'):({julian:'#ffffff',seungmin:'#ffffff',jude:'#f3ead6',hanminwoo:'#edf4f5',nighthighway:'#f0e7d4'}[p.theme]||p.paper),ink:p.theme==='seungmin'?(dark?'#c9d1d9':'#24292f'):(dark?'#c7ccd0':'#534d43'),accent:(dark?darkAccents:lightAccents)[p.theme],decoration:p.theme==='julian'?(dark?'#8bbcff':'#315e95'):(dark?darkAccents:lightAccents)[p.theme]};
+}
+// 성빈전 천의도의 쌍둥이자리. 하늘빛이 유운서, 남보랏빛이 유운결.
+function paintGemini(ctx,cx,cy,scale){
+ const twins=[
+  {sky:'#76bfff',limbs:[[[68,92],[84,75]],[[108,119],[108,164],[169,198]]],spine:[[186,172],[138,134],[108,119],[84,75],[69,62]],aux:[[68,92],[108,164],[169,198],[102,70]]},
+  {sky:'#869aff',limbs:[[[133,54],[167,32]],[[178,102],[201,141]]],spine:[[230,126],[212,124],[178,102],[133,54],[96,33]],aux:[[167,32],[201,141]]}
+ ];
+ const path=(points,color,width,alpha)=>{ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();};
+ const disc=(x,y,r,color,alpha)=>{ctx.globalAlpha=alpha;ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();};
+ const star=([x,y],r,glow,sky)=>{[16,12,9,7].forEach((size,i)=>disc(x,y,size*glow,sky,(.065+.045*i)*.8));disc(x,y,r+.9,sky,1);disc(x,y,r,'#e2eeff',1);};
+ ctx.save();ctx.translate(cx,cy);ctx.scale(scale,scale);ctx.translate(-140.5,-111);ctx.lineCap='round';ctx.lineJoin='round';
+ path([[84,75],[102,70],[133,54]],'#dceaff',1.6,.8);
+ for(const {sky,limbs,spine,aux} of twins){
+  limbs.forEach(points=>path(points,'#dceaff',1.5,.7));path(spine,sky,1.9,.9);
+  aux.forEach(point=>star(point,2.6,.68,sky));spine.forEach((point,i)=>star(point,i===4?5:3.6,i===4?1.25:1,sky));
+ }
+ ctx.restore();
+}
+// 성빈전 서문 제목 곁의 구름 문양. 카드 머리와 구분선에 함께 쓴다.
+const geminiCloud='M0 34H64C79 34 77 22 69 22C65 22 63 25 66 28H86Q97 28 99 21M0 28H45C59 28 57 9 43 9C33 9 29 17 32 21H11C1 21 4 11 13 12M38 21C36 14 49 13 47 21H31M0 40H35M76 39H90';
+// 붓꽃 꽃잎: 끝이 넓고 물결지며, 안쪽에 노란 무늬와 잎맥이 있다. (x,y)는 꽃잎이 붙는 쪽.
+function paintIris(ctx,x,y,size,angle,alpha=1,tone='#8d7fce',deep='#6a5cb4',mark='#f0cf6a'){
+ ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.scale(size/40,size/40);ctx.globalAlpha=alpha;
+ const petal=ctx.createLinearGradient(0,0,40,0);petal.addColorStop(0,'#f3effb');petal.addColorStop(.38,tone);petal.addColorStop(1,deep);
+ ctx.fillStyle=petal;ctx.beginPath();ctx.moveTo(0,0);
+ ctx.bezierCurveTo(7,-3,11,-12,21,-14);ctx.bezierCurveTo(26,-15,27,-12,31,-12);ctx.bezierCurveTo(36,-11,35,-6,39,-4);ctx.bezierCurveTo(42,-1,38,2,39,5);ctx.bezierCurveTo(38,10,33,8,30,11);ctx.bezierCurveTo(26,14,23,11,19,11);ctx.bezierCurveTo(11,10,7,3,0,0);ctx.fill();
+ ctx.fillStyle=mark;ctx.beginPath();ctx.moveTo(4,-.4);ctx.quadraticCurveTo(12,-4,19,-1);ctx.quadraticCurveTo(12,2.6,4,-.4);ctx.fill();
+ ctx.strokeStyle='#f4efff';ctx.lineWidth=.8;ctx.lineCap='round';ctx.globalAlpha=alpha*.6;ctx.beginPath();
+ for(const [x1,y1,x2,y2] of [[17,-4,29,-9],[20,-2,34,-3],[20,0,34,3],[17,2,28,7]]){ctx.moveTo(x1,y1);ctx.quadraticCurveTo((x1+x2)/2,(y1+y2)/2-(y2<0?1.4:-1.4),x2,y2);}
+ ctx.stroke();ctx.restore();
 }
 // 스프레이 페인트 줄기: 위쪽은 출발점에 퍼져 붙고, 가늘게 내려오다 끝에 물방울이 맺힌다.
 function paintDrip(ctx,x,y,len,w,color,sway=0,bulb=true){
@@ -97,6 +129,40 @@ function drawCardTheme(ctx,p,height,bodyTop,accent,showHeader=true){
     ctx.beginPath();ctx.arc(0,0,27,0,Math.PI*2);ctx.stroke();dot(-9,-7,4.5,pink);dot(9,-7,4.5,pink);
     ctx.beginPath();ctx.arc(0,2,14,.2*Math.PI,.8*Math.PI);ctx.stroke();
     drips(pink,[[-13,25,14,0,false],[10,25,28,1.2]],2.9);ctx.restore();
+   }
+  }
+  break;
+ case 'gemini':
+  {
+   const dark=p.mode==='dark',sky=ctx.createLinearGradient(0,0,0,h);
+   sky.addColorStop(0,p.paper);sky.addColorStop(1,dark?'#1a2f49':'#e4ebf6');rect(0,0,w,h,sky);
+   if(dark){
+    // 별은 글이 놓이는 자리를 피해 좌우 여백에만 흩뿌린다.
+    for(let i=0;i*31<h-24;i++){
+     ctx.globalAlpha=.25+(i*7%5)*.13;dot(i%2?1012+(i*29%56):12+(i*37%56),18+i*31,i%6===0?2:1.1,'#dcebff');
+    }
+    ctx.globalAlpha=1;
+   }else{
+    // 바닥을 스치는 바람결과 여백에 떨어지는 붓꽃 꽃잎.
+    for(const [from,to,base,phase,color] of [[40,640,30,0,'#5b9fc0'],[430,1050,38,2.1,'#6f7fc4'],[250,820,19,4,'#8d7fce']]){
+     const drift=ctx.createLinearGradient(from,0,to,0);drift.addColorStop(0,color+'00');drift.addColorStop(.5,color+'70');drift.addColorStop(1,color+'00');
+     ctx.strokeStyle=drift;ctx.lineWidth=2;ctx.beginPath();for(let x=from;x<=to;x+=6)ctx.lineTo(x,h-base+Math.sin(x/95+phase)*7);ctx.stroke();
+    }
+    [[26,.37,25,.8],[1030,.5,23,2.2],[36,.7,20,2.6],[1036,.8,22,.4]].forEach(([x,at,size,angle])=>paintIris(ctx,x,h*at,size,angle,.55));
+   }
+   if(showHeader){
+    ctx.textAlign='left';ctx.textBaseline='top';ctx.fillStyle=p.ink;ctx.font='400 50px "Yuji Boku"';ctx.fillText('星賓傳',88,58);
+    if(dark)paintGemini(ctx,908,138,.8);
+    else{
+     // 바람에 실린 꽃잎 셋. 금빛이 성빈, 하늘빛이 운서, 남보랏빛이 운결.
+     paintIris(ctx,912,72,32,.35,.95,'#f0cd7e','#dda544','#fff6dc');paintIris(ctx,868,150,28,2.75,.95,'#8ecbea','#4f9fcb');paintIris(ctx,896,168,28,-.45,.95,'#97a4e8','#6272c8');
+     // 하늘빛은 운서, 남보랏빛은 운결의 구름.
+     const cloud=new Path2D(geminiCloud);
+     for(const [x,y,sx,sy,from,to,width] of [[770,62,2,2,'#5b9fc000','#5b9fc0',1.5],[1000,152,-1.15,1.15,'#6f7fc400','#6f7fc4',1.7]]){
+      const tint=ctx.createLinearGradient(0,0,60,0);tint.addColorStop(0,from);tint.addColorStop(1,to);
+      ctx.save();ctx.translate(x,y);ctx.scale(sx,sy);ctx.strokeStyle=tint;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke(cloud);ctx.restore();
+     }
+    }
    }
   }
   break;
@@ -359,6 +425,22 @@ function drawCardDivider(ctx,p,bodyTop,accent){
   ctx.lineTo(-62,6);ctx.quadraticCurveTo(-78,6,-87,-6);ctx.lineTo(-84,-9);ctx.quadraticCurveTo(-76,0,-62,0);ctx.closePath();ctx.fill();
   for(const x of [-44,44]){rect(x-9,6,18,4,metal);rect(x-3,10,6,4,metal);dot(x-7,17,5.5,wheel);dot(x+7,17,5.5,wheel);}
   ctx.restore();
+ }else if(p.theme==='gemini'){
+  // 성빈전 제목의 구름 문양 한 쌍이 가운데 별을 감싸고, 구름 꼬리가 양끝으로 풀어진다.
+  const y=bodyTop-24,scale=.68,dark=(p.dividerPaper||p.paper).slice(1).match(/../g).reduce((sum,c,i)=>sum+parseInt(c,16)*[.299,.587,.114][i],0)<128;
+  const color=dark?'143,180,214':'92,130,170',cloud=new Path2D(geminiCloud);
+  for(const side of [-1,1]){
+   ctx.save();ctx.translate(540,y);ctx.scale(-side,1);
+   ctx.save();ctx.translate(-20-104*scale,-28*scale);ctx.scale(scale,scale);ctx.strokeStyle=`rgb(${color})`;ctx.lineWidth=1.9;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke(cloud);ctx.restore();
+   const start=-20-104*scale;
+   for(const [dy,reach] of [[0,450],[6*scale,390],[12*scale,240]]){
+    const fade=ctx.createLinearGradient(-reach,0,start,0);fade.addColorStop(0,`rgba(${color},0)`);fade.addColorStop(.55,`rgba(${color},.7)`);fade.addColorStop(1,`rgb(${color})`);
+    rect(-reach,dy-.65,reach+start,1.3,fade);
+   }
+   ctx.restore();
+  }
+  if(!dark&&!p.dividerPaper){for(const angle of [-Math.PI/2,Math.PI*.12,Math.PI*.88])paintIris(ctx,540,y-1,angle<0?17:19,angle);}
+  else{ctx.translate(540,y-3);ctx.fillStyle=dark?'#ffe3a7':'#b98a3a';ctx.beginPath();ctx.moveTo(0,-11);ctx.quadraticCurveTo(1.6,-1.6,11,0);ctx.quadraticCurveTo(1.6,1.6,0,11);ctx.quadraticCurveTo(-1.6,1.6,-11,0);ctx.quadraticCurveTo(-1.6,-1.6,0,-11);ctx.fill();}
  }else if(p.theme==='minyul'){
   const brush=document.createElement('canvas');brush.width=920;brush.height=60;
   const ink=brush.getContext('2d');let seed=7241;

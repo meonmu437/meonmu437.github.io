@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- 제목에 쓰는 한자만 받는다. 제목 한자를 바꾸면 text= 뒤의 글자도 함께 바꿀 것 -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Boku&amp;text=%E6%98%9F%E8%B3%93%E5%82%B3%E5%9B%9B%E6%99%82%E5%8D%81%E4%BA%8C%E5%AE%AE%E5%AE%88%E8%AD%B7%E8%80%85%E9%9B%99%E7%94%9F%E6%9F%B3%E9%9B%B2%E8%88%92%E6%B1%BA%E5%BE%85%E8%BB%92%E5%8D%97%E9%A4%98%E9%8C%84%E7%BE%8A%E5%9C%8B%E9%BB%83%E7%89%9B%E5%B7%A8%E8%9F%B9%E7%8D%85%E5%AD%90%E8%99%95%E5%A5%B3%E5%A4%A9%E7%A7%A4%E5%85%A8%E8%A0%8D%E5%B0%84%E6%89%8B%E5%B1%B1%E6%B0%B4%E7%94%81%E9%AD%9A%E8%A5%BF%E4%B8%AD%E6%9D%B1&amp;display=block">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Boku&amp;text=%E6%98%9F%E8%B3%93%E5%82%B3%E5%9B%9B%E6%99%82%E5%8D%81%E4%BA%8C%E5%AE%AE%E5%AE%88%E8%AD%B7%E8%80%85%E9%9B%99%E7%94%9F%E6%9F%B3%E9%9B%B2%E8%88%92%E6%B1%BA%E5%BE%85%E8%BB%92%E5%8D%97%E9%A4%98%E9%8C%84%E7%BE%8A%E5%9C%8B%E9%BB%83%E7%89%9B%E5%B7%A8%E8%9F%B9%E7%8D%85%E5%AD%90%E8%99%95%E5%A5%B3%E5%A4%A9%E7%A7%A4%E5%85%A8%E8%A0%8D%E5%B0%84%E6%89%8B%E5%B1%B1%E6%B0%B4%E7%94%81%E9%AD%9A%E8%A5%BF%E4%B8%AD%E6%9D%B1%E9%A2%A8%E4%BF%97%E7%AC%AC%E4%B8%80%E5%9B%9E&amp;display=block">
   <link rel="stylesheet" href="./style.css">
   <script>
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -19,6 +19,7 @@
     }
   </script>
   <script defer src="./chart.js"></script>
+  <script defer src="./scene.js"></script>
   <script defer src="./intro.js"></script>
   <script defer src="./book.js"></script>
 </head>
@@ -48,7 +49,7 @@
 </nav>
     </details>
     <details id="toc"><summary><span class="toc-label">목차</span><i aria-hidden="true"></i><span class="toc-current">이야기</span></summary>
-      <nav aria-label="페이지 목차"><a href="#story">이야기</a><a href="#chart">사시십이궁</a><a href="#world">수호자와 성빈</a><a href="#guardians">쌍둥이 수호자</a><a href="#house">대성헌</a><a href="#journal">성빈록</a></nav>
+      <nav aria-label="페이지 목차"><a href="#story">이야기</a><a href="#chart">사시십이궁</a><a href="#world">수호자와 성빈</a><a href="#guardians">쌍둥이 수호자</a><a href="#customs">풍속</a><a href="#house">대성헌</a><a href="#journal">성빈록</a></nav>
     </details>
   </header>
   <main id="top">
@@ -155,7 +156,7 @@
       <p class="verse">별은 대마다 땅을 지킬 아이를 골라 제 힘을 내리고, <br>아이는 몸에 별자리를 새긴 채 태어난다.</p>
       <div class="cards">
         <article class="card">
-          <svg class="emblem" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37"/><circle cx="40" cy="40" r="32" stroke-dasharray="1 4"/><path d="M20 48L27 34L34 41L38 26M60 48L53 34L46 41L42 26"/><g class="stars"><circle cx="20" cy="48" r="2.2"/><circle cx="27" cy="34" r="2"/><circle cx="34" cy="41" r="1.7"/><circle cx="38" cy="26" r="2.4"/><circle cx="60" cy="48" r="2.2"/><circle cx="53" cy="34" r="2"/><circle cx="46" cy="41" r="1.7"/><circle cx="42" cy="26" r="2.4"/></g></svg>
+          <svg class="emblem" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37"/><circle cx="40" cy="40" r="32" stroke-dasharray="1 4"/><path d="M21.1 35.1L25.3 30.6L30 29.3L38 25.2L46.9 19.5M31.5 42.1L31.5 53.8L47.4 62.6M49.8 37.7L55.7 47.8" stroke-opacity=".55"/><path d="M51.8 55.9L39.4 46L31.5 42.1L25.3 30.6L21.4 27.3M63.3 43.9L58.6 43.4L49.8 37.7L38 25.2L28.4 19.7"/><g class="stars"><circle cx="51.8" cy="55.9" r="1.6"/><circle cx="39.4" cy="46" r="1.6"/><circle cx="31.5" cy="42.1" r="1.6"/><circle cx="25.3" cy="30.6" r="1.6"/><circle cx="21.4" cy="27.3" r="2.1"/><circle cx="63.3" cy="43.9" r="1.6"/><circle cx="58.6" cy="43.4" r="1.6"/><circle cx="49.8" cy="37.7" r="1.6"/><circle cx="38" cy="25.2" r="1.6"/><circle cx="28.4" cy="19.7" r="2.1"/><circle cx="21.1" cy="35.1" r="1.1"/><circle cx="31.5" cy="53.8" r="1.1"/><circle cx="47.4" cy="62.6" r="1.1"/><circle cx="30" cy="29.3" r="1.1"/><circle cx="46.9" cy="19.5" r="1.1"/><circle cx="55.7" cy="47.8" r="1.1"/></g></svg>
           <h3>수호자</h3>
           <p><span class="line">별의 힘을 타고나, 사람과 땅을 해치는</span> <span class="line">액귀를 쫓아 성하 전역을 도는 사람.</span></p>
           <dl>
@@ -233,6 +234,39 @@
         </section>
       </div>
     </section>
+    <section class="chapter" id="customs" aria-labelledby="customs-title">
+      <h2 id="customs-title"><span aria-hidden="true">風俗</span><small>풍속</small></h2>
+      <p class="verse">먼 곳의 소식은 말발굽 소리로 오고, <br>가까운 이의 마음은 허리띠 빛깔로 온다.</p>
+      <div class="keepsakes">
+        <div><h3>길</h3><p>뭍에서는 말을 타고, 물에서는 배를 탄다. 강변 도읍의 저녁은 마지막 나룻배의 종소리로 저문다.</p></div>
+        <div><h3>소식</h3><p>멀리 있는 이에게는 서신을 쓴다. 역참에서 역참으로, 말을 갈아타며 전해진다.</p></div>
+        <div><h3>연심</h3><p>정인과 부부는 연회에 나설 때 허리띠 빛깔이나 옷자락의 자수를 맞춘다. 말하지 않아도 다들 알아본다.</p></div>
+      </div>
+      <div class="tailor">
+        <h3>성빈의 옷</h3>
+        <p><span class="line">대성헌 옷장에는 철마다 갈아입을 옷이 갖추어져 있다.</span> <span class="line">유씨 가문의 침모가 성빈의 몸과 취향에 맞춰 짓는다.</span></p>
+        <figure class="sash">
+          <blockquote><span class="line">두 공자님 말씀을 다 받아 적었더니 소매가 길고도 짧아야 한답니다.</span> <span class="line">아무래도 성빈께 직접 여쭙는 편이 빠르겠습니다.</span></blockquote>
+          <svg viewBox="0 0 120 30" aria-hidden="true"><path d="M0 4C22 4 26 25 45 22C58 20 53 8 45 12C36 17 52 27 72 19" stroke="#f1dcae"/><path d="M69 20.5L116 5L71 17.2A2 2 0 0 0 69 20.5Z" fill="#e6eef6"/><path d="M71.5 18.9L76 17.4" stroke="#33466a"/></svg>
+          <figcaption>유씨 가문의 침모</figcaption>
+        </figure>
+        <div class="folds">
+          <button type="button" data-scene="scene-1" aria-haspopup="dialog"><span aria-hidden="true">第一回</span>소매 두 치</button>
+        </div>
+      </div>
+      <dialog class="scene" id="scene-1" aria-labelledby="scene-1-title">
+        <article>
+          <h3 id="scene-1-title"><span aria-hidden="true">第一回</span>소매 두 치</h3>
+          <p>“침모에게 소매를 두 치쯤 더 늘려 달라 해야겠구나.”</p>
+          <p>“내가 어제 두 치 줄여 달라고 했는데.”</p>
+          <p>“……결아.”</p>
+          <p>“왜.”</p>
+          <p>“그 고운 손이 볕에 탈까 걱정도 되지 않느냐?”</p>
+          <p>“그 고운 손으로 국을 뜨다가 소매까지 말아 드시게 생겼거든.”</p>
+          <form method="dialog"><button>책장 덮기</button></form>
+        </article>
+      </dialog>
+    </section>
     <section class="chapter" id="house" aria-labelledby="house-title">
       <h2 id="house-title"><span aria-hidden="true">待星軒</span><small>대성헌</small></h2>
       <p class="chapter-lede"><span class="line">쌍생국 유씨 저택의 별채이자 성빈의 처소.</span> <span class="line">본채 뒤 대숲을 지나 월문을 넘으면, 긴 회랑이 세 사람의 방을 잇는다.</span></p>
@@ -253,7 +287,7 @@
       <div class="book" id="book" role="group" aria-label="성빈록">
         <div class="page cover">
           <strong aria-label="성빈록">星賓錄</strong>
-          <svg viewBox="0 0 150 34" aria-hidden="true"><path d="M8 26L24 12L40 20L54 6L70 14M142 26L126 12L110 20L96 6L80 14"/><g><circle cx="8" cy="26" r="1.6"/><circle cx="24" cy="12" r="1.8"/><circle cx="40" cy="20" r="1.5"/><circle cx="54" cy="6" r="2.2"/><circle cx="70" cy="14" r="1.7"/><circle cx="142" cy="26" r="1.6"/><circle cx="126" cy="12" r="1.8"/><circle cx="110" cy="20" r="1.5"/><circle cx="96" cy="6" r="2.2"/><circle cx="80" cy="14" r="1.7"/></g></svg>
+          <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M13.8 40.5L21.8 32L30.8 29.5L46.2 21.5L63.2 10.5M33.8 54L33.8 76.5L64.2 93.5M68.8 45.5L80.2 65" stroke-opacity=".6"/><path d="M72.8 80.5L48.8 61.5L33.8 54L21.8 32L14.2 25.5M94.8 57.5L85.8 56.5L68.8 45.5L46.2 21.5L27.8 11"/><g><circle cx="72.8" cy="80.5" r="1.8"/><circle cx="48.8" cy="61.5" r="1.8"/><circle cx="33.8" cy="54" r="1.8"/><circle cx="21.8" cy="32" r="1.8"/><circle cx="14.2" cy="25.5" r="2.5"/><circle cx="94.8" cy="57.5" r="1.8"/><circle cx="85.8" cy="56.5" r="1.8"/><circle cx="68.8" cy="45.5" r="1.8"/><circle cx="46.2" cy="21.5" r="1.8"/><circle cx="27.8" cy="11" r="2.5"/><circle cx="13.8" cy="40.5" r="1.3"/><circle cx="33.8" cy="76.5" r="1.3"/><circle cx="64.2" cy="93.5" r="1.3"/><circle cx="30.8" cy="29.5" r="1.3"/><circle cx="63.2" cy="10.5" r="1.3"/><circle cx="80.2" cy="65" r="1.3"/></g></svg>
         </div>
         <article class="page">
           <h3>이 글이 보인다면</h3>

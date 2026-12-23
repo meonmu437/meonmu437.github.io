@@ -41,16 +41,31 @@ for(const angle of [0,120,240]) {
   const [x,y]=polar(117,90*i);
   draw(dial,'text',{x,y,dy:2.8,'font-size':8}).textContent=season;
 });
-for(const mirrored of [false,true]) {
-  const group=draw(dial,'g',{transform:mirrored?'translate(240 0) scale(-1 1)':'translate(0)'});
-  const points=[[57,142],[70,112],[84,125],[95,89],[110,104]];
-  draw(group,'polyline',{points:points.join(' '),fill:'none',stroke:'#e8f6ff',opacity:.45,'stroke-width':.8});
-  for(const [cx,cy] of points) {
-    for(const [r,opacity] of [[7,.055],[5,.11],[3.6,.17]])
-      draw(group,'circle',{cx,cy,r,opacity,fill:'#bddfff'});
-    draw(group,'circle',{cx,cy,r:2.65,stroke:'#dceafa','stroke-width':.9,fill:'#e3edfa'});
-  }
-}
+// 쌍둥이자리: 왼쪽이 유운서, 오른쪽이 유운결
+const gemini=draw(dial,'g',{class:'gemini','aria-hidden':'true',transform:'translate(120 120) scale(.52) translate(-140.5 -111)'});
+draw(gemini,'path',{d:'M84 75L102 70L133 54',fill:'none',stroke:'#dceaff','stroke-width':1.6,'stroke-opacity':.8});
+[
+  {sky:'#76bfff',white:'#daefff',limbs:'M68 92L84 75M108 119L108 164L169 198',
+    spine:[[186,172],[138,134],[108,119],[84,75],[69,62]],aux:[[68,92],[108,164],[169,198],[102,70]]},
+  {sky:'#869aff',white:'#e2eaff',limbs:'M133 54L167 32M178 102L201 141',
+    spine:[[230,126],[212,124],[178,102],[133,54],[96,33]],aux:[[167,32],[201,141]]}
+].forEach(({sky,white,limbs,spine,aux},i)=>{
+  const twin=draw(gemini,'g',{});
+  const star=([x,y],j,size)=>{
+    const group=draw(twin,'g',{transform:'translate('+x+' '+y+')'});
+    const glow=draw(group,'g',{class:'star-glow',fill:sky});
+    glow.style.animationDelay=(-.83*j-1.2*i)+'s';
+    glow.style.animationDuration=(4.8+(j+i)%3*.4)+'s';
+    [16,12,9,7].forEach((r,k)=>draw(glow,'circle',{r:r*size,opacity:.065+.045*k}));
+    return group;
+  };
+  draw(twin,'path',{d:limbs,stroke:white,'stroke-width':1.5,'stroke-opacity':.63,fill:'none'});
+  aux.forEach((point,j)=>draw(star(point,j+5,.68),'circle',{r:j===3?2.6:3.05,fill:white}));
+  spine.slice(1).forEach(([x2,y2],j)=>
+    draw(twin,'line',{x1:spine[j][0],y1:spine[j][1],x2,y2,stroke:sky,'stroke-opacity':.9,'stroke-width':1.75}));
+  spine.forEach((point,j)=>
+    draw(star(point,j,j===4?1.25:1),'circle',{r:j===4?5.5:4,fill:white,stroke:sky,'stroke-width':1}));
+});
 function drawGem(group, index) {
   const tint = index === 9 ? '#c4b9e6' : colors[index];
   const glow = draw(group, 'g', {class:'gem-glow', fill:tint});
