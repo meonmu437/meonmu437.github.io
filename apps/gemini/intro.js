@@ -33,6 +33,10 @@ async function bleedIn() {
     const [delay] = slots.splice(Math.floor(Math.random() * slots.length), 1);
     ink.style.setProperty('--delay', Math.round(delay) + 'ms');
   }
+  // 색을 입힌 낱말에 붙은 조사와 쉼표는 그 낱말과 함께 번진다.
+  document.querySelectorAll('.prose .hue').forEach(hue => {
+    hue.nextElementSibling?.style.setProperty('--delay', hue.lastElementChild.style.getPropertyValue('--delay'));
+  });
   root.classList.remove('intro-booting');
 }
 bleedIn();

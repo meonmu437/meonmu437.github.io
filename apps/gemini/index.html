@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang&amp;display=swap">
   <!-- 고운바탕에 없는 맺음말 출처의 한자 -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR&amp;text=%E7%99%BD%E5%B1%85%E6%98%93%E9%95%B7%E6%81%A8%E6%AD%8C%E4%B8%AD&amp;display=swap">
-  <link rel="stylesheet" href="./style.css?v=12">
+  <link rel="stylesheet" href="./style.css?v=14">
   <script>
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.classList.add('intro-booting');
@@ -22,7 +22,7 @@
     }
   </script>
   <script defer src="./chart.js"></script>
-  <script defer src="./intro.js"></script>
+  <script defer src="./intro.js?v=2"></script>
   <script defer src="./book.js"></script>
   <script defer src="./outro.js?v=2"></script>
 </head>
@@ -59,7 +59,7 @@
     <section class="atlas" id="story" aria-labelledby="title">
       <h1 id="title"><span aria-hidden="true">星賓傳</span><small>성빈전</small><svg class="cloud" aria-hidden="true" viewBox="0 0 110 48" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 34H64C79 34 77 22 69 22C65 22 63 25 66 28H86Q97 28 99 21M0 28H45C59 28 57 9 43 9C33 9 29 17 32 21H11C1 21 4 11 13 12M38 21C36 14 49 13 47 21H31M0 40H35M76 39H90"/></svg><svg class="cloud right" aria-hidden="true" viewBox="0 0 110 48" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 34H64C79 34 77 22 69 22C65 22 63 25 66 28H86Q97 28 99 21M0 28H45C59 28 57 9 43 9C33 9 29 17 32 21H11C1 21 4 11 13 12M38 21C36 14 49 13 47 21H31M0 40H35M76 39H90"/></svg></h1>
       <div class="prose">
-        <p>이것은 하늘에 뜬 열두 별자리와 <br>그 별자리 아래 땅을 지키는 수호자, <br>그리고 다른 하늘에서 온 <br class="narrow">별 하나에 관한 이야기다.</p>
+        <p>이것은 하늘에 뜬 열두 별자리와 <br>그 별자리 아래 땅을 지키는 <span class="hue guardian">수호자</span>, <br>그리고 다른 하늘에서 온 <br class="narrow"><span class="hue star">별 하나</span>에 관한 이야기다.</p>
       </div>
     </section>
     <section class="chapter" id="chart" aria-labelledby="chart-title">
@@ -82,13 +82,13 @@
         <article class="country east" id="양국">
           <p class="minor">춘성 · 동쪽</p>
           <h3><span aria-hidden="true">羊國</span><small>양국</small></h3>
-          <dl class="facts"><div><dt>수호성</dt><dd data-star="화성">화성</dd></div><div><dt>수호자의 힘</dt><dd>불꽃</dd></div><div><dt>성편</dt><dd>불씨를 품은 듯한 주홍빛 결정</dd></div></dl>
+          <dl class="facts"><div><dt>수호성</dt><dd data-star="화성">화성</dd></div><div><dt>수호자의 힘</dt><dd>불꽃</dd></div></dl>
           <p>험준한 산맥과 관문을 지키는 나라.<br>제련과 대장 기술이 발달했으며 명검과 병장기로 이름이 높다.</p>
         </article>
         <article class="country east" id="황우국">
           <p class="minor">춘성 · 동쪽</p>
           <h3><span aria-hidden="true">黃牛國</span><small>황우국</small></h3>
-          <dl class="facts"><div><dt>수호성</dt><dd data-star="금성">금성</dd></div><div><dt>수호자의 힘</dt><dd>수목</dd></div><div><dt>성편</dt><dd>잎맥이 새겨진 비취색 결정</dd></div></dl>
+          <dl class="facts"><div><dt>수호성</dt><dd data-star="금성">금성</dd></div><div><dt>수호자의 힘</dt><dd>수목</dd></div></dl>
           <p>광활한 평야와 울창한 삼림을 품은 곡창국.<br>농경과 약초 재배가 발달했으며, 오래된 신목을 신성하게 여긴다.</p>
         </article>
         <article class="country east" id="쌍생국">
@@ -100,55 +100,55 @@
         <article class="country south" id="거해국">
           <p class="minor">하성 · 남쪽</p>
           <h3><span aria-hidden="true">巨蟹國</span><small>거해국</small></h3>
-          <dl class="facts"><div><dt>수호성</dt><dd data-star="달">달</dd></div><div><dt>수호자의 힘</dt><dd>조수</dd></div><div><dt>성편</dt><dd>물결에 따라 빛이 일렁이는 진주빛 결정</dd></div></dl>
+          <dl class="facts"><div><dt>수호성</dt><dd data-star="달">달</dd></div><div><dt>수호자의 힘</dt><dd>조수</dd></div></dl>
           <p>크고 작은 섬과 갯벌 사이로 수상 도시가 이어진다.<br>물때에 따라 길이 열리고 닫히며 어업과 조선술이 발달했다.</p>
         </article>
         <article class="country south" id="사자국">
           <p class="minor">하성 · 남쪽</p>
           <h3><span aria-hidden="true">獅子國</span><small>사자국</small></h3>
-          <dl class="facts"><div><dt>수호성</dt><dd data-star="태양">태양</dd></div><div><dt>수호자의 힘</dt><dd>빛</dd></div><div><dt>성편</dt><dd>햇살을 머금은 찬란한 금빛 결정</dd></div></dl>
+          <dl class="facts"><div><dt>수호성</dt><dd data-star="태양">태양</dd></div><div><dt>수호자의 힘</dt><dd>빛</dd></div></dl>
           <p>햇살이 강한 고원에 자리한 나라.<br>흰 돌로 지은 궁성과 거울 누각이 유명하며 광학과 유리 공예가 발달했다.</p>
         </article>
         <article class="country south" id="처녀국">
           <p class="minor">하성 · 남쪽</p>
           <h3><span aria-hidden="true">處女國</span><small>처녀국</small></h3>
-          <dl class="facts"><div><dt>수호성</dt><dd data-star="수성">수성</dd></div><div><dt>수호자의 힘</dt><dd>점토</dd></div><div><dt>성편</dt><dd>고대의 문자가 새겨진 황토빛 결정</dd></div></dl>
+          <dl class="facts"><div><dt>수호성</dt><dd data-star="수성">수성</dd></div><div><dt>수호자의 힘</dt><dd>점토</dd></div></dl>
           <p>질 좋은 흙과 풍부한 강물을 바탕으로 도자기와 기록 문화가 발달했다.<br>각국의 역사와 고문서를 보관하는 문서고가 있다.</p>
         </article>
         <article class="country west" id="천칭국">
           <p class="minor">추성 · 서쪽</p>
           <h3><span aria-hidden="true">天秤國</span><small>천칭국</small></h3>
-          <dl class="facts"><div><dt>수호성</dt><dd data-star="금성">금성</dd></div><div><dt>수호자의 힘</dt><dd>전격</dd></div><div><dt>성편</dt><dd>가느다란 번개가 가로지르는 연보랏빛 결정</dd></div></dl>
+          <dl class="facts"><div><dt>수호성</dt><dd data-star="금성">금성</dd></div><div><dt>수호자의 힘</dt><dd>전격</dd></div></dl>
           <p>깊은 협곡과 가파른 절벽 사이에 자리한 교역국.<br>높은 산봉우리마다 벼락을 맞은 흔적이 남아 있으며, 상단과 객주가 번성한다.</p>
         </article>
         <article class="country west" id="전갈국">
           <p class="minor">추성 · 서쪽</p>
           <h3><span aria-hidden="true">全蠍國</span><small>전갈국</small></h3>
-          <dl class="facts"><div><dt>수호성</dt><dd data-star="화성">화성</dd></div><div><dt>수호자의 힘</dt><dd>염수</dd></div><div><dt>성편</dt><dd>소금꽃을 닮은 짙은 자줏빛 결정</dd></div></dl>
+          <dl class="facts"><div><dt>수호성</dt><dd data-star="화성">화성</dd></div><div><dt>수호자의 힘</dt><dd>염수</dd></div></dl>
           <p>붉은 암벽과 드넓은 소금 호수를 품은 내륙국.<br>제염과 약재 가공, 독과 해독에 관한 지식이 발달했다.</p>
         </article>
         <article class="country west" id="사수국">
           <p class="minor">추성 · 서쪽</p>
           <h3><span aria-hidden="true">射手國</span><small>사수국</small></h3>
-          <dl class="facts"><div><dt>수호성</dt><dd data-star="목성">목성</dd></div><div><dt>수호자의 힘</dt><dd>열</dd></div><div><dt>성편</dt><dd>타오르는 열기가 아른거리는 호박빛 결정</dd></div></dl>
+          <dl class="facts"><div><dt>수호성</dt><dd data-star="목성">목성</dd></div><div><dt>수호자의 힘</dt><dd>열</dd></div></dl>
           <p>드넓은 초원과 사막을 가로지르는 역참의 나라.<br>말과 활을 다루는 데 능하며 유목민과 대상의 왕래가 잦다.</p>
         </article>
         <article class="country north" id="염소국">
           <p class="minor">동성 · 북쪽</p>
           <h3><span aria-hidden="true">山羊國</span><small>염소국</small></h3>
-          <dl class="facts"><div><dt>수호성</dt><dd data-star="토성">토성</dd></div><div><dt>수호자의 힘</dt><dd>암석</dd></div><div><dt>성편</dt><dd>겹겹의 암석 무늬가 새겨진 흑요석빛 결정</dd></div></dl>
+          <dl class="facts"><div><dt>수호성</dt><dd data-star="토성">토성</dd></div><div><dt>수호자의 힘</dt><dd>암석</dd></div></dl>
           <p>험준한 산악 지대에 자리한 나라.<br>광산과 석조 건축, 산성을 축조하는 기술이 발달했다.</p>
         </article>
         <article class="country north" id="물병국">
           <p class="minor">동성 · 북쪽</p>
           <h3><span aria-hidden="true">水甁國</span><small>물병국</small></h3>
-          <dl class="facts"><div><dt>수호성</dt><dd data-star="토성">토성</dd></div><div><dt>수호자의 힘</dt><dd>숨</dd></div><div><dt>성편</dt><dd>작은 기포가 맴도는 투명한 결정</dd></div></dl>
+          <dl class="facts"><div><dt>수호성</dt><dd data-star="토성">토성</dd></div><div><dt>수호자의 힘</dt><dd>숨</dd></div></dl>
           <p>깊은 호수와 지하 수로를 품은 나라.<br>잠수와 수리 기술이 발달했으며 호수 아래에는 오래된 유적이 잠들어 있다.</p>
         </article>
         <article class="country north" id="쌍어국">
           <p class="minor">동성 · 북쪽</p>
           <h3><span aria-hidden="true">雙魚國</span><small>쌍어국</small></h3>
-          <dl class="facts"><div><dt>수호성</dt><dd data-star="목성">목성</dd></div><div><dt>수호자의 힘</dt><dd>물안개</dd></div><div><dt>성편</dt><dd>안개가 흐르는 듯한 청록빛 결정</dd></div></dl>
+          <dl class="facts"><div><dt>수호성</dt><dd data-star="목성">목성</dd></div><div><dt>수호자의 힘</dt><dd>물안개</dd></div></dl>
           <p>강과 바다가 만나는 하구에 자리한 나라.<br>갈대섬과 습지가 많고 연중 안개가 잦아 숙련된 뱃사공들이 길을 안내한다.</p>
         </article>
         </div>
@@ -183,7 +183,7 @@
     </section>
     <section class="chapter" id="guardians" aria-labelledby="guardians-title">
       <h2 id="guardians-title"><span aria-hidden="true">雙生宮</span><small>쌍둥이 수호자</small></h2>
-      <p class="verse">이번 대에는 둘이다. <br>한 사람은 스물여섯 해 동안 손님을 기다렸고, <br>한 사람은 그 손님이 영영 오지 않기를 바랐다.</p>
+      <p class="verse">한 사람은 스물여섯 해 동안 손님을 기다렸고, <br>한 사람은 그 손님이 영영 오지 않기를 바랐다.</p>
       <p class="chapter-lede"><span class="line">쌍생국 유씨 가문에서 몇 분 차이로 태어난 스물여섯 살 형제.</span> <span class="line">은백색 머리와 푸른 눈, 육척 장신까지 꼭 닮았지만</span> <span class="line">나머지는 거울에 비친 듯 반대다.</span></p>
       <div class="pair">
         <div class="pair-faces">
@@ -346,7 +346,7 @@
         <p class="farewell">돌아갈지, 머무를지는 당신의 몫.</p>
         <!-- 주소가 정해지면 각 링크에 href="주소" target="_blank" rel="noopener noreferrer"만 넣으면 켜진다 -->
         <nav class="chat-links" aria-label="성빈전 이야기 시작하기">
-          <a class="univers"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M6 37L20 31L27 18L41 15L52 27L68 41L87 48L115 34L113 49L89 60L71 75L48 78L29 65L21 45L6 37M47 43L83 54L58 64L47 43M50 78L47 94M65 76L65 94"/><circle cx="6" cy="37" r="5.5" class="halo"/><circle cx="41" cy="15" r="5.5" class="halo"/><circle cx="115" cy="34" r="5.5" class="halo"/><circle cx="48" cy="78" r="5.5" class="halo"/><circle cx="6" cy="37" r="2.4"/><circle cx="20" cy="31" r="1.5"/><circle cx="27" cy="18" r="1.5"/><circle cx="41" cy="15" r="2.4"/><circle cx="52" cy="27" r="1.5"/><circle cx="68" cy="41" r="1.5"/><circle cx="87" cy="48" r="1.5"/><circle cx="115" cy="34" r="2.4"/><circle cx="113" cy="49" r="1.5"/><circle cx="89" cy="60" r="1.5"/><circle cx="71" cy="75" r="1.5"/><circle cx="48" cy="78" r="2.4"/><circle cx="29" cy="65" r="1.5"/><circle cx="21" cy="45" r="1.5"/><circle cx="47" cy="43" r="1.5"/><circle cx="83" cy="54" r="1.5"/><circle cx="58" cy="64" r="1.5"/><circle cx="50" cy="78" r="1.5"/><circle cx="47" cy="94" r="1.5"/><circle cx="65" cy="76" r="1.5"/><circle cx="65" cy="94" r="1.5"/><circle cx="34" cy="28" r="1.7"/></svg>유니챗</a>
+          <a class="univers" href="https://www.univers.chat/character/90e08611-50a1-4cda-85b4-2e1e946e9703" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M6 37L20 31L27 18L41 15L52 27L68 41L87 48L115 34L113 49L89 60L71 75L48 78L29 65L21 45L6 37M47 43L83 54L58 64L47 43M50 78L47 94M65 76L65 94"/><circle cx="6" cy="37" r="5.5" class="halo"/><circle cx="41" cy="15" r="5.5" class="halo"/><circle cx="115" cy="34" r="5.5" class="halo"/><circle cx="48" cy="78" r="5.5" class="halo"/><circle cx="6" cy="37" r="2.4"/><circle cx="20" cy="31" r="1.5"/><circle cx="27" cy="18" r="1.5"/><circle cx="41" cy="15" r="2.4"/><circle cx="52" cy="27" r="1.5"/><circle cx="68" cy="41" r="1.5"/><circle cx="87" cy="48" r="1.5"/><circle cx="115" cy="34" r="2.4"/><circle cx="113" cy="49" r="1.5"/><circle cx="89" cy="60" r="1.5"/><circle cx="71" cy="75" r="1.5"/><circle cx="48" cy="78" r="2.4"/><circle cx="29" cy="65" r="1.5"/><circle cx="21" cy="45" r="1.5"/><circle cx="47" cy="43" r="1.5"/><circle cx="83" cy="54" r="1.5"/><circle cx="58" cy="64" r="1.5"/><circle cx="50" cy="78" r="1.5"/><circle cx="47" cy="94" r="1.5"/><circle cx="65" cy="76" r="1.5"/><circle cx="65" cy="94" r="1.5"/><circle cx="34" cy="28" r="1.7"/></svg>유니챗</a>
           <a class="elyn"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M2 50L24 44L44 42L76 42L96 44L118 50L96 57L60 60L24 57L2 50M44 42L48 9L60 6L72 9L76 42M45 33L75 33M36 58L43 73L60 84L77 73L84 58M53 98L60 84L67 98"/><circle cx="2" cy="50" r="5.5" class="halo"/><circle cx="118" cy="50" r="5.5" class="halo"/><circle cx="60" cy="6" r="5.5" class="halo"/><circle cx="60" cy="84" r="5.5" class="halo"/><circle cx="2" cy="50" r="2.4"/><circle cx="24" cy="44" r="1.5"/><circle cx="44" cy="42" r="1.5"/><circle cx="76" cy="42" r="1.5"/><circle cx="96" cy="44" r="1.5"/><circle cx="118" cy="50" r="2.4"/><circle cx="96" cy="57" r="1.5"/><circle cx="60" cy="60" r="1.5"/><circle cx="24" cy="57" r="1.5"/><circle cx="48" cy="9" r="1.5"/><circle cx="60" cy="6" r="2.4"/><circle cx="72" cy="9" r="1.5"/><circle cx="45" cy="33" r="1.5"/><circle cx="75" cy="33" r="1.5"/><circle cx="36" cy="58" r="1.5"/><circle cx="43" cy="73" r="1.5"/><circle cx="60" cy="84" r="2.4"/><circle cx="77" cy="73" r="1.5"/><circle cx="84" cy="58" r="1.5"/><circle cx="53" cy="98" r="1.5"/><circle cx="67" cy="98" r="1.5"/></svg>엘린</a>
           <a class="teapot"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M42 30L28 44L27 62L42 80L78 80L93 62L92 44L78 30L42 30M42 30L50 20L70 20L78 30M60 20L60 9M27 62L13 48L3 26L14 24L28 44M92 44L108 36L117 48L110 62L93 62"/><circle cx="60" cy="9" r="5.5" class="halo"/><circle cx="3" cy="26" r="5.5" class="halo"/><circle cx="117" cy="48" r="5.5" class="halo"/><circle cx="42" cy="80" r="5.5" class="halo"/><circle cx="42" cy="30" r="1.5"/><circle cx="28" cy="44" r="1.5"/><circle cx="27" cy="62" r="1.5"/><circle cx="42" cy="80" r="2.4"/><circle cx="78" cy="80" r="1.5"/><circle cx="93" cy="62" r="1.5"/><circle cx="92" cy="44" r="1.5"/><circle cx="78" cy="30" r="1.5"/><circle cx="50" cy="20" r="1.5"/><circle cx="70" cy="20" r="1.5"/><circle cx="60" cy="20" r="1.5"/><circle cx="60" cy="9" r="2.4"/><circle cx="13" cy="48" r="1.5"/><circle cx="3" cy="26" r="2.4"/><circle cx="14" cy="24" r="1.5"/><circle cx="108" cy="36" r="1.5"/><circle cx="117" cy="48" r="2.4"/><circle cx="110" cy="62" r="1.5"/></svg>티팟</a>
         </nav>

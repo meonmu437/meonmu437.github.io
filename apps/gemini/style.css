@@ -21,7 +21,7 @@ p { margin: .65em 0; }
 h1 > span { font-size: clamp(3rem, 8vw, 6.25rem); font-weight: 500; letter-spacing: .12em; padding-left: .12em; }
 h1 > small { display: block; font-size: .9rem; letter-spacing: .17em; color: var(--gold); margin-top: .55rem; }
 .country-notes { position:relative; width: min(100%, 610px); margin: 0 auto; text-align: left; }
-.country { border-top:1px solid; border-image:var(--fade) 1; padding: 1rem .8rem; }
+.country { border-top:1px solid; border-image:var(--fade) 1; padding: 1rem .8rem 0; }
 .minor { font-size: .78rem; color: var(--quiet); margin: 0 0 .4rem; }
 @font-face {
   font-family: Shilla;
@@ -148,7 +148,7 @@ h1 > span { font-size:clamp(48px,6vw,80px); }
 [data-star="태양"] { color:#ffb465; }
 [data-star="목성"] { color:#90dfbf; }
 [data-star="토성"] { color:#ceb7fa; }
-.country .facts + p { text-wrap:balance; font:1rem/1.95 var(--serif); }
+.country .facts + p { margin-bottom:0; text-wrap:balance; font:1rem/1.95 var(--serif); }
 .country-step {
   position:absolute; top:2.45rem; left:2%; width:48px; height:48px;
   display:grid; place-items:center; padding:0; border:0;
@@ -406,11 +406,16 @@ h1 > span { font-size:clamp(48px,6vw,80px); }
 /* 서문: 가림막이나 움직임 없이, 글자 획이 먹처럼 번졌다가 또렷해진다 */
 .prose { position:relative; max-width:740px; margin:2.6rem auto 1.5rem; font-size:1.175rem; line-height:2; }
 .prose p { margin:0; }
+/* 수호자는 쌍둥이의 수호성인 수성의 빛, 성빈은 노란 별빛 */
+.prose .guardian { --hue:#87d7ff; }
+.prose .star { --hue:#ffe08a; }
+.prose .hue { color:var(--hue); }
 @media(min-width:621px) { .narrow { display:none; } }
 .intro-booting :is(.prose > p,h1 > *) { opacity:0; }
 @media(prefers-reduced-motion:no-preference) {
   .ink { --wet:var(--ink); animation:ink 3.8s var(--delay,0ms) linear both; }
   h1 > small .ink { --wet:var(--gold); }
+  .prose .hue .ink { --wet:var(--hue); }
   html:not(.intro-booting) h1 .cloud { animation:cloud-in 4.5s ease-in-out both; }
 }
 /* 진해지는 정도와 번짐을 한 곡선에서 5%마다 찍은 값. 구간마다 멈칫하지 않도록 linear로 잇는다. */
