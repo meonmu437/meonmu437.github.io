@@ -148,7 +148,7 @@ h1 > span { font-size:clamp(48px,6vw,80px); }
 [data-star="태양"] { color:#ffb465; }
 [data-star="목성"] { color:#90dfbf; }
 [data-star="토성"] { color:#ceb7fa; }
-.country .facts + p { text-wrap:balance; line-height:1.95; }
+.country .facts + p { text-wrap:balance; font:1rem/1.95 var(--serif); }
 .country-step {
   position:absolute; top:2.45rem; left:2%; width:48px; height:48px;
   display:grid; place-items:center; padding:0; border:0;
@@ -168,7 +168,7 @@ h1 > span { font-size:clamp(48px,6vw,80px); }
 :is(.country-step,.turn:enabled):is(:hover,:focus-visible)::before { background:var(--wash); border-color:currentColor; }
 :is(.country-step,.turn)::after { position:relative; }
 
-/* 본문: 장식은 제목에만 두고, 읽는 글은 고딕으로 */
+/* 본문: 장 앞머리의 구절과 설명은 명조, 카드와 표처럼 정보를 읽는 글은 고딕으로 */
 .chapter { font-family:system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; }
 .chapter { width:min(100% - 36px,800px); margin:0 auto; padding:clamp(48px,7vw,72px) 0; position:relative; }
 /* 구분선: 옅은 선을 따라 별똥별이 왼쪽에서 오른쪽으로 흐른다 */
@@ -203,7 +203,7 @@ h1 > span { font-size:clamp(48px,6vw,80px); }
 .country h3 > small { display:block; margin-top:.3rem; font:400 1.2rem/1.3 Shilla,var(--serif); color:var(--gold); }
 .verse { margin:0 auto 1.4rem; text-align:center; text-wrap:balance; font:1.075rem/1.9 var(--serif); color:var(--gold); }
 .line { display:block; text-wrap:balance; }
-.chapter-lede { max-width:36em; margin:0 auto 1.8rem; text-align:center; text-wrap:balance; }
+.chapter-lede { max-width:36em; margin:0 auto 1.8rem; text-align:center; text-wrap:balance; font:1.03rem/1.9 var(--serif); }
 .chapter ul,.chapter ol { margin:.65em 0; padding-left:1.15em; }
 .chapter li { margin:.45em 0; }
 .chapter li::marker { color:var(--gold); }
@@ -242,8 +242,8 @@ h1 > span { font-size:clamp(48px,6vw,80px); }
 .facts dt { color:var(--quiet); }
 .facts dd { margin:0; font-weight:600; }
 
-.season-index { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin:1.8rem 0 1.4rem; }
-.season-index h3 { font-size:.95rem; margin:0 .6rem .3rem; }
+.season-index { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin:1.8rem 0 1.4rem; font-size:.875rem; }
+.season-index h3 { font-size:.825rem; margin:0 .6rem .3rem; }
 .season-index small { color:var(--quiet); font-weight:400; margin-left:.25em; }
 .season-index ul { list-style:none; padding:0; margin:0; }
 .season-index li { margin:0; }
@@ -272,6 +272,7 @@ h1 > span { font-size:clamp(48px,6vw,80px); }
 .mentor { padding:1.7rem .6rem 1.6rem; background:var(--fade) left top/100% 1px no-repeat; }
 .mentor p { margin:.6rem 0 0; }
 .mentor-name { font-weight:600; }
+.mentor-name + p { font-size:.875rem; }
 .mentor-name span { margin-right:.3em; font:400 1.35rem/1 "Yuji Boku",var(--serif); letter-spacing:.08em; }
 .voices h4 { grid-column:1/-1; }
 .voices { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem 1.6rem; padding:1.7rem .6rem .6rem; background:var(--fade) left top/100% 1px no-repeat; }
@@ -334,7 +335,7 @@ h1 > span { font-size:clamp(48px,6vw,80px); }
     linear-gradient(90deg,#3f6a8e 20%,#35457f 80%);
   box-shadow:0 8px 18px rgb(3 8 20 / .4);
 }
-.sash blockquote { margin:0; font:.96rem/1.85 var(--serif); color:#f7f3e8; }
+.sash blockquote { margin:0; font:.835rem/1.85 var(--serif); color:#f7f3e8; }
 .sash svg { position:absolute; right:.9rem; top:calc(100% - 9px); width:92px; fill:none; stroke-width:1.5; stroke-linecap:round; }
 .sash figcaption { position:absolute; right:7.4rem; top:calc(100% + .35rem); font-size:.82rem; color:var(--quiet); }
 @media(max-width:620px) { .sash { width:min(100% - 1rem,19rem); padding-inline:.6rem; } }
@@ -342,7 +343,7 @@ h1 > span { font-size:clamp(48px,6vw,80px); }
 .book { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin:2.4rem 0 0; perspective:2200px; touch-action:pan-y; transition:translate .9s ease-in-out; }
 .page {
   --gutter:90deg; position:relative; box-sizing:border-box; display:flex; flex-direction:column; min-height:31rem; padding:2.5rem 2.2rem 2.2rem; color:#2b2720;
-  font:1.04rem/1.95 var(--serif); background:linear-gradient(var(--gutter),rgb(60 46 26 / .5),rgb(60 46 26 / .12) 5%,transparent 14%),radial-gradient(120% 90% at 50% 40%,#dcd4c1,#c6bca6);
+  font:.915rem/1.95 var(--serif); background:linear-gradient(var(--gutter),rgb(60 46 26 / .5),rgb(60 46 26 / .12) 5%,transparent 14%),radial-gradient(120% 90% at 50% 40%,#dcd4c1,#c6bca6);
 }
 .page:nth-child(even) { --gutter:270deg; }
 .page::before { content:''; position:absolute; inset:1rem; border:1px solid #7a6e58; outline:2px solid #7a6e58; outline-offset:3px; pointer-events:none; }
@@ -351,8 +352,8 @@ h1 > span { font-size:clamp(48px,6vw,80px); }
 .page .sign { margin-top:.7rem; text-align:right; font-size:.88em; color:#5d5346; }
 .page .sign::before { content:'— '; }
 .page aside { margin:auto 0 0 .8rem; padding:.2rem 0 .2rem .9rem; border-left:2px solid #8f3a31; color:#7d2f27; rotate:-1.2deg; }
-.page aside p { font:1.12rem/1.65 Shilla,var(--serif); color:inherit; }
-.page aside .sign { margin-top:.3rem; font-size:1rem; color:inherit; }
+.page aside p { font:.995rem/1.65 Shilla,var(--serif); color:inherit; }
+.page aside .sign { margin-top:.3rem; font-size:.875rem; color:inherit; }
 .ruled { flex:1; margin-top:1rem; background:repeating-linear-gradient(transparent 0 2.1rem,rgb(109 98 78 / .4) 2.1rem calc(2.1rem + 1px)); }
 /* 표지: 능화문 비단에 실로 맨 오침안정, 흰 제첨 */
 .book .cover {
@@ -380,7 +381,7 @@ h1 > span { font-size:clamp(48px,6vw,80px); }
 .book.bound .page:nth-child(even) { clip-path:inset(-70px 0 -70px -70px); }
 @media(prefers-reduced-motion:reduce) { .book,.book.bound .page { transition:none; } }
 @media(max-width:620px) {
-  .verse { font-size:.9375rem; }
+  .verse,.chapter-lede { font-size:.9375rem; }
   #world .callout { font-size:1.4rem; }
   .cards { grid-template-columns:1fr; }
   .pair { padding:1rem 1rem 1.2rem; }
