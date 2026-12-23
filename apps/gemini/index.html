@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- 제목에 쓰는 한자만 받는다. 제목 한자를 바꾸면 text= 뒤의 글자도 함께 바꿀 것 -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Boku&amp;text=%E6%98%9F%E8%B3%93%E5%82%B3%E5%9B%9B%E6%99%82%E5%8D%81%E4%BA%8C%E5%AE%AE%E5%AE%88%E8%AD%B7%E8%80%85%E9%9B%99%E7%94%9F%E6%9F%B3%E9%9B%B2%E8%88%92%E6%B1%BA%E5%BE%85%E8%BB%92%E5%8D%97%E9%A4%98%E9%8C%84%E7%BE%8A%E5%9C%8B%E9%BB%83%E7%89%9B%E5%B7%A8%E8%9F%B9%E7%8D%85%E5%AD%90%E8%99%95%E5%A5%B3%E5%A4%A9%E7%A7%A4%E5%85%A8%E8%A0%8D%E5%B0%84%E6%89%8B%E5%B1%B1%E6%B0%B4%E7%94%81%E9%AD%9A%E8%A5%BF%E4%B8%AD%E6%9D%B1%E9%A2%A8%E4%BF%97%E7%AC%AC%E4%B8%80%E5%9B%9E&amp;display=block">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Boku&amp;text=%E6%98%9F%E8%B3%93%E5%82%B3%E5%9B%9B%E6%99%82%E5%8D%81%E4%BA%8C%E5%AE%AE%E5%AE%88%E8%AD%B7%E8%80%85%E9%9B%99%E7%94%9F%E6%9F%B3%E9%9B%B2%E8%88%92%E6%B1%BA%E5%BE%85%E8%BB%92%E5%8D%97%E9%A4%98%E9%8C%84%E7%BE%8A%E5%9C%8B%E9%BB%83%E7%89%9B%E5%B7%A8%E8%9F%B9%E7%8D%85%E5%AD%90%E8%99%95%E5%A5%B3%E5%A4%A9%E7%A7%A4%E5%85%A8%E8%A0%8D%E5%B0%84%E6%89%8B%E5%B1%B1%E6%B0%B4%E7%94%81%E9%AD%9A%E8%A5%BF%E4%B8%AD%E6%9D%B1%E9%A2%A8%E4%BF%97%E7%AC%AC%E4%B8%80%E5%9B%9E%E5%9C%A8%E9%A1%98%E4%BD%9C%E6%AF%94%E7%BF%BC%E9%B3%A5%E5%9C%B0%E7%88%B2%E9%80%A3%E7%90%86%E6%9E%9D&amp;display=block">
+  <link rel="stylesheet" href="./style.css?v=8">
   <script>
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.classList.add('intro-booting');
@@ -22,6 +22,7 @@
   <script defer src="./scene.js"></script>
   <script defer src="./intro.js"></script>
   <script defer src="./book.js"></script>
+  <script defer src="./outro.js?v=2"></script>
 </head>
 <body>
   <header class="bar">
@@ -49,7 +50,7 @@
 </nav>
     </details>
     <details id="toc"><summary><span class="toc-label">목차</span><i aria-hidden="true"></i><span class="toc-current">이야기</span></summary>
-      <nav aria-label="페이지 목차"><a href="#story">이야기</a><a href="#chart">사시십이궁</a><a href="#world">수호자와 성빈</a><a href="#guardians">쌍둥이 수호자</a><a href="#customs">풍속</a><a href="#house">대성헌</a><a href="#journal">성빈록</a></nav>
+      <nav aria-label="페이지 목차"><a href="#story">이야기</a><a href="#chart">사시십이궁</a><a href="#world">수호자와 성빈</a><a href="#guardians">쌍둥이 수호자</a><a href="#customs">풍속</a><a href="#house">대성헌</a><a href="#journal">성빈록</a><a href="#outro">맺음말</a></nav>
     </details>
   </header>
   <main id="top">
@@ -282,6 +283,8 @@
         <div><h3>유성교</h3><p>연못 건너 정자로 이어지는 낮은 돌다리. ‘별이 머무는 다리’라는 이름은 운결이 난간을 다듬다 무심코 붙였다.</p></div>
       </div>
     </section>
+    <div class="finale">
+      <img class="galaxy" src="./galaxy.webp?v=5" width="1800" height="1400" alt="" loading="lazy" decoding="async">
     <section class="chapter" id="journal" aria-labelledby="journal-title">
       <h2 id="journal-title"><span aria-hidden="true">星賓錄</span><small>성빈록</small></h2>
       <div class="book" id="book" role="group" aria-label="성빈록">
@@ -331,14 +334,9 @@
           <p class="sign">먼저 다녀간 성빈</p>
           <div class="ruled" aria-hidden="true"></div>
         </article>
-        <div class="page last">
-          <p class="farewell">돌아갈지, 머무를지는 <br>당신의 몫.</p>
-          <!-- 주소가 정해지면 각 링크에 href="주소" target="_blank" rel="noopener noreferrer"만 넣으면 켜진다 -->
-          <nav class="chat-links" aria-label="성빈전 이야기 시작하기">
-            <a class="univers">유니챗</a>
-            <a class="elyn">엘린</a>
-            <a class="teapot">티팟</a>
-          </nav>
+        <div class="page">
+          <div class="ruled" aria-hidden="true"></div>
+          <p class="sign">이번 대의 성빈</p>
         </div>
       </div>
       <div class="book-nav" hidden>
@@ -347,6 +345,27 @@
         <button class="turn" data-turn="1" aria-label="다음 장"></button>
       </div>
     </section>
+    <section class="outro" id="outro" aria-label="맺음말">
+      <figure class="poem">
+        <blockquote>
+          <div class="brush"><p lang="zh-Hant">在天願作比翼鳥</p><p lang="zh-Hant">在地願爲連理枝</p></div>
+          <p>하늘에서는 비익조 되어 그대와 함께 날고,<br>땅에서는 연리지 되어 그대와 함께 자라기를.</p>
+        </blockquote>
+        <figcaption>백거이(白居易), 「장한가(長恨歌)」 中</figcaption>
+      </figure>
+      <p class="wish">허나, 그대와 내가 <br class="narrow">서로 다른 하늘 아래 산다면,<br>무엇이 되어야 <br class="narrow">그대 곁에 머물 수 있겠는가.</p>
+      <div class="journey">
+        <p>두 수호자와 함께 열두 별자리를 모으는 여정.</p>
+        <p class="farewell">돌아갈지, 머무를지는 당신의 몫.</p>
+        <!-- 주소가 정해지면 각 링크에 href="주소" target="_blank" rel="noopener noreferrer"만 넣으면 켜진다 -->
+        <nav class="chat-links" aria-label="성빈전 이야기 시작하기">
+          <a class="univers"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M6 37L20 31L27 18L41 15L52 27L68 41L87 48L115 34L113 49L89 60L71 75L48 78L29 65L21 45L6 37M47 43L83 54L58 64L47 43M50 78L47 94M65 76L65 94"/><circle cx="6" cy="37" r="5.5" class="halo"/><circle cx="41" cy="15" r="5.5" class="halo"/><circle cx="115" cy="34" r="5.5" class="halo"/><circle cx="48" cy="78" r="5.5" class="halo"/><circle cx="6" cy="37" r="2.4"/><circle cx="20" cy="31" r="1.5"/><circle cx="27" cy="18" r="1.5"/><circle cx="41" cy="15" r="2.4"/><circle cx="52" cy="27" r="1.5"/><circle cx="68" cy="41" r="1.5"/><circle cx="87" cy="48" r="1.5"/><circle cx="115" cy="34" r="2.4"/><circle cx="113" cy="49" r="1.5"/><circle cx="89" cy="60" r="1.5"/><circle cx="71" cy="75" r="1.5"/><circle cx="48" cy="78" r="2.4"/><circle cx="29" cy="65" r="1.5"/><circle cx="21" cy="45" r="1.5"/><circle cx="47" cy="43" r="1.5"/><circle cx="83" cy="54" r="1.5"/><circle cx="58" cy="64" r="1.5"/><circle cx="50" cy="78" r="1.5"/><circle cx="47" cy="94" r="1.5"/><circle cx="65" cy="76" r="1.5"/><circle cx="65" cy="94" r="1.5"/><circle cx="34" cy="28" r="1.7"/></svg>유니챗</a>
+          <a class="elyn"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M2 50L24 44L44 42L76 42L96 44L118 50L96 57L60 60L24 57L2 50M44 42L48 9L60 6L72 9L76 42M45 33L75 33M36 58L43 73L60 84L77 73L84 58M53 98L60 84L67 98"/><circle cx="2" cy="50" r="5.5" class="halo"/><circle cx="118" cy="50" r="5.5" class="halo"/><circle cx="60" cy="6" r="5.5" class="halo"/><circle cx="60" cy="84" r="5.5" class="halo"/><circle cx="2" cy="50" r="2.4"/><circle cx="24" cy="44" r="1.5"/><circle cx="44" cy="42" r="1.5"/><circle cx="76" cy="42" r="1.5"/><circle cx="96" cy="44" r="1.5"/><circle cx="118" cy="50" r="2.4"/><circle cx="96" cy="57" r="1.5"/><circle cx="60" cy="60" r="1.5"/><circle cx="24" cy="57" r="1.5"/><circle cx="48" cy="9" r="1.5"/><circle cx="60" cy="6" r="2.4"/><circle cx="72" cy="9" r="1.5"/><circle cx="45" cy="33" r="1.5"/><circle cx="75" cy="33" r="1.5"/><circle cx="36" cy="58" r="1.5"/><circle cx="43" cy="73" r="1.5"/><circle cx="60" cy="84" r="2.4"/><circle cx="77" cy="73" r="1.5"/><circle cx="84" cy="58" r="1.5"/><circle cx="53" cy="98" r="1.5"/><circle cx="67" cy="98" r="1.5"/></svg>엘린</a>
+          <a class="teapot"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M42 30L28 44L27 62L42 80L78 80L93 62L92 44L78 30L42 30M42 30L50 20L70 20L78 30M60 20L60 9M27 62L13 48L3 26L14 24L28 44M92 44L108 36L117 48L110 62L93 62"/><circle cx="60" cy="9" r="5.5" class="halo"/><circle cx="3" cy="26" r="5.5" class="halo"/><circle cx="117" cy="48" r="5.5" class="halo"/><circle cx="42" cy="80" r="5.5" class="halo"/><circle cx="42" cy="30" r="1.5"/><circle cx="28" cy="44" r="1.5"/><circle cx="27" cy="62" r="1.5"/><circle cx="42" cy="80" r="2.4"/><circle cx="78" cy="80" r="1.5"/><circle cx="93" cy="62" r="1.5"/><circle cx="92" cy="44" r="1.5"/><circle cx="78" cy="30" r="1.5"/><circle cx="50" cy="20" r="1.5"/><circle cx="70" cy="20" r="1.5"/><circle cx="60" cy="20" r="1.5"/><circle cx="60" cy="9" r="2.4"/><circle cx="13" cy="48" r="1.5"/><circle cx="3" cy="26" r="2.4"/><circle cx="14" cy="24" r="1.5"/><circle cx="108" cy="36" r="1.5"/><circle cx="117" cy="48" r="2.4"/><circle cx="110" cy="62" r="1.5"/></svg>티팟</a>
+        </nav>
+      </div>
+    </section>
+    </div>
   </main>
 </body>
 </html>

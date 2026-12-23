@@ -402,17 +402,6 @@ html:has(.scene[open]) { overflow:hidden; }
 .cover strong { padding:1.3rem .75rem 1.1rem; writing-mode:vertical-rl; font:400 3.5rem/1 "Yuji Boku",var(--serif); letter-spacing:.14em; color:#231f1a; background:#ded6c3; border:1px solid #7a6e58; outline:4px solid #ded6c3; box-shadow:0 0 0 5px #7a6e58,0 6px 16px rgb(0 0 0 / .35); }
 .cover svg { width:8.5rem; fill:none; stroke:rgb(199 216 232 / .5); stroke-width:.8; }
 .cover svg g { fill:#e6eff7; stroke:none; }
-/* 마지막 장 */
-.last { align-items:center; justify-content:center; gap:2.4rem; text-align:center; }
-.page .farewell { font:1.85rem/1.6 Shilla,var(--serif); }
-.chat-links { display:flex; gap:.7rem; }
-.chat-links a { --seal:#a8433a; min-width:4.6rem; padding:.75rem .5rem .6rem; border:1px solid var(--seal); outline:1px solid var(--seal); outline-offset:-5px; color:var(--seal); text-decoration:none; font:1.3rem/1.2 Shilla,var(--serif); }
-.chat-links .univers { --seal:#a82a68; }
-.chat-links .elyn { --seal:#6d3d99; }
-.chat-links .teapot { --seal:#2c683f; }
-.chat-links a[href]:is(:hover,:focus-visible) { background:var(--seal); color:#f6efe0; outline-color:#f6efe0; }
-.chat-links a:not([href]) { --seal:#7b715f; }
-.chat-links a:not([href])::after { content:'준비 중'; display:block; font:.72rem/1.6 system-ui,sans-serif; }
 .book-nav:not([hidden]) { display:flex; align-items:center; justify-content:center; gap:1rem; margin-top:1.6rem; color:var(--quiet); font-size:.92rem; }
 .book-nav span { min-width:9.5rem; text-align:center; }
 .turn { display:grid; place-items:center; width:48px; height:48px; padding:0; border:0; background:transparent; color:var(--gold); cursor:pointer; }
@@ -445,10 +434,6 @@ html:has(.scene[open]) { overflow:hidden; }
   .book.bound .page,.book.bound .page:nth-child(n) { grid-column:1; transform-origin:left; clip-path:none; }
   .book.bound .page:nth-child(2) { box-shadow:none; }
   .book .cover { padding-left:3.6rem; }
-  .page .farewell { font-size:1.6rem; }
-  .last { padding-inline:1.5rem; }
-  .chat-links { gap:.5rem; width:100%; }
-  .chat-links a { flex:1; min-width:0; padding-inline:.2rem; font-size:1.15rem; }
   .rooms > div { padding:0; }
 }
 
@@ -489,4 +474,48 @@ html:has(.scene[open]) { overflow:hidden; }
 @keyframes cloud-in { from { opacity:0; } }
 @media(max-width:620px) {
   .prose { font-size:.9375rem; margin:2rem auto 1rem; }
+}
+
+/* 성빈록에서 맺음말까지 은하수가 내려갈수록 은은하게 짙어진다. 글을 번지게 하는 일은 outro.js */
+.finale { position:relative; isolation:isolate; }
+.galaxy { position:absolute; inset:0; z-index:-1; width:100%; height:100%; object-fit:cover; pointer-events:none; opacity:.55; mask-image:linear-gradient(transparent,rgb(0 0 0 / .3) 30%,rgb(0 0 0 / .65) 52%,#000 72%); }
+.outro { padding:3.5rem 18px 4rem; text-align:center; text-shadow:0 0 14px #0b1424,0 0 5px #0b1424; }
+.outro p { margin:0; }
+.poem { margin:0; }
+.poem blockquote { margin:0; }
+.brush { margin-bottom:1.8rem; }
+.brush p { font:400 2.6rem/1.4 "Yuji Boku",var(--serif); letter-spacing:.14em; margin-right:-.14em; }
+.poem blockquote > p { font:1rem/1.8 var(--serif); }
+.poem figcaption { margin-top:.4rem; font-size:.85rem; color:var(--gold); }
+.outro .wish { margin-top:3.6rem; font:1.3rem/1.65 Shilla,var(--serif); color:#ffe9c4; }
+.journey { margin-top:3.6rem; }
+.journey p { font:1rem/1.7 var(--serif); }
+.journey .farewell { margin:.1rem 0 1.4rem; font:1.45rem/1.5 Shilla,var(--serif); }
+/* 채팅 링크: 작은 새, 갓, 찻주전자 별자리 */
+.chat-links { display:flex; justify-content:center; align-items:flex-start; gap:clamp(1rem,8vw,6.5rem); }
+.chat-links a { --tone:#b6d9f7; width:8rem; color:var(--tone); text-decoration:none; font:1.2rem/1.2 Shilla,var(--serif); }
+/* 밤하늘의 별처럼 높이와 기울기, 크기를 저마다 달리한다 */
+.chat-links .univers { --tone:#f3bcd3; --tilt:-9deg; margin-top:1.9rem; }
+.chat-links .elyn { --tone:#d3c1f7; --tilt:5deg; width:7.2rem; margin:3.6rem 1.5rem 0 0; }
+.chat-links .teapot { --tone:#b4e2c2; --tilt:10deg; width:7.6rem; }
+.chat-links svg { display:block; rotate:var(--tilt); width:100%; margin-bottom:.45rem; overflow:visible; fill:color-mix(in srgb,var(--tone) 35%,#fff); }
+.chat-links path { fill:none; stroke:var(--tone); stroke-width:1.1; stroke-linejoin:round; opacity:.75; transition:opacity .3s; }
+.chat-links .halo { fill:var(--tone); opacity:.22; transition:opacity .3s; }
+.chat-links a[href]:is(:hover,:focus-visible) path { opacity:1; }
+.chat-links a[href]:is(:hover,:focus-visible) .halo { opacity:.5; }
+.chat-links a:not([href]) { --tone:#98a2af; }
+.chat-links a:not([href])::after { content:'준비 중'; display:block; margin-top:.15rem; font:.75rem/1.6 system-ui,sans-serif; color:var(--quiet); }
+.dry { opacity:0; }
+@media(prefers-reduced-motion:no-preference) {
+  .wish .ink { --wet:#ffe9c4; }
+  .poem figcaption .ink { --wet:var(--gold); }
+}
+@media(max-width:620px) {
+  .brush p { font-size:clamp(1.8rem,9.2vw,2.3rem); letter-spacing:.08em; margin-right:-.08em; }
+  .poem blockquote > p { font-size:.95rem; }
+  .outro .wish { font-size:1.2rem; }
+  .journey p { font-size:.95rem; }
+  .journey .farewell { font-size:1.35rem; }
+  .chat-links { gap:.9rem; }
+  .chat-links a:nth-child(n) { width:min(6.2rem,27vw); margin-right:0; }
 }
