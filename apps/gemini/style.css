@@ -338,43 +338,6 @@ h1 > span { font-size:clamp(48px,6vw,80px); }
 .sash svg { position:absolute; right:.9rem; top:calc(100% - 9px); width:92px; fill:none; stroke-width:1.5; stroke-linecap:round; }
 .sash figcaption { position:absolute; right:7.4rem; top:calc(100% + .35rem); font-size:.82rem; color:var(--quiet); }
 @media(max-width:620px) { .sash { width:min(100% - 1rem,19rem); padding-inline:.6rem; } }
-/* 접어 둔 소설 한 장. 오른쪽 위 귀퉁이가 접혀 있고, 누르면 펼쳐진다 */
-.folds { display:flex; justify-content:center; gap:1rem; margin-top:3.4rem; }
-.folds button {
-  position:relative; width:8.6rem; padding:.95rem .6rem .8rem; border:0; cursor:pointer;
-  font:1rem/1.5 var(--serif); color:#2e2820; background:linear-gradient(100deg,#e6dfcd 49.5%,#cfc5ae 50%,#ddd5c1 56%);
-  clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%); transition:translate .25s;
-}
-.folds button::after { content:''; position:absolute; top:0; right:0; width:16px; height:16px; background:linear-gradient(45deg,#a99d83 50%,transparent 50%); }
-.folds button:is(:hover,:focus-visible) { translate:0 -4px; }
-.folds button:focus-visible { outline:2px solid #a8433a; outline-offset:-5px; }
-.folds span,.scene h3 span { display:block; font:400 1.15rem/1.4 "Yuji Boku",var(--serif); color:#a8433a; letter-spacing:.1em; margin:0; }
-.scene {
-  width:min(100% - 2rem,31rem); max-height:calc(100dvh - 2rem); margin:auto; padding:0; border:0; overflow:auto; overscroll-behavior:contain;
-  color:#2e2820; background:radial-gradient(120% 90% at 50% 35%,#e9e2d1,#d3c9b3); box-shadow:0 24px 70px rgb(0 0 0 / .6);
-}
-.scene::backdrop { background:rgb(5 10 22 / .74); }
-.scene article { margin:.8rem; padding:1.7rem 1.5rem 1.2rem; border:1px solid #7a6e58; outline:1px solid #7a6e58; outline-offset:3px; }
-.scene h3 { margin:0 0 1.5rem; text-align:center; font:400 1.6rem/1.4 Shilla,var(--serif); color:#2e2820; }
-.scene p { margin:0 0 .75rem; font:1.06rem/1.85 var(--serif); word-break:keep-all; }
-.scene form { margin-top:1.5rem; text-align:center; }
-.scene form button { padding:.45rem 1.1rem; border:1px solid #7a6e58; background:none; font:.95rem/1.5 var(--serif); color:#5a4e3a; cursor:pointer; }
-.scene form button:hover { background:rgb(122 110 88 / .16); }
-.scene form button:focus-visible { outline:2px solid #a8433a; outline-offset:2px; }
-/* 스크롤바 자리를 늘 비워 두어, 펼치고 덮을 때 뒤 페이지가 밀리지 않게 한다 */
-html { scrollbar-gutter:stable; }
-html:has(.scene[open]) { overflow:hidden; }
-@media(prefers-reduced-motion:no-preference) {
-  .scene[open] { animation:unfold .4s ease-out; }
-  .scene[open]::backdrop { animation:dim .4s ease-out; }
-  .scene[open].closing { animation:fold .4s ease-in forwards; }
-  .scene[open].closing::backdrop { animation:undim .4s ease-in forwards; }
-}
-@keyframes unfold { from { opacity:0; transform:scaleY(.7); } }
-@keyframes fold { to { opacity:0; transform:scaleY(.7); } }
-@keyframes dim { from { opacity:0; } }
-@keyframes undim { to { opacity:0; } }
-@media(max-width:620px) { .scene article { padding:1.4rem 1rem 1rem; } }
 /* 성빈록: 표지부터 넘겨 보는 책. 짝수째 쪽은 오른쪽(낱장의 앞면), 홀수째 쪽은 왼쪽(뒷면)이다. 넘기는 동작은 book.js */
 .book { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin:2.4rem 0 0; perspective:2200px; touch-action:pan-y; transition:translate .9s ease-in-out; }
 .page {

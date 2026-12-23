@@ -10,11 +10,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- 제목에 쓰는 한자만 받는다. 제목 한자를 바꾸면 text= 뒤의 글자도 함께 바꿀 것 -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Boku&amp;text=%E6%98%9F%E8%B3%93%E5%82%B3%E5%9B%9B%E6%99%82%E5%8D%81%E4%BA%8C%E5%AE%AE%E5%AE%88%E8%AD%B7%E8%80%85%E9%9B%99%E7%94%9F%E6%9F%B3%E9%9B%B2%E8%88%92%E6%B1%BA%E5%BE%85%E8%BB%92%E5%8D%97%E9%A4%98%E9%8C%84%E7%BE%8A%E5%9C%8B%E9%BB%83%E7%89%9B%E5%B7%A8%E8%9F%B9%E7%8D%85%E5%AD%90%E8%99%95%E5%A5%B3%E5%A4%A9%E7%A7%A4%E5%85%A8%E8%A0%8D%E5%B0%84%E6%89%8B%E5%B1%B1%E6%B0%B4%E7%94%81%E9%AD%9A%E8%A5%BF%E4%B8%AD%E6%9D%B1%E9%A2%A8%E4%BF%97%E7%AC%AC%E4%B8%80%E5%9B%9E%E5%9C%A8%E9%A1%98%E4%BD%9C%E6%AF%94%E7%BF%BC%E9%B3%A5%E5%9C%B0%E7%88%B2%E9%80%A3%E7%90%86%E6%9E%9D&amp;display=block">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Boku&amp;text=%E6%98%9F%E8%B3%93%E5%82%B3%E5%9B%9B%E6%99%82%E5%8D%81%E4%BA%8C%E5%AE%AE%E5%AE%88%E8%AD%B7%E8%80%85%E9%9B%99%E7%94%9F%E6%9F%B3%E9%9B%B2%E8%88%92%E6%B1%BA%E5%BE%85%E8%BB%92%E5%8D%97%E9%A4%98%E9%8C%84%E7%BE%8A%E5%9C%8B%E9%BB%83%E7%89%9B%E5%B7%A8%E8%9F%B9%E7%8D%85%E5%AD%90%E8%99%95%E5%A5%B3%E5%A4%A9%E7%A7%A4%E5%85%A8%E8%A0%8D%E5%B0%84%E6%89%8B%E5%B1%B1%E6%B0%B4%E7%94%81%E9%AD%9A%E8%A5%BF%E4%B8%AD%E6%9D%B1%E9%A2%A8%E4%BF%97%E5%9C%A8%E9%A1%98%E4%BD%9C%E6%AF%94%E7%BF%BC%E9%B3%A5%E5%9C%B0%E7%88%B2%E9%80%A3%E7%90%86%E6%9E%9D&amp;display=block">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang&amp;display=swap">
   <!-- 고운바탕에 없는 맺음말 출처의 한자 -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR&amp;text=%E7%99%BD%E5%B1%85%E6%98%93%E9%95%B7%E6%81%A8%E6%AD%8C%E4%B8%AD&amp;display=swap">
-  <link rel="stylesheet" href="./style.css?v=9">
+  <link rel="stylesheet" href="./style.css?v=10">
   <script>
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.classList.add('intro-booting');
@@ -22,7 +22,6 @@
     }
   </script>
   <script defer src="./chart.js"></script>
-  <script defer src="./scene.js"></script>
   <script defer src="./intro.js"></script>
   <script defer src="./book.js"></script>
   <script defer src="./outro.js?v=2"></script>
@@ -254,22 +253,7 @@
           <svg viewBox="0 0 120 30" aria-hidden="true"><path d="M0 4C22 4 26 25 45 22C58 20 53 8 45 12C36 17 52 27 72 19" stroke="#f1dcae"/><path d="M69 20.5L116 5L71 17.2A2 2 0 0 0 69 20.5Z" fill="#e6eef6"/><path d="M71.5 18.9L76 17.4" stroke="#33466a"/></svg>
           <figcaption>유씨 가문의 침모</figcaption>
         </figure>
-        <div class="folds">
-          <button type="button" data-scene="scene-1" aria-haspopup="dialog"><span aria-hidden="true">第一回</span>소매 두 치</button>
-        </div>
       </div>
-      <dialog class="scene" id="scene-1" aria-labelledby="scene-1-title">
-        <article>
-          <h3 id="scene-1-title"><span aria-hidden="true">第一回</span>소매 두 치</h3>
-          <p>“침모에게 소매를 두 치쯤 더 늘려 달라 해야겠구나.”</p>
-          <p>“내가 어제 두 치 줄여 달라고 했는데.”</p>
-          <p>“……결아.”</p>
-          <p>“왜.”</p>
-          <p>“그 고운 손이 볕에 탈까 걱정도 되지 않느냐?”</p>
-          <p>“그 고운 손으로 국을 뜨다가 소매까지 말아 드시게 생겼거든.”</p>
-          <form method="dialog"><button>책장 덮기</button></form>
-        </article>
-      </dialog>
     </section>
     <section class="chapter" id="house" aria-labelledby="house-title">
       <h2 id="house-title"><span aria-hidden="true">待星軒</span><small>대성헌</small></h2>
