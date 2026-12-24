@@ -10,7 +10,7 @@
     float n(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
     float fbm(vec2 q){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(q);q=q*2.03+7.1;a*=.5;}return s;}
     void main(){
-      vec2 q=vec2(v.x,v.y*1.4);
+      vec2 q=vec2(v.x,v.y*1.46);
       // 오른쪽 아래 모서리에서 시작해 번진다
       float d=length(q-vec2(1.05,-.05))/1.85+(fbm(q*3.4)-.5)*.62+(fbm(q*15.)-.5)*.13;
       float e=d-mix(-.35,1.4,p);
@@ -64,7 +64,7 @@
       canvas,
       draw(p, t) {
         const w = Math.min(900, Math.round(box.clientWidth * Math.min(devicePixelRatio || 1, 2)));
-        const height = Math.round(w * 1.4);
+        const height = Math.round(w * 1216 / 832);
         if (canvas.width !== w || canvas.height !== height) { canvas.width = w; canvas.height = height; gl.viewport(0, 0, w, height); }
         gl.uniform1f(uP, p); gl.uniform1f(uT, t);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -86,7 +86,7 @@
     if (!poster.burner) { box.classList.toggle('burnt', poster.target === 1); poster.progress = poster.target; return; }
     if (poster.frame) return; // 이미 타는 중이면 방향만 바꾼다
     box.append(poster.burner.canvas);
-    box.classList.add('live');
+    box.classList.add('burn-on');
     let last = performance.now();
     const step = (now) => {
       const dt = Math.min(50, now - last); last = now;
@@ -97,7 +97,7 @@
       if (poster.progress !== goal) { poster.frame = requestAnimationFrame(step); return; }
       poster.frame = 0;
       box.classList.toggle('burnt', goal === 1);
-      requestAnimationFrame(() => { if (!poster.frame) { poster.burner.canvas.remove(); box.classList.remove('live'); } });
+      requestAnimationFrame(() => { if (!poster.frame) { poster.burner.canvas.remove(); box.classList.remove('burn-on'); } });
     };
     poster.frame = requestAnimationFrame(step);
   }
