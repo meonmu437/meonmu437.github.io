@@ -43,7 +43,7 @@
 	// jump lands short. Re-scroll to the hash target to correct for the reflow.
 	function correctHashScroll() {
 		if (!location.hash) return;
-		document.querySelector(location.hash)?.scrollIntoView();
+		document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
 	}
 
 	// 헤어짐/재회를 반복한 네 줄: 스크롤을 내려 한 줄이 화면 중간선을

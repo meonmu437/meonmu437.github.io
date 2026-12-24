@@ -120,7 +120,7 @@ const attempts = [
 	});
 
 	function revealForHash() {
-		if (location.hash && content?.querySelector(location.hash)) setRevealed(true);
+		if (location.hash && content?.contains(document.getElementById(decodeURIComponent(location.hash.slice(1))))) setRevealed(true);
 	}
 
 	revealForHash();

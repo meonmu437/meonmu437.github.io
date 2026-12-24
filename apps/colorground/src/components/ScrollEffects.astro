@@ -44,7 +44,7 @@
 	// settled is cheap and a no-op if we're already in the right place.
 	function correctHashScroll() {
 		if (!location.hash) return;
-		document.querySelector(location.hash)?.scrollIntoView();
+		document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
 	}
 
 	async function settleThenInit() {

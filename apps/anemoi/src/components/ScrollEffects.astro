@@ -35,7 +35,7 @@
 	// 있다. 폰트가 안정된 뒤 한 번 더 보정한다.
 	function correctHashScroll() {
 		if (!location.hash) return;
-		document.querySelector(location.hash)?.scrollIntoView();
+		document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
 	}
 
 	async function settleThenInit() {
