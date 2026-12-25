@@ -272,6 +272,7 @@ h1 > span { font-size:clamp(48px,6vw,80px); }
 .mentor { padding:1.7rem .6rem 1.6rem; background:var(--fade) left top/100% 1px no-repeat; }
 .mentor p { margin:.6rem 0 0; }
 .mentor-name { font-weight:600; }
+.mentor-name small { margin-left:.3em; font-size:.875rem; font-weight:400; color:var(--quiet); }
 .mentor-name + p { font-size:.875rem; }
 .mentor-name span { margin-right:.3em; font:400 1.35rem/1 "Yuji Boku",var(--serif); letter-spacing:.08em; }
 .voices h4 { grid-column:1/-1; }
@@ -293,7 +294,8 @@ h1 > span { font-size:clamp(48px,6vw,80px); }
 .scroll blockquote { margin:0; text-align:center; font:400 1.25rem/2 Shilla,var(--serif); color:var(--tone); }
 .scroll blockquote span { display:block; white-space:nowrap; }
 .scroll figcaption { margin-top:.9rem; }
-.seal { display:block; width:max-content; margin-left:auto; writing-mode:vertical-rl; padding:.3em .22em; border-radius:3px; background:#a8433a; color:#fbeee4; font:400 1rem/1.1 "Yuji Boku",var(--serif); }
+.seal { display:block; width:max-content; margin-left:auto; writing-mode:vertical-lr; padding:.3em .28em; border-radius:3px; background:#a8433a; color:#fbeee4; font:400 .875rem/1.15 "Yuji Boku",var(--serif); }
+.seal span { display:block; font-family:Shilla,var(--serif); text-orientation:upright; }
 .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 
 
@@ -388,6 +390,7 @@ h1 > span { font-size:clamp(48px,6vw,80px); }
   .pair-faces h3 { margin-top:-2.4rem; }
   .pair table { font-size:.92rem; }
   .voices { grid-template-columns:1fr; gap:1.6rem; }
+  .voices .younger { margin-top:1.2rem; }
   .scroll { padding-inline:1rem; }
   .scroll blockquote { font-size:1.15rem; }
   .pair .sr td { width:4.8rem; }
