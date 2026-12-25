@@ -7,7 +7,7 @@
 <title>문장 카드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@400;600&family=Gowun+Batang:wght@400;700&family=Black+Han+Sans&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@400;600&family=Gowun+Batang:wght@400;700&family=Black+Han+Sans&family=Anton&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Yuji+Boku&text=%E6%98%9F%E8%B3%93%E5%82%B3&display=swap" rel="stylesheet">
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <style>
@@ -66,7 +66,7 @@ main{max-width:1320px;width:min(1320px,100% - 36px)}
    <fieldset id="background-options" class="header-fields" hidden><legend>배경 수정</legend>
     <div class="row"><div><label for="background">배경색</label><span class="hex-color-control"><input id="background" type="color" value="#ffffff"><input id="background-hex" class="hex-color-value" type="text" value="#FFFFFF" aria-label="배경색 HEX 코드" placeholder="#000000" maxlength="7" spellcheck="false" autocomplete="off"></span></div><div><label for="shadow-color">그림자 색상</label><span class="hex-color-control"><input id="shadow-color" type="color" value="#315e95"><input id="shadow-color-hex" class="hex-color-value" type="text" value="#315E95" aria-label="그림자 색상 HEX 코드" placeholder="#000000" maxlength="7" spellcheck="false" autocomplete="off"></span><label class="indent-option"><input id="show-shadow" type="checkbox"> 그림자 사용</label></div></div>
     <label for="divider-style">구분선</label><select id="divider-style">
-     <option value="none">없음</option><option value="julian">무지개 마스킹 테이프</option><option value="ethan">크리스마스 막대</option><option value="jude">펀치 테이프</option><option value="florian">스케이트보드</option><option value="yuuki">도트 검 장식</option><option value="gemini">구름 문양</option><option value="minyul">붓 먹선</option><option value="seungmin">코드 주석</option><option value="willow">기본 선</option><option value="1997">연필 선</option><option value="2004">윈도우 입체 선</option><option value="hanminwoo">슬레이트 선</option><option value="colorground">무지개 물결</option><option value="nighthighway">여행 경로</option><option value="anemoi">편지 장식</option><option value="yunhaesi-light">바다 물결</option><option value="yunhaesi-dark">별 장식</option>
+     <option value="none">없음</option><option value="julian">무지개 마스킹 테이프</option><option value="ethan">크리스마스 막대</option><option value="jude">펀치 테이프</option><option value="florian">스케이트보드</option><option value="cinder-light">방화복 반사띠</option><option value="cinder-dark">타들어 가는 반사띠</option><option value="yuuki">도트 검 장식</option><option value="gemini">구름 문양</option><option value="minyul">붓 먹선</option><option value="seungmin">코드 주석</option><option value="willow">기본 선</option><option value="1997">연필 선</option><option value="2004">윈도우 입체 선</option><option value="hanminwoo">슬레이트 선</option><option value="colorground">무지개 물결</option><option value="nighthighway">여행 경로</option><option value="anemoi">편지 장식</option><option value="yunhaesi-light">바다 물결</option><option value="yunhaesi-dark">별 장식</option>
     </select>
    </fieldset>
    <fieldset class="header-fields"><legend>헤더 표시</legend>
@@ -116,6 +116,7 @@ const presets=[
  {description:"숨기지 않는 정체, 숨겨둔 진심",theme:'jude',name:'주드',title:'Jude Holloway',icon:'🗝️',accent:'#d5b67b',paper:'#182321',ink:'#d8d6cc'},
  {description:"무심한듯 다정한 백엔드 프로그래머",theme:'seungmin',name:'유승민',title:'유승민',icon:'💻',accent:'#456957',paper:'#f5f6ef',ink:'#50564c'},
  {description:'규칙은 반만 지키는 퀸스의 스케이터 보이',theme:'florian',name:'플로리안',title:'Florian Nowak',icon:'🛹',accent:'#a3e635',paper:'#16161e',ink:'#e6e5de'},
+ {description:'꺼야 하는 불, 보고 싶은 불',theme:'cinder',name:'신더',title:'Cinder Saint',icon:'🔥',accent:'#ff8552',paper:'#1e1f25',ink:'#e3dcd1'},
  {description:"첫사랑 예외처리 중인 컴공생",theme:'willow',name:'윌로우',title:'Willow Han',icon:'🌳',accent:'#2c6147',paper:'#fffaf0',ink:'#534d43'},
  {description:'별은 둘로 나뉘고, 연은 하나로 맺어지다',theme:'gemini',name:'쌍둥이자리',title:'유운서 · 유운결',icon:'🌌',accent:'#b6d9f7',paper:'#0d1626',ink:'#d3dfec'},
  {description:'등선은 보류, 오늘도 퇴마 출근 중',theme:'minyul',name:'구민율',title:'구민율',icon:'🦊',accent:'#ddbc79',paper:'#20251f',ink:'#ded9c8'},
@@ -221,6 +222,7 @@ async function generate(){
   if(selected.theme==='ethan')await document.fonts.load('700 42px "Mountains of Christmas"',$('card-title').value||selected.title);
   if(selected.theme==='yuuki')await Promise.all([document.fonts.load('400 42px Galmuri',$('card-title').value||selected.title),document.fonts.load('400 22px Galmuri','MAIN QUEST'),document.fonts.load('400 18px "Noto Sans KR"','まだ、渡せない想い')]);
   if(selected.theme==='florian')await document.fonts.load('400 42px "Black Han Sans"',$('card-title').value||selected.title);
+  if(selected.theme==='cinder')await Promise.all(['Anton','"Black Han Sans"'].map(name=>document.fonts.load('400 42px '+name,$('card-title').value||selected.title)));
   if(selected.theme==='gemini')await Promise.all([document.fonts.load('400 42px "Shilla Culture"',$('card-title').value||selected.title),document.fonts.load('400 50px "Yuji Boku"','星賓傳')]);
   if(selected.theme==='minyul')await Promise.all([document.fonts.load('400 42px "Shilla Culture"',$('card-title').value||selected.title),document.fonts.load('400 47px "Intro Calligraphy"','都城夜話')]);
   if(token!==generation)return;
@@ -228,13 +230,13 @@ async function generate(){
   for(const part of splitDialogue(text)){for(const char of segments(part.text)){
    if(char==='\n'){sourceIndex++;lines.push([]);x=indent;continue;}const charWidth=ctx.measureText(char).width;if(x+charWidth>width&&lines.at(-1).length){lines.push([]);x=0;}const override=manualRanges.findLast(range=>sourceIndex<range.end&&sourceIndex+char.length>range.start);lines.at(-1).push({char,x,charWidth,start:sourceIndex,end:sourceIndex+char.length,dialogue:override?.dialogue!=null?override.dialogue:part.dialogue});sourceIndex+=char.length;x+=charWidth;
   }}
-  const geminiHeader=selected.theme==='gemini'&&$('show-design').checked,headerWidth=geminiHeader?640:width; // 오른쪽은 별자리 자리
-  const headingFont=(selected.theme==='ethan'?'700':['minyul','florian','gemini'].includes(selected.theme)?'400':'600')+' 42px '+cardThemes[selected.theme].heading;ctx.font=headingFont;const titleLines=$('show-name').checked?fitLines(ctx,$('card-title').value.trim()||selected.title,headerWidth):[];ctx.font='400 24px "Noto Sans KR"';const captionLines=$('show-memo').checked?fitLines(ctx,$('caption').value.trim(),headerWidth):[];
+  const geminiHeader=selected.theme==='gemini'&&$('show-design').checked,cinderHeader=selected.theme==='cinder'&&$('show-design').checked,headerWidth=geminiHeader||cinderHeader?640:width; // 오른쪽은 별자리·헬멧·X 자리
+  const headingFont=(selected.theme==='ethan'?'700':['minyul','florian','cinder','gemini'].includes(selected.theme)?'400':'600')+' 42px '+cardThemes[selected.theme].heading;ctx.font=headingFont;const titleLines=$('show-name').checked?fitLines(ctx,$('card-title').value.trim()||selected.title,headerWidth):[];ctx.font='400 24px "Noto Sans KR"';const captionLines=$('show-memo').checked?fitLines(ctx,$('caption').value.trim(),headerWidth):[];
   const showDesign=$('show-design').checked;
   const fixedHeaderTop={'2004':134,seungmin:112,ethan:showDesign?76:112,...(showDesign?{nighthighway:158,minyul:188,yuuki:108,gemini:134}:{})}[selected.theme];
   ctx.font='400 20px "Noto Sans KR"';const introLines=showDesign?fitLines(ctx,selected.description,headerWidth):[],introTop=fixedHeaderTop||(showDesign?({jude:164,willow:143}[selected.theme]||76):76),titleTop=introTop+(introLines.length?introLines.length*32+22:0),captionTop=titleTop+titleLines.length*58+(titleLines.length&&captionLines.length?8:0),hasHeader=!!(introLines.length||titleLines.length||captionLines.length);
   const fixedBodyTop={'2004':160,seungmin:145,hanminwoo:120,ethan:136}[selected.theme];
-  const bodyTop=Math.max(geminiHeader?306:0,(hasHeader?captionTop+captionLines.length*38+40:(fixedBodyTop||(showDesign?({willow:170,jude:180}[selected.theme]||80):80)))+24+(selected.theme==='florian'&&showDesign?18:0)),height=Math.max(500,Math.ceil(bodyTop+lines.length*lineHeight+80));
+  const bodyTop=Math.max(geminiHeader?306:cinderHeader?292:0,(hasHeader?captionTop+captionLines.length*38+40:(fixedBodyTop||(showDesign?({willow:170,jude:180}[selected.theme]||80):80)))+24+(['florian','cinder'].includes(selected.theme)&&showDesign?18:0)),height=Math.max(500,Math.ceil(bodyTop+lines.length*lineHeight+80));
   if(height>24000)throw new Error('카드가 너무 길어요. 텍스트를 나눠서 만들어 주세요.');canvas.height=height;ctx=canvas.getContext('2d');
   const palette=currentPalette();drawCardTheme(ctx,{...palette,headerTitleTop:titleTop},height,bodyTop-24,$('dialogue').value,showDesign);
   const subtitle=selected.theme==='julian'||selected.theme==='ethan'||selected.theme==='yuuki',headerX=margin;ctx.textBaseline='top';ctx.textAlign=subtitle?'center':'left';ctx.fillStyle=subtitle?palette.ink:$('dialogue').value;ctx.font='400 20px "Noto Sans KR"';introLines.forEach((line,i)=>ctx.fillText(line,subtitle?540:headerX,introTop+i*32));

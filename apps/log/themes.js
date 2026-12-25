@@ -8,6 +8,7 @@ const cardThemes = {
  julian:{label:'무지개 테이프의 영화 자막 카드',heading:'Georgia,serif'},
  jude:{label:'벨윅 호텔 투숙객 리뷰',heading:'Georgia,serif'},
  florian:{label:'퀸스 뒷골목 벽의 스프레이 태그',heading:'"Black Han Sans",sans-serif'},
+ cinder:{label:'낮의 방화복과 밤의 흰 X',heading:'Anton,"Black Han Sans",sans-serif'},
  seungmin:{label:'개발자의 터미널',heading:'monospace'},
  willow:{label:'레인폴 대학교 학생 기록',heading:'"Noto Sans KR",sans-serif'},
  '1997':{label:'미대생의 연필 스케치북',heading:'"Noto Serif KR",serif'},
@@ -25,6 +26,7 @@ function themePalette(p,mode){
  if(p.theme.startsWith('yuuki'))return {...p,mode,paper:dark?'#182a28':'#f7f1df',ink:dark?'#dae1d3':'#3c514a',accent:dark?'#e4b1b7':'#9b5c6d',decoration:dark?'#a9bbb0':'#6c887b'};
  if(p.theme==='ethan')return {...p,mode,paper:dark?'#121a27':'#f6fafc',ink:dark?'#dbe5f1':'#29364c',accent:dark?'#9baecb':'#1f3a6b',decoration:'#1f3a6b'};
  if(p.theme==='florian')return {...p,mode,paper:dark?'#16161e':'#f2f2ee',ink:dark?'#e6e5de':'#2c2d34',accent:dark?'#a3e635':'#c4166f',decoration:dark?'#ff3d9a':'#6ea315'};
+ if(p.theme==='cinder')return {...p,mode,paper:dark?'#1e1f25':'#f1efe1',ink:dark?'#e3dcd1':'#30363a',accent:dark?'#ff8552':'#ad2219',decoration:dark?'#f4371f':'#e8861c'};
  if(p.theme==='gemini')return {...p,mode,paper:dark?'#0d1626':'#fafbfd',ink:dark?'#d3dfec':'#434d60',accent:dark?'#b6d9f7':'#2b6480',decoration:dark?'#8fb4d6':'#7ea39a'};
  if(p.theme==='minyul')return {...p,mode,paper:dark?'#20251f':'#f7f2e6',ink:dark?'#ded9c8':'#34362f',accent:dark?'#ddbc79':'#8b622a',decoration:dark?'#8f9d80':'#a19f86'};
  if(p.theme==='plain'){
@@ -87,6 +89,75 @@ function paintDrip(ctx,x,y,len,w,color,sway=0,bulb=true){
  ctx.bezierCurveTo(x+w*.95,y+w*.8,x+w*1.2,y,x+w*2.8,y-1);
  ctx.closePath();ctx.fill();ctx.restore();
 }
+// 신더: 두 포스터에서 가져온 소품. 불꽃은 (x,y)가 바닥 가운데, size가 높이.
+function paintFlame(ctx,x,y,size,color,core,lean=0){
+ const outer=new Path2D('M0 0C-22 0-34-15-31-34C-29-48-19-55-20-70C-11-65-7-57-7-49C1-60 4-78-4-100C17-86 25-68 22-51C27-54 29-60 29-66C38-50 38-31 30-16C24-5 13 0 0 0Z');
+ const inner=new Path2D('M1-2C-12-2-18-12-15-23C-13-31-7-35-6-44C2-38 4-32 4-27C8-31 9-35 9-40C18-29 20-19 15-10C12-4 7-2 1-2Z');
+ ctx.save();ctx.translate(x,y);ctx.transform(1,0,lean,1,0,0);ctx.scale(size/100,size/100);ctx.fillStyle=color;ctx.fill(outer);if(core){ctx.fillStyle=core;ctx.fill(inner);}ctx.restore();
+}
+function paintHelmet(ctx,cx,cy,scale){
+ const fill=(d,color)=>{ctx.fillStyle=color;ctx.fill(new Path2D(d));};
+ ctx.save();ctx.translate(cx,cy);ctx.scale(scale,scale);
+ const dome='M-66 24C-68-28-42-62 0-62C42-62 68-28 66 24Z';
+ fill(dome,'#262d31');
+ fill('M-52-2C-50-30-38-46-24-53C-33-36-37-18-37 2Z M50 0C49-22 43-36 34-45C38-30 39-14 38 2Z','#4b626b');
+ ctx.save();ctx.clip(new Path2D(dome));fill('M-72 6Q0-8 72 6V21Q0 7-72 21Z','#f08a1d');fill('M-72 11Q0-3 72 11V15Q0 1-72 15Z','#ffd9a0');ctx.restore();
+ fill('M-70 20Q0 4 70 20C78 29 91 36 99 44C70 41 42 39 0 39C-42 39-70 41-99 44C-91 36-78 29-70 20Z','#262d31');
+ fill('M-70 24Q0 9 70 24L78 30Q0 16-78 30Z','#4b626b');
+ fill('M-29-66Q0-79 29-66C28-54 30-46 34-39C32-12 25 9 0 24C-25 9-32-12-34-39C-30-46-28-54-29-66Z','#f1efe1');
+ fill('M-24-62Q0-73 24-62C23-52 25-44 29-37C27-13 21 5 0 18C-21 5-27-13-29-37C-25-44-23-52-24-62Z','#262d31');
+ paintFlame(ctx,0,2,52,'#e0261b','#f6b24a');ctx.restore();
+}
+// 방독면의 X를 스텐실로 찍은 자국. 칠이 덜 묻은 자리로 카드 바탕이 그대로 비친다.
+function paintStencilX(ctx,cx,cy){
+ const size=230,mid=size/2,layer=document.createElement('canvas');layer.width=layer.height=size;const c=layer.getContext('2d');
+ const hash=(x,y)=>{let n=Math.imul(x,374761393)+Math.imul(y,668265263)|0;n=Math.imul(n^n>>>13,1274126177);return ((n^n>>>16)>>>0)/4294967296;};
+ const noise=(x,y)=>{const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy);return (hash(ix,iy)*(1-u)+hash(ix+1,iy)*u)*(1-v)+(hash(ix,iy+1)*(1-u)+hash(ix+1,iy+1)*u)*v;};
+ const bar=(angle,half)=>{c.save();c.translate(mid,mid);c.rotate(angle);c.fillRect(-half,-14,half*2,28);c.restore();};
+ // 판을 이어 주는 살 때문에 한 획은 가운데가 끊긴다.
+ c.fillStyle='#fff';bar(.72,86);c.save();c.globalCompositeOperation='destination-out';c.translate(mid,mid);c.rotate(-.6);c.fillRect(-100,-20,200,40);c.restore();bar(-.6,92);
+ const soft=document.createElement('canvas');soft.width=soft.height=size;const f=soft.getContext('2d');f.shadowColor='#fff';f.shadowBlur=20;f.drawImage(layer,0,0);
+ const image=c.getImageData(0,0,size,size),mist=f.getImageData(0,0,size,size).data;
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+  const k=(y*size+x)*4,solid=image.data[k+3]/255,halo=mist[k+3]/255,grain=hash(x+9,y+5);
+  // 큰 얼룩, 벽의 결, 고운 입자를 겹쳐 칠의 두께를 정한다.
+  const cover=noise(x/38+3,y/38+7)*.3+noise(x/4.5+20,y/4.5)*.26+noise(x/1.7,y/1.7+40)*.28+grain*.16;
+  const paint=Math.min(1,Math.max(0,(cover-.3)/.13))*(.86+grain*.14);
+  const spray=grain>1-halo*halo*.3?.5*halo:0;
+  image.data[k]=232;image.data[k+1]=225;image.data[k+2]=214;image.data[k+3]=255*(solid*paint*.92+(1-solid)*spray);
+ }
+ c.putImageData(image,0,0);ctx.drawImage(layer,Math.round(cx-mid),Math.round(cy-mid));
+}
+// 타들어 간 가장자리: 잔열이 구간마다 다르게 남는다.
+function paintEmber(ctx,points,width){
+ ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+ ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.shadowColor='#f4371f';ctx.shadowBlur=22;ctx.strokeStyle='#7d1f10';ctx.lineWidth=width*1.5;ctx.stroke();ctx.shadowBlur=0;
+ for(let i=1;i<points.length;i++){
+  const heat=.5+.32*Math.sin(i*.23+1)+.18*Math.sin(i*.71);
+  ctx.globalAlpha=Math.max(.12,heat);ctx.strokeStyle=heat>.72?'#ffb067':'#f0562b';ctx.lineWidth=width*(.45+heat*.55);
+  ctx.beginPath();ctx.moveTo(...points[i-1]);ctx.lineTo(...points[i]);ctx.stroke();
+ }
+ ctx.restore();
+}
+// 방화복 반사띠. burnt이면 오른쪽부터 타들어 간다.
+function paintTurnoutTape(ctx,y,burnt){
+ let seed=2319;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+ const h=20,end=burnt?742:990,edge=[];
+ (burnt?[-5,-3,-4,0,1,-1,2,5,4,7]:[0,0]).forEach((dx,i,all)=>edge.push([end+dx,y+h*i/(all.length-1)]));
+ const shape=shift=>{ctx.beginPath();ctx.moveTo(90,y);edge.forEach(([x,ey])=>ctx.lineTo(x+shift,ey));ctx.lineTo(90,y+h);ctx.closePath();};
+ ctx.save();shape(0);ctx.clip();
+ ctx.fillStyle=burnt?'#c26a1b':'#f08a1d';ctx.fillRect(90,y,900,h);
+ const silver=ctx.createLinearGradient(90,0,990,0);[0,.18,.34,.52,.7,.86,1].forEach((at,i)=>silver.addColorStop(at,burnt?(i%2?'#b9bcc6':'#80848f'):(i%2?'#eef1f4':'#b4bdc8')));
+ ctx.fillStyle=silver;ctx.fillRect(90,y+5,900,h-10);
+ ctx.strokeStyle=burnt?'#1e1f2540':'#6d788540';ctx.lineWidth=1;ctx.beginPath();for(let x=80;x<1000;x+=8){ctx.moveTo(x,y+h-5);ctx.lineTo(x+10,y+5);}ctx.stroke();
+ ctx.setLineDash([6,5]);ctx.strokeStyle=burnt?'#ffd0a066':'#a4520a88';ctx.beginPath();ctx.moveTo(94,y+2.5);ctx.lineTo(990,y+2.5);ctx.moveTo(94,y+h-2.5);ctx.lineTo(990,y+h-2.5);ctx.stroke();ctx.setLineDash([]);
+ if(burnt){const char=ctx.createLinearGradient(end-120,0,end,0);char.addColorStop(0,'#0b0a0b00');char.addColorStop(.7,'#0b0a0bd0');char.addColorStop(.88,'#0b0a0b');char.addColorStop(1,'#7a1d0c');ctx.fillStyle=char;ctx.fillRect(end-120,y,220,h);}
+ ctx.restore();
+ if(burnt){
+  paintEmber(ctx,edge,2.6);
+  ctx.save();[[19,4,1.5],[38,13,1.1],[64,7,1.3],[103,12,.9],[151,5,.8]].forEach(([x,dy,r],i)=>{ctx.globalAlpha=.85-i*.14;ctx.fillStyle='#f0673a';ctx.beginPath();ctx.arc(end+x,y+dy,r,0,Math.PI*2);ctx.fill();});ctx.restore();
+ }
+}
 function drawCardTheme(ctx,p,height,bodyTop,accent,showHeader=true){
  const w=1080,h=height;
  ctx.save();if(!['julian','ethan'].includes(p.theme)&&!(p.theme==='plain'&&p.shadow)){ctx.fillStyle=p.paper;ctx.fillRect(0,0,w,h);}
@@ -129,6 +200,30 @@ function drawCardTheme(ctx,p,height,bodyTop,accent,showHeader=true){
     ctx.beginPath();ctx.arc(0,0,27,0,Math.PI*2);ctx.stroke();dot(-9,-7,4.5,pink);dot(9,-7,4.5,pink);
     ctx.beginPath();ctx.arc(0,2,14,.2*Math.PI,.8*Math.PI);ctx.stroke();
     drips(pink,[[-13,25,14,0,false],[10,25,28,1.2]],2.9);ctx.restore();
+   }
+  }
+  break;
+ case 'cinder':
+  {
+   let seed=6021;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+   if(p.mode==='dark'){
+    // 불꽃은 그리지 않는다. 오른쪽 아래 모서리가 타서 없어지고 잔열만 남았다.
+    const edge=[],n=130;
+    for(let i=0;i<=n;i++){
+     const t=i/n,q=1-t,rough=Math.sin(t*17+.6)*5+Math.sin(t*41+2)*2.6+(random()-.5)*4;
+     edge.push([q*q*(w+8)+2*q*t*1050+t*t*770+rough*.7,q*q*(h-222)+2*q*t*(h-20)+t*t*(h+8)+rough]);
+    }
+    const hole=()=>{ctx.beginPath();edge.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.lineTo(w+30,h+30);ctx.closePath();};
+    ctx.save();ctx.lineJoin='round';for(const [width,alpha] of [[64,.1],[40,.16],[22,.28],[10,.5]]){ctx.globalAlpha=alpha;ctx.strokeStyle='#0c0a0a';ctx.lineWidth=width;hole();ctx.stroke();}ctx.restore();
+    hole();ctx.fillStyle='#0a090a';ctx.fill();paintEmber(ctx,edge,2.8);
+    if(showHeader)paintStencilX(ctx,908,122);
+   }else{
+    // 인쇄 포스터의 고운 망점, 그리고 아래에 꺼진 성냥 한 개비.
+    for(let i=0;i<Math.round(w*h/2600);i++){ctx.globalAlpha=.05+random()*.06;dot(random()*w,random()*h,random()*1.1+.4,'#30363a');}
+    ctx.globalAlpha=1;
+    ctx.save();ctx.lineCap='round';ctx.translate(1006,h-36);ctx.rotate(-.12);line(-92,0,-14,0,'#d9b98a',6);line(-24,0,-10,0,'#4a3a2f',6);ctx.fillStyle='#262322';ctx.beginPath();ctx.ellipse(-3,0,9,6,0,0,Math.PI*2);ctx.fill();ctx.restore();
+    const smoke=ctx.createLinearGradient(0,h-44,0,h-190);smoke.addColorStop(0,'#8d979c');smoke.addColorStop(1,'#8d979c00');ctx.save();ctx.lineCap='round';ctx.strokeStyle=smoke;ctx.lineWidth=3.5;ctx.beginPath();ctx.moveTo(1008,h-46);ctx.bezierCurveTo(1040,h-72,1002,h-92,1026,h-116);ctx.bezierCurveTo(1046,h-138,1018,h-156,1034,h-186);ctx.stroke();ctx.restore();
+    if(showHeader){dot(889,122,82,'#e0261b');paintHelmet(ctx,889,126,1.02);}
    }
   }
   break;
@@ -385,7 +480,7 @@ function drawCardTheme(ctx,p,height,bodyTop,accent,showHeader=true){
   }
  }
  if(p.theme==='plain'&&p.divider&&p.divider!=='none'){
-  const theme=p.divider.startsWith('yunhaesi-')?'yunhaesi':p.divider,mode=p.divider.startsWith('yunhaesi-')?p.divider.slice(9):p.mode;
+  const [theme,mode=p.mode]=p.divider.split('-');
   const palette=themePalette({...p,theme},mode);
   drawCardDivider(ctx,{...palette,paper:p.paper,dividerPaper:p.paper},bodyTop,palette.accent);
  }else drawCardDivider(ctx,p.theme==='yuuki'?{...p,hasSaveSlot:showHeader}:p,bodyTop,accent);
@@ -425,6 +520,8 @@ function drawCardDivider(ctx,p,bodyTop,accent){
   ctx.lineTo(-62,6);ctx.quadraticCurveTo(-78,6,-87,-6);ctx.lineTo(-84,-9);ctx.quadraticCurveTo(-76,0,-62,0);ctx.closePath();ctx.fill();
   for(const x of [-44,44]){rect(x-9,6,18,4,metal);rect(x-3,10,6,4,metal);dot(x-7,17,5.5,wheel);dot(x+7,17,5.5,wheel);}
   ctx.restore();
+ }else if(p.theme==='cinder'){
+  paintTurnoutTape(ctx,bodyTop-38,p.mode==='dark');
  }else if(p.theme==='gemini'){
   // 성빈전 제목의 구름 문양 한 쌍이 가운데 별을 감싸고, 구름 꼬리가 양끝으로 풀어진다.
   const y=bodyTop-24,scale=.68,dark=(p.dividerPaper||p.paper).slice(1).match(/../g).reduce((sum,c,i)=>sum+parseInt(c,16)*[.299,.587,.114][i],0)<128;
