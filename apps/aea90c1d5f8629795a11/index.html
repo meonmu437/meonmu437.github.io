@@ -499,6 +499,24 @@ html:not(.intro-done) .after-intro .reveal.is-in { opacity: 0; transform: transl
 .is-estella .chart-route { position:absolute; bottom:12px; left:12px; width:min(48%,156px); height:auto; }
 .p-letter .ltr-crest { margin: 2px 0 16px; }
 .pl-body { margin: 0; }
+/* 아리아: 별이 은은하게 깔린 항해지도. 옅은 방위선과 나침반, 가는 겹테두리만 */
+.p-letter.is-star-chart {
+	--tilt: 1deg; --chalk: #a9bbd8;
+	isolation: isolate; padding: 0 28px 30px; color: #f3eedd; background: #22324a;
+	box-shadow: 1px 4px 10px #09162340;
+}
+.is-star-chart::after {
+	content: ''; position: absolute; inset: 7px; z-index: -1; pointer-events: none;
+	border: 1px solid #a9bbd880; outline: 1px solid #a9bbd84d; outline-offset: -4px;
+}
+.sky-chart { position: absolute; inset: 10px; z-index: -1; width: calc(100% - 20px); height: calc(100% - 20px); }
+.sc-grid { stroke: var(--chalk); stroke-width: .5; opacity: .16; }
+.sc-stars { fill: #fff3d6; }
+.sc-rose { stroke: #e3c58c; stroke-width: .7; opacity: .55; }
+/* 하늘이 놓일 자리: 카드 폭에 맞춰 함께 줄어든다 */
+.is-star-chart .pl-body::before { content: ''; display: block; padding-top: 42%; }
+.is-star-chart .pl-ko { color: #d3def2; }
+.is-star-chart .pl-ko::before { background: #e3c58c; }
 .pl-en { margin: 0; font: 400 17px/1.5 'EB Garamond', 'Cormorant Garamond', serif; }
 .pl-ko { margin: 9px 0 0; font-size: 12.5px; line-height: 1.75; word-break: keep-all; }
 .pl-ko::before { content: ''; display: inline-block; width: 12px; height: 1px; margin-right: 8px; vertical-align: .32em; }
@@ -554,12 +572,12 @@ html:not(.intro-done) .after-intro .reveal.is-in { opacity: 0; transform: transl
 }
 .chronicle h2 { margin: 0; font: 500 14px/1.6 'Gowun Batang',serif; letter-spacing: .06em; }
 .chronicle h2 span { display: block; font: 400 clamp(30px,5vw,42px)/1.35 'Pinyon Script',cursive; color: var(--gold); letter-spacing: normal; }
-.chronicle [data-person="erich"] { --dot: var(--blue); }
-.chronicle [data-person="karl"] { --dot: var(--karl-ribbon); }
-.chronicle [data-person="isir"] { --dot: var(--isir-ribbon); }
-.chronicle [data-person="royberr"] { --dot: var(--royberr-ribbon); }
-.chronicle [data-person="winster"] { --dot: var(--winster-ribbon); }
-.chronicle [data-person="alistair"] { --dot: var(--alistair-ribbon); }
+.chronicle [data-person="erich"] { --dot: var(--blue); --dot-edge: var(--ribbon); }
+.chronicle [data-person="karl"] { --dot: var(--karl-ribbon); --dot-edge: #F2CD72; }
+.chronicle [data-person="isir"] { --dot: var(--isir-ribbon); --dot-edge: #FFFFFF; }
+.chronicle [data-person="royberr"] { --dot: var(--royberr-ribbon); --dot-edge: #D68C28; }
+.chronicle [data-person="winster"] { --dot: var(--winster-ribbon); --dot-edge: #A8D7ED; }
+.chronicle [data-person="alistair"] { --dot: var(--alistair-ribbon); --dot-edge: #7786C5; }
 .chron-key {
 	display: flex; flex-wrap: wrap; justify-content: center; gap: 6px clamp(8px,2vw,22px);
 	list-style: none; padding: 0; margin: 12px 0 22px; font-size: clamp(12px,2.8vw,14px);
@@ -572,7 +590,8 @@ html:not(.intro-done) .after-intro .reveal.is-in { opacity: 0; transform: transl
 .chron-years ol { display: grid; grid-template-columns: repeat(var(--count),1fr); list-style: none; padding: 0; margin: 0; }
 .chron-years li { position: relative; padding-top: 13px; border-top: 1px solid var(--rule); font-size: 13px; line-height: 1.7; }
 .chron-key li::before, .chron-years li::before {
-	content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--dot);
+	content: ''; width: 13px; height: 13px; flex: none; border-radius: 50%;
+	background: var(--dot); border: 2px solid var(--dot-edge);
 }
 .chron-years li::before { position: absolute; top: 0; left: 50%; transform: translate(-50%,-50%); }
 .chron-years small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -2734,7 +2753,7 @@ html:has(.album-zoom[open]) { overflow:hidden; }
 			</div>
 		</section>
 
-		<h2 class="pair-title reveal"><i lang="en">Of Adventure and Astronomy</i><sub>모험과 천문학</sub></h2>
+		<h2 class="pair-title reveal"><i lang="en">Of Chance and Orbit</i><sub>우연과 궤도</sub></h2>
 		<section class="persons extra-pair" aria-label="등장인물: 알리스터 · 아리아">
 			<div class="person reveal" style="--ribbon-c:var(--alistair-ribbon)">
 				<div class="locket">
@@ -2749,7 +2768,14 @@ html:has(.album-zoom[open]) { overflow:hidden; }
 					<p class="role"><span class="seal"></span>Of the Current</p>
 					<p class="role-ko">유쾌한 해류</p>
 					<h3 lang="en">Alistair Fraser</h3>
-					<figure class="p-letter is-erich" aria-hidden="true"></figure>
+					<figure class="p-letter is-erich">
+						<div class="ltr-crest" aria-hidden="true"><svg><use href="#anchor"/></svg><span>H.M.S. ROWAN</span></div>
+						<blockquote class="pl-body">
+							<p class="pl-en" lang="en">“You know how much I enjoy a difficult navigation.”</p>
+							<p class="pl-ko">“제가 원래 까다로운 항해일수록 더 즐기는 편인 건 아시지 않습니까.”</p>
+						</blockquote>
+						<p class="pl-sign">A. Fraser</p>
+					</figure>
 					<div class="p-caption">
 						<p class="who">알리스터 프레이저 · 25세 · HMS Rowan 부관</p>
 						<p>함장의 명령에는 가끔 토를 달아도,<br>좋아한다는 말에는 한 치의 망설임도 없는 부관.</p>
@@ -2769,12 +2795,30 @@ html:has(.album-zoom[open]) { overflow:hidden; }
 					<p class="role"><span class="seal"></span>Of the Stars</p>
 					<p class="role-ko">종이 위의 별자리</p>
 					<h3 lang="en">Aria Whitmore</h3>
-					<figure class="p-letter is-eliz" style="--lp:#EDF0F8; --lp-deep:#ACB7D4" aria-hidden="true"></figure>
+					<figure class="p-letter is-star-chart">
+						<svg class="sky-chart" viewBox="0 0 330 480" preserveAspectRatio="xMidYMin slice" aria-hidden="true" fill="none">
+							<path class="sc-grid" d="M33 0V480M99 0V480M165 0V480M231 0V480M297 0V480M0 40H330M0 106H330M0 172H330M0 238H330M0 304H330M0 370H330M0 436H330M262 28L262 -498M275 30.6L476.3 -455.4M286 38L658 -334M293.4 49L779.4 -152.3M296 62L822 62M293.4 75L779.4 276.3M286 86L658 458M275 93.4L476.3 579.4M262 96L262 622M249 93.4L47.7 579.4M238 86L-134 458M230.6 75L-255.4 276.3M228 62L-298 62M230.6 49L-255.4 -152.3M238 38L-134 -334M249 30.6L47.7 -455.4"/>
+							<g class="sc-stars"><circle cx="109" cy="19" r="0.8" opacity="0.8"/><circle cx="213" cy="11.7" r="0.8" opacity="0.3"/><circle cx="176.4" cy="39" r="0.6" opacity="0.4"/><circle cx="24.4" cy="52.2" r="0.7" opacity="0.5"/><circle cx="28.2" cy="13.4" r="1" opacity="0.6"/><circle cx="141" cy="81.9" r="1.3" opacity="0.7"/><circle cx="45.4" cy="25.8" r="1" opacity="0.8"/><circle cx="205.5" cy="93.1" r="0.8" opacity="0.7"/><circle cx="189.5" cy="41.9" r="0.6" opacity="0.7"/><circle cx="316.4" cy="9.3" r="0.6" opacity="0.8"/><circle cx="104.1" cy="80.9" r="0.7" opacity="0.5"/><circle cx="63.5" cy="59.1" r="0.7" opacity="0.5"/><circle cx="209.2" cy="39.6" r="0.8" opacity="0.3"/><circle cx="180.2" cy="10.8" r="1" opacity="0.5"/><circle cx="222.4" cy="44.8" r="0.6" opacity="0.7"/><circle cx="105.9" cy="59.5" r="0.7" opacity="0.8"/><circle cx="150.1" cy="32.9" r="0.6" opacity="0.4"/><circle cx="83.6" cy="58.4" r="1" opacity="0.7"/><circle cx="173" cy="86.4" r="0.7" opacity="0.6"/><circle cx="238" cy="31.8" r="1.3" opacity="0.8"/><circle cx="18.5" cy="67.1" r="0.8" opacity="0.4"/><circle cx="156.8" cy="66.8" r="1.3" opacity="0.4"/><circle cx="128.7" cy="67.2" r="0.6" opacity="0.7"/><circle cx="59.4" cy="15.9" r="0.6" opacity="0.6"/><circle cx="94.5" cy="43.6" r="0.7" opacity="0.5"/><circle cx="120.1" cy="87.2" r="0.7" opacity="0.7"/><circle cx="193.3" cy="29.4" r="0.7" opacity="0.3"/><circle cx="7.3" cy="44" r="0.7" opacity="0.4"/><circle cx="309.1" cy="69.2" r="0.7" opacity="0.7"/><circle cx="169.9" cy="62.4" r="0.8" opacity="0.4"/><circle cx="130.8" cy="42.1" r="1" opacity="0.7"/><circle cx="38.9" cy="64" r="0.6" opacity="0.8"/><circle cx="72.4" cy="20.1" r="0.8" opacity="0.7"/><circle cx="6.1" cy="19.1" r="1.3" opacity="0.7"/><circle cx="38.3" cy="38.8" r="1.3" opacity="0.5"/><circle cx="14.1" cy="86.3" r="1.3" opacity="0.4"/><circle cx="201.3" cy="18.8" r="0.7" opacity="0.6"/><circle cx="121.8" cy="16.4" r="0.6" opacity="0.7"/><circle cx="276" cy="97.4" r="0.7" opacity="0.3"/><circle cx="154.2" cy="50" r="0.7" opacity="0.4"/><circle cx="269.6" cy="20" r="1" opacity="0.6"/><circle cx="59.1" cy="76.8" r="0.6" opacity="0.6"/><circle cx="14.9" cy="31" r="0.8" opacity="0.6"/><circle cx="310.2" cy="46.6" r="1.3" opacity="0.6"/><path d="M52 41L52.6 45.4L57 46L52.6 46.6L52 51L51.4 46.6L47 46L51.4 45.4ZM128 23.5L128.4 26.6L131.5 27L128.4 27.4L128 30.5L127.6 27.4L124.5 27L127.6 26.6ZM186 66L186.5 69.5L190 70L186.5 70.5L186 74L185.5 70.5L182 70L185.5 69.5Z"/></g>
+							<g class="sc-rose"><circle cx="262" cy="62" r="30"/><circle cx="262" cy="62" r="33"/><path d="M262 62L259.2 59.2L262 36L264.8 59.2ZM262 62L264.8 59.2L288 62L264.8 64.8ZM262 62L264.8 64.8L262 88L259.2 64.8ZM262 62L259.2 64.8L236 62L259.2 59.2Z"/></g>
+						</svg>
+						<blockquote class="pl-body">
+							<p class="pl-en" lang="en">“There aren't nearly so many stars in London. Out here, I can see every one of them from my books.”</p>
+							<p class="pl-ko">“런던에서는 이렇게 별이 많지가 않으니까요. 여기서는 책에 있는 별들이 다 보이는데…….”</p>
+						</blockquote>
+					</figure>
 					<div class="p-caption">
-						<p class="who">아리아 휘트모어 · 21세 · 수로국 해도제작원</p>
-						<p>바다 위 암초는 하나도 놓치지 않으면서,<br>머리에 꽂은 연필은 한참을 찾는 해도제작원.</p>
+						<p class="who">아리아 휘트모어 · 20세 · HMS Rowan 항해장교(본인 아님)</p>
+						<p>밤하늘의 별자리는 막힘없이 읽으면서,<br>직속 상관의 구애는 전우애로 읽는 소위.</p>
 					</div>
 				</div>
+			</div>
+		</section>
+
+		<section class="contents reveal" aria-label="알리스터 · 아리아 목차">
+			<div class="toc" id="toc-alistair"></div>
+			<div class="cover-actions" data-zone="alistair" hidden>
+				<a class="btn" href="#/1">처음부터 읽기</a>
+				<a class="btn ghost" href="#/1" hidden>이어 읽기</a>
 			</div>
 		</section>
 
@@ -2985,7 +3029,10 @@ html:has(.album-zoom[open]) { overflow:hidden; }
 			15: { zone: 'roybert', en: 'A Few Things They Never Taught Us at the Naval Academy', ko: '사관학교에서 미처 가르쳐 주지 않은 몇 가지' },
 			16: { zone: 'winster', en: 'An Engagement for the Summer', ko: '여름 한 철의 약혼녀' },
 			17: { zone: 'winster', en: 'On the Difference Between Patience and Idleness', ko: '인내와 게으름의 차이에 관하여' },
-			18: { zone: 'winster', en: 'All the Winters Yet to Come', ko: '앞으로 찾아올 모든 겨울' }
+			18: { zone: 'winster', en: 'All the Winters Yet to Come', ko: '앞으로 찾아올 모든 겨울' },
+			19: { zone: 'alistair', en: "A Sister of Remarkable Accomplishments", ko: "재주가 비상한 여동생 하나" },
+			20: { zone: 'alistair', en: "On the Limits of Comradeship", ko: "전우애의 한계에 관하여" },
+			21: { zone: 'alistair', en: "The Courtship of Miss Whitmore", ko: "휘트모어 양에게 구혼하는 법" }
 		};
 		// 구역: 인물별 이야기(책). 목차에 이 순서로 나오고, 원고는 text/<id>/ 폴더에 둔다.
 		// 아직 부가 없는 구역은 흐린 자리만 잡아 둔다. PARTS에 zone: 'karl'처럼 부를 넣으면 그 부들이 이 구역 아래 열린다
@@ -2995,7 +3042,8 @@ html:has(.album-zoom[open]) { overflow:hidden; }
 			{ id: 'karl', ko: '카를 노스윈 · 리디아 리브스', en: 'Karl Northwin & Lydia Reeves' },
 			{ id: 'isir', ko: '이시르 에버레인 · 다프네 리브스', en: 'Isir Everlaine & Daphne Reeves' },
 			{ id: 'roybert', ko: '로이베르 번즈 · 에스텔라 로세티', en: 'Royberr Burns & Estella Rossetti' },
-			{ id: 'winster', ko: '윈스터 체트윈드 · 아즈로흐 아라비스', en: 'Winster Chetwynd & Azrooh Aravis' }
+			{ id: 'winster', ko: '윈스터 체트윈드 · 아즈로흐 아라비스', en: 'Winster Chetwynd & Azrooh Aravis' },
+			{ id: 'alistair', ko: '알리스터 프레이저 · 아리아 휘트모어', en: 'Alistair Fraser & Aria Whitmore' }
 		];
 		function partOf(n) { return PARTS[CHAPTERS[n - 1].part] || {}; }
 		// 이야기의 주인(구역): 장이 속한 부의 zone. 없으면 첫 구역(에리히)
@@ -3026,7 +3074,7 @@ html:has(.album-zoom[open]) { overflow:hidden; }
 		// 제목 앞에 붙는 번호: 숫자면 '17. ', 말이면 '창간호 · '
 		function tag(n) { var l = label(n); return /^\d+$/.test(l) ? l + '. ' : l + ' · '; }
 		function bi(en, ko) { return (en ? '<span class="en-t">' + esc(en) + '</span>' : '') + '<span class="ko-t">' + esc(ko) + '</span>'; }
-		var coverOpen = {}; // 표지 목차: 처음엔 모두 접힘
+		var coverOpen = { 19: true, 20: true, 21: true }; // 표지 목차: 처음엔 접힘. 알리스터 · 아리아(19–21)는 원고가 없어도 장 제목이 다 보이게 펼쳐 둔다
 		function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 		function readSet() { try { return JSON.parse(store.get('wh-read') || '[]'); } catch (e) { return []; } }
 
