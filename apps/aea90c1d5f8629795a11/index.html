@@ -165,9 +165,28 @@
 	--gold: #D8BB92; --title: var(--gold); --sea: var(--gold); --ribbon: var(--gold); --rule: #454457;
 	--veil: rgba(var(--paper-rgb), .93); color-scheme: dark;
 }
+/* 알리스터의 책: 오후의 해도실 · 수레국화 편지 · 여름의 대삼각형. 보조 강조색은 --ribbon(첫 글자 · 읽은 장 표시 · 장면 전환의 별) */
+:root[data-read-theme="chartroom"] {
+	--paper: #F1EFE6; --paper-rgb: 241, 239, 230; --paper-2: #FAF8F0; --letter-bg: var(--paper-2);
+	--ink: #373E40; --ink-en: #385D5D; --ink-soft: #697575; --muted: var(--ink-soft);
+	--gold: #397C79; --title: var(--gold); --sea: var(--gold); --ribbon: #996C35; --rule: #D2D9CF;
+	--veil: rgba(var(--paper-rgb), .93); color-scheme: light;
+}
+:root[data-read-theme="cornflower"] {
+	--paper: #DFE6EC; --paper-rgb: 223, 230, 236; --paper-2: #EBF0F4; --letter-bg: var(--paper-2);
+	--ink: #344154; --ink-en: #415378; --ink-soft: #617087; --muted: var(--ink-soft);
+	--gold: #4D659B; --title: var(--gold); --sea: var(--gold); --ribbon: #80658B; --rule: #C4CFDC;
+	--veil: rgba(var(--paper-rgb), .93); color-scheme: light;
+}
+:root[data-read-theme="triangle"] {
+	--paper: #171D2B; --paper-rgb: 23, 29, 43; --paper-2: #202839; --letter-bg: var(--paper-2);
+	--ink: #DCE2EA; --ink-en: #C1D3ED; --ink-soft: #A0AEC3; --muted: var(--ink-soft);
+	--gold: #A6C4EF; --title: var(--gold); --sea: var(--gold); --ribbon: #E2C58E; --rule: #3B475D;
+	--veil: rgba(var(--paper-rgb), .93); color-scheme: dark;
+}
 :root[data-read-theme][data-read-theme] .letter:not(.is-from) { background: var(--letter-bg); }
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"])[data-read-theme] .telegram { background: #2a2a22; color: #e8dfc4; }
-:root[data-read-theme]:not([data-read-theme="cabin"]):not([data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"])[data-read-theme] .telegram { background: #ece0bf; color: #2a2418; }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"], [data-read-theme="triangle"])[data-read-theme] .telegram { background: #2a2a22; color: #e8dfc4; }
+:root[data-read-theme]:not([data-read-theme="cabin"]):not([data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"], [data-read-theme="triangle"])[data-read-theme] .telegram { background: #ece0bf; color: #2a2418; }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; }
@@ -976,7 +995,7 @@ html.paged .tide { transition: width .4s ease; }
 .prose > p:first-child::first-letter { float: left; margin: .12em .12em 0 0; font-size: 3.1em; line-height: .9; color: var(--ribbon); }
 .prose .scene { display: block; width: 28px; height: 28px; margin: 2.2em auto; color: var(--gold); }
 .prose .scene .scene-shell, .prose .scene .scene-rose { display: none; }
-.prose .scene .scene-compass, .prose .scene .scene-snow { display: none; }
+.prose .scene .scene-compass, .prose .scene .scene-snow, .prose .scene .scene-stars { display: none; }
 #reader[data-zone="roybert"] .scene .scene-anchor,
 #reader[data-zone="winster"] .scene .scene-anchor { display: none; }
 #reader[data-zone="roybert"] .scene .scene-compass,
@@ -985,6 +1004,9 @@ html.paged .tide { transition: width .4s ease; }
 #reader[data-zone="isir"] .scene .scene-anchor { display: none; }
 #reader[data-zone="karl"] .scene .scene-shell,
 #reader[data-zone="isir"] .scene .scene-rose { display: inline; }
+#reader[data-zone="alistair"] .scene { width: 60px; height: 16px; }
+#reader[data-zone="alistair"] .scene .scene-anchor { display: none; }
+#reader[data-zone="alistair"] .scene .scene-stars { display: inline; }
 
 /* 영어 대사 + 바로 아래 한글 번역 */
 .dlg { margin: 0 0 1.2em; }
@@ -1083,8 +1105,8 @@ html.paged .tide { transition: width .4s ease; }
 .prose .letter.ltr-erich .morse { color: var(--nv); }
 
 /* 어두운 화면에서는 종이를 살짝 낮춘다 */
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"]) .prose .letter.ltr-erich { filter: brightness(.9); }
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"]) .prose .letter.ltr-eliz { filter: brightness(.9) drop-shadow(0 4px 10px rgba(0, 0, 0, .35)); }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"], [data-read-theme="triangle"]) .prose .letter.ltr-erich { filter: brightness(.9); }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"], [data-read-theme="triangle"]) .prose .letter.ltr-eliz { filter: brightness(.9) drop-shadow(0 4px 10px rgba(0, 0, 0, .35)); }
 /* 주의: 페이지형(다단)에서 opacity를 쓰면 안쪽 장식이 안 그려지는 문제가 있어 filter로 낮춘다 */
 .prose .morse { text-align: center; color: var(--sea); font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: .9em; letter-spacing: .08em; line-height: 2.1; word-break: break-all; }
 
@@ -1198,12 +1220,12 @@ html.paged .note-rule { break-after: avoid; }
 .note-rule { margin: .2em 0 1em; border: 0; border-top: 1.5px solid rgba(34, 54, 92, .7); }
 .prose .note .note-title { margin: 0 0 .4em; font-weight: 700; letter-spacing: .04em; color: var(--nt); }
 .prose .note > :last-child { margin-bottom: 0; }
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"]) .prose .note { filter: brightness(.9); }
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"]) .prose .memo:not(.is-torn) { filter: brightness(.9); }
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"]) .prose .sketch img { filter: brightness(.9); }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"], [data-read-theme="triangle"]) .prose .note { filter: brightness(.9); }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"], [data-read-theme="triangle"]) .prose .memo:not(.is-torn) { filter: brightness(.9); }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"], [data-read-theme="triangle"]) .prose .sketch img { filter: brightness(.9); }
 /* 여러 쪽에 걸친 큰 블록에 filter를 걸면 첫 쪽 머리가 안 그려져서, 종이 색 자체를 낮춘다 */
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"]) .prose .settle { --sp: #DDD3BB; --si: #28211A; --sk: #5C5041; }
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"]) .prose .memo.is-torn { filter: brightness(.9) drop-shadow(0 4px 10px rgba(0, 0, 0, .35)); }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"], [data-read-theme="triangle"]) .prose .settle { --sp: #DDD3BB; --si: #28211A; --sk: #5C5041; }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"], [data-read-theme="triangle"]) .prose .memo.is-torn { filter: brightness(.9) drop-shadow(0 4px 10px rgba(0, 0, 0, .35)); }
 @media (max-width: 560px) { .note { --ml: 34px; } .note-meta { margin-left: 0; text-align: left; width: 100%; } }
 
 /* ── 타자기로 친 글씨: 원통에서 막 들어 올린 종이 한 장 ── */
@@ -1224,10 +1246,10 @@ html.paged .note-rule { break-after: avoid; }
 .typed .tk { display: inline-block; color: rgba(var(--tk), var(--o, 1)); transform: translate(var(--dx, 0), var(--dy, 0)) rotate(var(--r, 0)); text-shadow: 0 0 .4px rgba(var(--tk), .6); }
 /* 세게 눌러 가장자리가 번진 글자: {A} */
 .typed .tk-heavy { color: rgb(var(--tk)); text-shadow: 0 0 .7px rgba(var(--tk), 1), .6px .4px 1.6px rgba(var(--tk), .7), -.5px -.3px 3px rgba(var(--tk), .45), .3px .8px 4px rgba(var(--tk), .25); }
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"]) .typed-sheet { filter: brightness(.9); }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"], [data-read-theme="triangle"]) .typed-sheet { filter: brightness(.9); }
 /* 양피지 배경과 겹치지 않게 누렇게 바랜 종이 */
-:root:is([data-read-theme="paper"], [data-read-theme="freesia"], [data-read-theme="sonata"]) .typed { --tp: #E8DCC2; }
-:root:is([data-read-theme="paper"], [data-read-theme="freesia"], [data-read-theme="sonata"]) .typed-sheet { box-shadow: 0 0 0 1px rgba(120, 95, 60, .12), 0 1px 2px rgba(60, 40, 20, .16), 0 10px 24px rgba(60, 40, 20, .16); }
+:root:is([data-read-theme="paper"], [data-read-theme="freesia"], [data-read-theme="sonata"], [data-read-theme="chartroom"]) .typed { --tp: #E8DCC2; }
+:root:is([data-read-theme="paper"], [data-read-theme="freesia"], [data-read-theme="sonata"], [data-read-theme="chartroom"]) .typed-sheet { box-shadow: 0 0 0 1px rgba(120, 95, 60, .12), 0 1px 2px rgba(60, 40, 20, .16), 0 10px 24px rgba(60, 40, 20, .16); }
 /* ── 엘리자베스의 기고문: 신문 지면 오려 낸 조각 ── */
 .essay {
 	--np: #EEE8DA; --nk: #2B2722; --nm: #6E665A; --nr: #3A342C;
@@ -1264,7 +1286,7 @@ html.paged .note-rule { break-after: avoid; }
 /* 넓은 스크롤 화면에서는 신문처럼 두 단으로 */
 @media (min-width: 760px) { html:not(.paged) .essay-body { columns: 2; column-gap: 28px; column-rule: 1px solid color-mix(in srgb, var(--nr) 25%, transparent); } }
 html.paged .essay { break-before: column; margin-top: 0; }
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"]) .prose .essay { filter: brightness(.9); }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"], [data-read-theme="triangle"]) .prose .essay { filter: brightness(.9); }
 /* ── 신문 기사 스크랩: 사교란 기사 한 단을 가위로 오려 낸 좁은 지면 ── */
 .news { --np: #ECE6D5; --nk: #24211C; --nm: #6B6356; --nr: #2E2A24; width: min(100%, 34em); margin: 2.4em auto; }
 .news-sheet {
@@ -1308,7 +1330,7 @@ html.paged .news { width: auto; margin: 1.6em 4px; }
 html.paged .news-sheet { box-shadow: 0 1px 2px rgba(40, 30, 15, .16), 0 10px 22px rgba(40, 30, 15, .12); }
 html.paged .news-mast, html.paged .news-head, html.paged .news-end { break-inside: avoid; }
 html.paged .news-mast, html.paged .news-head { break-after: avoid; }
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"]) .prose .news-sheet { filter: brightness(.9); }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"], [data-read-theme="triangle"]) .prose .news-sheet { filter: brightness(.9); }
 @media (max-width: 560px) {
 	.news-sheet { padding: 18px 16px 20px; }
 	.prose .news .news-title { font-size: 1.34em; }
@@ -1415,7 +1437,7 @@ html.paged .harbour-sheet .hp-row { padding:4px 0 }
 @keyframes tk-flutter { 0%, 100% { transform: none; } 30% { transform: rotate(2.6deg) translateY(-6px) skewY(-1deg); } 65% { transform: rotate(-1.2deg) translateY(2px) skewY(.6deg); } }
 html:not(.paged) .tickets.is-in .ticket.is-flutter { animation: tk-flutter 1.15s ease-in-out 3; }
 @media (prefers-reduced-motion: reduce) { .tickets.is-in .ticket.is-flutter { animation: none !important; } }
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"]) .prose .tk-card { --tp: #DCD3BC; }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"], [data-read-theme="triangle"]) .prose .tk-card { --tp: #DCD3BC; }
 /* 긴 항구명은 절취부에서 세로로 읽는다. */
 .tk-stub-route { writing-mode: vertical-rl; transform: rotate(180deg); flex-direction: column; gap: 1px; align-items: center; }
 .tk-stub { gap: 6px; padding-block: 10px; }
@@ -1561,7 +1583,7 @@ html.paged .tickets { margin: 1.4em 4px 1.8em; }
 .bro-book > .bc-wrap { height:auto; aspect-ratio: 7/10; transform:rotate(-1deg); box-shadow: 1px 1px #967952,3px 3px #f0e5ca,4px 4px #937c5a,6px 6px #f5edd8,7px 7px #b39971,7px 14px 22px #35220f38; }
 .bro-hint { display:inline-block; margin-top:1.55em; border-bottom:1px solid; color:var(--muted); font:700 .86em/1.9 'Gowun Batang',serif; }
 .bro-book:hover .bro-hint { color:var(--ink); }
-:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"]) .prose .bro-book { filter: brightness(.9); }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"], [data-read-theme="triangle"]) .prose .bro-book { filter: brightness(.9); }
 /* 모달: 잡지처럼 넘겨 본다. 넓은 화면은 두 쪽 펼침(표지는 오른쪽에 혼자), 좁은 화면은 한 쪽씩.
    내용은 판형(--pw × --ph)에 맞춰 쪽으로 나눠 두고(broPaginate), 넘길 때는 책등을 축으로 종이 한 장이 돌아간다 */
 html.bro-open, html.bro-open body { overflow: hidden; }
@@ -2253,6 +2275,9 @@ html:has(.album-zoom[open]) { overflow:hidden; }
 					<button type="button" role="menuitemradio" data-rt="fireside" data-set="winster" hidden><i style="background:#F6EFE8;border-color:#8D4C50"></i><span><b>🕯️ Fireside · 난롯가</b><small>By the Fireside</small></span></button>
 					<button type="button" role="menuitemradio" data-rt="snowfall" data-set="winster" hidden><i style="background:#F1F2F7;border-color:#85617F"></i><span><b>❄️ Snowfall · 눈 내리는 날</b><small>The First Snow</small></span></button>
 					<button type="button" role="menuitemradio" data-rt="midnight" data-set="winster" hidden><i style="background:#282836;border-color:#D8BB92"></i><span><b>🌙 Midnight · 한밤중</b><small>Winter Anchorage</small></span></button>
+					<button type="button" role="menuitemradio" data-rt="chartroom" data-set="alistair" hidden><i style="background:#FAF8F0;border-color:#397C79"></i><span><b>🧭 오후의 해도실</b><small>The Chart Room</small></span></button>
+					<button type="button" role="menuitemradio" data-rt="cornflower" data-set="alistair" hidden><i style="background:#EBF0F4;border-color:#4D659B"></i><span><b>🪻 수레국화 편지</b><small>Cornflower Letters</small></span></button>
+					<button type="button" role="menuitemradio" data-rt="triangle" data-set="alistair" hidden><i style="background:#202839;border-color:#A6C4EF"></i><span><b>✧ 여름의 대삼각형</b><small>The Summer Triangle</small></span></button>
 					<div class="dlg-color">
 						<p class="dlg-color-head">대사 색 <small>(이 모드에만 적용)</small><button type="button" class="dlg-reset" id="dlg-reset">기본값</button></p>
 						<div class="dlg-row"><span>영문</span><input type="color" id="dlg-en-pick" aria-label="영문 대사 색"><input type="text" id="dlg-en-hex" maxlength="7" spellcheck="false" placeholder="#000000" aria-label="영문 대사 색 코드"></div>
@@ -2967,6 +2992,10 @@ html:has(.album-zoom[open]) { overflow:hidden; }
 		<symbol id="scene-snow" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
 			<path d="M14 2v24M3.6 8l20.8 12M3.6 20 24.4 8M11 5l3 3 3-3m-6 18 3-3 3 3M4.7 12.1l4.1-1.1-1.1-4.1m12.6 14.2-1.1-4.1 4.1-1.1M4.7 15.9 8.8 17l-1.1 4.1M20.3 6.9 19.2 11l4.1 1.1"/>
 		</symbol>
+		<!-- 나란한 별 세 개, 가운데가 조금 크다 -->
+		<symbol id="scene-stars" viewBox="0 0 60 16">
+			<path d="M9 3Q9.7 7.3 14 8Q9.7 8.7 9 13Q8.3 8.7 4 8Q8.3 7.3 9 3ZM30 1Q31.0 7.0 37 8Q31.0 9.0 30 15Q29.0 9.0 23 8Q29.0 7.0 30 1ZM51 3Q51.7 7.3 56 8Q51.7 8.7 51 13Q50.3 8.7 46 8Q50.3 7.3 51 3Z" style="fill:var(--ribbon)"/>
+		</symbol>
 	</svg>
 
 	<div id="yt-holder"><div id="yt-player"></div></div>
@@ -3233,7 +3262,7 @@ html:has(.album-zoom[open]) { overflow:hidden; }
 				return '<div class="glove-monogram"><img src="assets/' + image + '.svg" alt="' + alt + '" width="360" height="142"></div>';
 			}
 			// 장면 전환: '* * *' 또는 전각 '＊　＊　＊'(사이 공백은 반각·전각 아무거나)
-			if (/^[*＊](?:[ \t　]*[*＊]){2}$/.test(para)) return '<svg class="scene" aria-hidden="true"><use class="scene-anchor" href="#anchor"/><use class="scene-shell" href="#scene-shell"/><use class="scene-rose" href="#scene-rose"/><use class="scene-compass" href="#scene-compass"/><use class="scene-snow" href="#scene-snow"/></svg>';
+			if (/^[*＊](?:[ \t　]*[*＊]){2}$/.test(para)) return '<svg class="scene" aria-hidden="true"><use class="scene-anchor" href="#anchor"/><use class="scene-shell" href="#scene-shell"/><use class="scene-rose" href="#scene-rose"/><use class="scene-compass" href="#scene-compass"/><use class="scene-snow" href="#scene-snow"/><use class="scene-stars" href="#scene-stars"/></svg>';
 			var ending = para.match(/^The End\.\s*<sub>([^<]+)<\/sub>\s*<sub>([^<]+)<\/sub>$/);
 			if (ending) return '<div class="book-end"><img src="assets/blue-bow.svg" width="180" height="100" alt="">' +
 				'<strong lang="en">The End.</strong><small lang="en">' + esc(ending[1]) + '</small><small>' + esc(ending[2]) + '</small></div>';
@@ -4525,11 +4554,13 @@ html:has(.album-zoom[open]) { overflow:hidden; }
 		// 뷰어 색상 테마: 책(구역)마다 세 가지. 에리히의 책은 양피지·해무·야간 당직, 카를의 책은 프리지아·조수웅덩이·달빛해파리.
 		// 고른 테마는 책마다 따로 기억한다 (에리히 'wh-read-theme', 카를 'wh-read-theme-karl'). 테마 세트가 없는 책은 에리히의 것을 쓴다
 		var RT = { paper: '🪶', fog: '🌫️', cabin: '⚓', freesia: '🌼', tide: '🐚', moon: '🪼', sonata: '🎼', pastorale: '🌿', nocturne: '🪻',
-			chart: '🗺️', breeze: '🧭', storm: '🌪️', fireside: '🕯️', snowfall: '❄️', midnight: '🌙' };
+			chart: '🗺️', breeze: '🧭', storm: '🌪️', fireside: '🕯️', snowfall: '❄️', midnight: '🌙',
+			chartroom: '🧭', cornflower: '🪻', triangle: '✧' };
 		var RT_SETS = { erich: { def: 'paper', ids: ['paper', 'fog', 'cabin'] }, karl: { def: 'freesia', ids: ['freesia', 'tide', 'moon'] },
-			isir: { def: 'sonata', ids: ['sonata', 'pastorale', 'nocturne'] },
+			isir: { def: 'pastorale', ids: ['sonata', 'pastorale', 'nocturne'] },
 			roybert: { def: 'breeze', ids: ['chart', 'breeze', 'storm'] },
-			winster: { def: 'snowfall', ids: ['fireside', 'snowfall', 'midnight'] } };
+			winster: { def: 'snowfall', ids: ['fireside', 'snowfall', 'midnight'] },
+			alistair: { def: 'cornflower', ids: ['chartroom', 'cornflower', 'triangle'] } };
 		var rtPick = {}; // 이번에 고른 것 (저장소를 못 쓰는 환경에서도 유지)
 		function rtZone() {
 			var n = +location.hash.slice(2), z = n >= 1 && n <= CHAPTERS.length ? zoneOf(n) : ZONES[0].id;
@@ -4569,7 +4600,10 @@ html:has(.album-zoom[open]) { overflow:hidden; }
 			storm: { en: '#AED7D3', ko: '#9FAFB3' },
 			fireside: { en: '#63443D', ko: '#786762' },
 			snowfall: { en: '#504E6D', ko: '#6C6D80' },
-			midnight: { en: '#CEC4DD', ko: '#AAA6BB' } };
+			midnight: { en: '#CEC4DD', ko: '#AAA6BB' },
+			chartroom: { en: '#385D5D', ko: '#697575' },
+			cornflower: { en: '#415378', ko: '#617087' },
+			triangle: { en: '#C1D3ED', ko: '#A0AEC3' } };
 		var dlgColors = {};
 		try { dlgColors = JSON.parse(store.get('wh-dlg') || '{}') || {}; } catch (e) {}
 		function hexOk(v) { return /^#[0-9a-f]{6}$/i.test(v); }
