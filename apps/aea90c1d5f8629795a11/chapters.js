@@ -171,6 +171,7 @@ var CHAPTERS = [
 	{ part: 19, title: "함장에게 물을 주는 법", en: "How to Water a Captain", body: '' },
 	{ part: 20, title: "안개에 빠진 두 항해사", en: "Two Navigators in a Fog", body: '' },
 	{ part: 20, title: "궁지에 몰린 해달은 문다", en: "A Sea Otter at Bay", body: '' },
+	{ part: 20, title: "스콜이 열 번을 더 몰아친대도", en: "Ten Squalls, Ten Times Over", body: '' },
 	{ part: 20, title: "소문을 잠재우려다 생긴 일", en: "The Perils of Putting a Rumour to Rest", body: '' },
 	{ part: 20, title: "은발을 변호하는 한마디", en: "A Word in Favour of Silver Hair", body: '' },
 	{ part: 20, title: "각도기의 또 다른 용도", en: "Another Use for a Protractor", body: '' },
