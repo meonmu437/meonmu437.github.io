@@ -1888,6 +1888,100 @@ html.paged .st-sig, html.paged .st-clause, html.paged .st-block { break-inside: 
 .prose .engraved .eg-ko { margin: .6em 0 0; color: var(--ink-soft); font-size: .84em; line-height: 1.7; letter-spacing: .01em; word-break: keep-all; }
 html.paged .engraved { margin: 1.5em 0 1.6em; }
 @media (max-width: 560px) { .eg-text { font-size: 1.5em; } }
+/* ── 미술관의 액자: <painting>이름 …</painting>. 금박 틀 아래 황동 명판(제목 · 작가). 이름을 둘 이상 쓰면 나란히 건다 ── */
+.exhibit { display: flex; justify-content: center; align-items: flex-start; gap: clamp(8px, 2.5%, 22px); margin: 2em auto 2.2em; break-inside: avoid; }
+.painting { flex: var(--ar) 1 0; min-width: 0; max-width: calc(56svh * var(--ar) + 36px); margin: 0; text-align: center; }
+.exhibit.is-single .painting { flex: 0 1 min(100%, 30em, calc(56svh * var(--ar) + 36px)); }
+.exhibit.is-single .painting.is-wide { flex-basis: 100%; max-width: none; }
+/* 수면에 비친 구름과 잎 — 원화의 가로 800~1540px 구간 */
+.exhibit .lily-detail {
+	box-sizing: border-box; flex: 0 1 min(100%, 780px, 88svh); min-width: 0;
+	margin: 0 3px; padding: clamp(15px, 4%, 25px); text-align: center;
+	background: #f4eddd; color: #423c31; border: 1px solid #c7bda7;
+	outline: 1px solid #b19a6d; outline-offset: -7px;
+	box-shadow: 1px 2px #e5dac3, 2px 3px #bcae93, 2px 5px 9px #28190820;
+}
+.lily-detail img {
+	display: block; width: 100%; height: auto; aspect-ratio: 740 / 454;
+	object-fit: cover; object-position: 35.4% center;
+	outline: 1px solid #a28a57; outline-offset: 3px;
+}
+html.paged .lily-detail { max-width: max(120px, calc((100svh - 300px) * var(--ar))); }
+.lily-detail .detail-caption { margin: 16px 0 0; text-indent: 0; line-height: 1.45; }
+.detail-caption .plate-artist {
+	display: flex; align-items: center; justify-content: center; gap: .9em;
+	font: 600 12px/1.4 'EB Garamond', serif; letter-spacing: .16em; color: #765930;
+}
+.plate-artist::before, .plate-artist::after { content: ''; width: 12%; border-top: 1px solid #b19a6d; }
+.detail-caption .plate-title { display: block; margin: 3px 0; font: italic 500 1.26em/1.2 'EB Garamond', serif; }
+.detail-caption .plate-ko { display: block; font-size: .84em; letter-spacing: .06em; color: #66583e; }
+/* 윈스터가 함장실로 가져간 전시 엽서 */
+.exhibit .lily-postcard {
+	position: relative; display: block; box-sizing: border-box; width: min(91%, 420px, 82svh);
+	aspect-ratio: 1.58; padding: 0; border: 1px solid #baaa8c; background: #f6edd8;
+	color: #58452e; box-shadow: 1px 2px #b8aa8d, 2px 5px 9px #30221530;
+	transform: rotate(-2deg); cursor: pointer; text-indent: 0;
+	font: 14px/1.2 'EB Garamond', Georgia, serif; container-type: inline-size;
+}
+.lily-postcard img {
+	position: absolute; inset: 4% 2.5% auto; width: 95%; height: 80%;
+	object-fit: cover; object-position: 22% center; filter: sepia(.14) saturate(.86);
+}
+.lily-postcard .lily-print {
+	position: absolute; inset: 84% 3% 0; display: flex; justify-content: space-between;
+	align-items: center; font-size: 3.5cqw; letter-spacing: .06em;
+}
+.lily-print i { font-size: 1.2em; }
+.lily-postcard .lily-address {
+	display: none; position: absolute; inset: 7% 5%; font-size: 5cqw;
+	letter-spacing: .17em; text-align: center; border-bottom: 1px solid #af9875;
+}
+.lily-address::before {
+	content: 'TIMBRE'; position: absolute; right: 0; top: 0; border: 1px dashed #998265;
+	padding: 6% 2%; font-size: 2.2cqw; letter-spacing: .08em;
+}
+.lily-address i {
+	position: absolute; inset: 43% 3% auto 40%; height: 13%; border-block: 1px solid #b5a281;
+	box-shadow: 0 6cqw 0 -1px #f6edd8, 0 6cqw #b5a281;
+}
+.lily-postcard[aria-pressed=true] .lily-address { display: block; }
+.lily-postcard[aria-pressed=true] :is(img,.lily-print) { display: none; }
+.paint-frame {
+	display: block; width: 100%; padding: 0; border: 18px solid #492c20;
+	border-image: url("assets/exhibition/frame.svg") 30 round;
+	background: #301f1a; cursor: zoom-in;
+	box-shadow: 0 2px 3px #28190840, 0 8px 16px #28190826;
+}
+.paint-frame img { display: block; width: 100%; height: auto; }
+.exhibit:not(.is-single) .paint-frame { border-width: clamp(9px, 2.4vw, 15px); }
+.painting figcaption {
+	position: relative; display: inline-block; max-width: 100%; margin-top: 13px;
+	padding: 8px 21px; border: 1px solid #604222; border-radius: 3px;
+	outline: 1px solid #866639; outline-offset: -4px;
+	background: #d9bc80; color: #362519; box-shadow: 0 2px 3px #28190833;
+	line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere;
+}
+.painting figcaption::before, .painting figcaption::after {
+	content: ''; position: absolute; top: 50%; transform: translateY(-50%);
+	width: 4px; height: 4px; border: 1px solid #78552a; border-radius: 50%;
+	background: #5b4024;
+}
+.painting figcaption::before { left: 8px; }
+.painting figcaption::after { right: 8px; }
+.painting figcaption b { display: block; font-size: .82em; }
+.painting figcaption i { display: block; font: italic 400 .88em/1.3 'EB Garamond', serif; }
+.painting figcaption span {
+	display: inline-block; margin-top: 4px; padding: 3px .4em 0;
+	border-top: 1px solid #866639; font-size: .73em; letter-spacing: .04em;
+}
+@media (max-width: 600px) {
+	.exhibit:not(.is-single) figcaption { padding: 7px 5px; outline: none; }
+	.exhibit:not(.is-single) figcaption::before, .exhibit:not(.is-single) figcaption::after { display: none; }
+}
+html.paged .exhibit { margin: 1.2em auto 1.4em; }
+html.paged .painting, html.paged .exhibit.is-single .painting { max-width: max(120px, calc((100svh - 340px) * var(--ar))); }
+html.paged .exhibit.is-single .painting.is-wide { max-width: none; }
+:root:is([data-read-theme="cabin"], [data-read-theme="moon"], [data-read-theme="nocturne"], [data-read-theme="storm"], [data-read-theme="midnight"], [data-read-theme="triangle"]) .prose .exhibit { filter: brightness(.9); }
 /* ── 리디아의 스케치: <sketch>이름</sketch>. 본문 사이에 그림만. 스케치 종이 색이 그대로 보이는 한 장 ── */
 .sketch { width: min(100%, 30em); margin: 1.8em auto 2em; break-inside: avoid; }
 .sketch img { display: block; width: 100%; height: auto; aspect-ratio: auto 3 / 2; border-radius: 2px; box-shadow: 0 1px 2px rgba(60, 45, 30, .12), 0 8px 20px rgba(60, 45, 30, .1); }
@@ -4328,6 +4422,60 @@ html:has(.album-zoom[open]) { overflow:hidden; }
 			}
 			return '<figure class="sketch' + (watercolour ? ' watercolour' : '') + '" data-name="' + esc(name) + '"><img src="sketch/' + encodeURIComponent(name) + '.webp" alt="' + esc(name) + '" decoding="async" onerror="this.parentNode.classList.add(\'is-missing\')" onload="window.WH && WH.relayout()"></figure>';
 		}
+		// 미술관의 액자: <painting>temeraire</painting> — assets/exhibition/이름.webp. [가로, 세로, 제목, 원제, 작가]
+		var PAINTINGS = {
+			'snowstorm': [1280, 958, '눈보라, 항구 어귀의 증기선', 'Snow Storm: Steam-Boat off a Harbour’s Mouth', 'J. M. W. 터너'],
+			'temeraire': [1280, 951, '전함 테메레르의 마지막 항해', 'The Fighting Temeraire', 'J. M. W. 터너'],
+			'delacroix': [815, 1000, '신호를 보내는 아랍 기병', 'Arab Horseman Giving a Signal', '외젠 들라크루아'],
+			'wanderer': [1093, 1400, '안개 바다 위의 방랑자', 'Wanderer above the Sea of Fog', '카스파르 다비트 프리드리히'],
+			'grenouillere-renoir': [1280, 1032, '라 그르누예르', 'La Grenouillère', '오귀스트 르누아르'],
+			'grenouillere-monet': [1260, 947, '라 그르누예르', 'La Grenouillère', '클로드 모네'],
+			'sisley': [1280, 1046, '강둑의 포플러', 'Poplars on a River Bank', '알프레드 시슬레'],
+			'moulin': [1280, 954, '물랭 드 라 갈레트의 무도회', 'Bal du moulin de la Galette', '오귀스트 르누아르'],
+			'rouen-grey': [889, 1400, '루앙 대성당, 흐린 날', 'The Portal, Grey Weather', '클로드 모네'],
+			'rouen-blue': [900, 1400, '루앙 대성당, 서쪽 정면', 'Rouen Cathedral, West Façade', '클로드 모네'],
+			'rouen-sun': [910, 1400, '루앙 대성당, 햇빛', 'West Façade, Sunlight', '클로드 모네'],
+			'haystack': [1280, 759, '건초더미, 여름의 끝', 'Stacks of Wheat (End of Summer)', '클로드 모네'],
+			'lily-small': [1280, 1230, '수련', 'Water Lilies', '클로드 모네'],
+			'lily-willow': [1260, 1182, '수련', 'Water Lilies', '클로드 모네'],
+			'lily-clouds': [3000, 454, '수련: 구름', 'Water Lilies: The Clouds', '클로드 모네']
+		};
+		function paintingHtml(inner) {
+			if (inner.trim() === 'lily-postcard') {
+				return '<div class="exhibit"><button type="button" class="lily-postcard" aria-label="모네의 수련 엽서 뒤집기" aria-pressed="false">' +
+					'<img src="assets/exhibition/lily-clouds.webp" alt="물그늘과 구름 사이에 수련이 떠 있는 그림엽서">' +
+					'<span class="lily-print" lang="fr">Claude Monet<i>Les Nymphéas — Les Nuages</i></span>' +
+					'<span class="lily-address" lang="fr">CARTE POSTALE<i></i></span></button></div>';
+			}
+			if (inner.trim() === 'lily-clouds-detail') {
+				return '<div class="exhibit"><figure class="lily-detail" style="--ar:1.63">' +
+					'<img src="assets/exhibition/lily-clouds.webp" width="740" height="454" alt="연보랏빛 물에 비친 흰 구름과 그 위에 떠 있는 수련 잎">' +
+					'<figcaption class="detail-caption"><span class="plate-artist" lang="fr">CLAUDE MONET</span>' +
+					'<span class="plate-title" lang="en">Water Lilies: The Clouds</span>' +
+					'<span class="plate-ko">클로드 모네 · 〈수련: 구름〉 부분</span></figcaption></figure></div>';
+			}
+			var keys = inner.trim().split(/\s+/).filter(function (k) { return PAINTINGS[k]; });
+			return '<div class="exhibit' + (keys.length === 1 ? ' is-single' : '') + '">' + keys.map(function (k) {
+				var p = PAINTINGS[k], ar = p[0] / p[1];
+				return '<figure class="painting' + (ar > 3 ? ' is-wide' : '') + '" style="--ar:' + ar.toFixed(3) + '"><button type="button" class="paint-frame" aria-haspopup="dialog" aria-label="' + esc(p[2] + ' 크게 보기') + '"><img src="assets/exhibition/' + k + '.webp" width="' + p[0] + '" height="' + p[1] + '" alt="' + esc(p[4] + ', ' + p[2]) + '" decoding="async" onload="window.WH && WH.relayout()"></button>' +
+					'<figcaption><b>〈' + esc(p[2]) + '〉</b><i lang="en">' + esc(p[3]) + '</i><span>' + esc(p[4]) + '</span></figcaption></figure>';
+			}).join('') + '</div>';
+		}
+		$('prose').addEventListener('click', function (event) {
+			var postcard = event.target.closest('.lily-postcard');
+			if (postcard && !document.documentElement.classList.contains('wh-edit')) {
+				event.stopPropagation();
+				postcard.setAttribute('aria-pressed', postcard.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+				return;
+			}
+			var button = event.target.closest('.paint-frame');
+			if (!button || document.documentElement.classList.contains('wh-edit')) return;
+			event.stopPropagation();
+			var image = new Image();
+			image.src = button.firstChild.src;
+			image.alt = button.firstChild.alt;
+			enlargeAlbum(image, document.body);
+		});
 		// 리디아의 수첩: <memo>연필로 적은 줄</memo>
 		//   한 줄씩 연필 글씨(애니메이션 없음). 한글이 든 줄은 한글 손글씨, 아니면 필기체. <sub>번역</sub> 줄은 바로 위 줄 아래에 작게
 		//   ~~지운 글자~~ 또는 <del>지운 글자</del>는 연필로 줄을 그은 모양, 빈 줄은 조금 띄운다
@@ -4430,7 +4578,7 @@ html:has(.album-zoom[open]) { overflow:hidden; }
 		function proseHtml(body, partEnd, base) {
 			if (!body || !body.trim()) return '<div class="empty-note">아직 원고가 들어오지 않았어요.</div>';
 			base = base || 0;
-			var out = [], re = /<(letter|telegram|quote|essay|typed|note|newspaper|pen|ticket|morse|memo|sketch|watercolour|engraved|settlement|brochure|journal|floorplan)(\s[^>]*)?>([\s\S]*?)<\/\1>/g, last = 0, m, nLetter = 0;
+			var out = [], re = /<(letter|telegram|quote|essay|typed|note|newspaper|pen|ticket|morse|memo|sketch|watercolour|painting|engraved|settlement|brochure|journal|floorplan)(\s[^>]*)?>([\s\S]*?)<\/\1>/g, last = 0, m, nLetter = 0;
 			function mark(html, s, e) { return html.replace(/^<(\w+)/, '<$1 data-s="' + (base + s) + '" data-e="' + (base + e) + '"'); }
 			function push(raw, off) {
 				var lead = raw.length - raw.replace(/^\s+/, '').length, t = raw.trim();
@@ -4443,7 +4591,7 @@ html:has(.album-zoom[open]) { overflow:hidden; }
 			}
 			while ((m = re.exec(body))) {
 				plain(body.slice(last, m.index), last);
-				out.push(mark(m[1] === 'journal' ? journalHtml(m[3]) : m[1] === 'letter' ? letterHtml(m[3], m[2], nLetter++) : m[1] === 'quote' ? quoteHtml(m[3]) : m[1] === 'essay' ? essayHtml(m[3], m[2]) : m[1] === 'typed' ? typedHtml(m[3]) : m[1] === 'note' ? noteHtml(m[3], m[2]) : m[1] === 'newspaper' ? newspaperHtml(m[3], m[2]) : m[1] === 'pen' ? penHtml(m[3], m[2]) : m[1] === 'ticket' ? ticketHtml(m[3], m[2]) : m[1] === 'morse' ? morseHtml(m[3], m[2]) : m[1] === 'memo' ? memoHtml(m[3], m[2]) : m[1] === 'sketch' || m[1] === 'watercolour' ? sketchHtml(m[3], m[1] === 'watercolour') : m[1] === 'engraved' ? engravedHtml(m[3]) : m[1] === 'settlement' ? settlementHtml(m[3]) : m[1] === 'floorplan' ? floorplanHtml(m[3], m[2]) : m[1] === 'brochure' ? brochureHtml(m[3], m[2]) : telegramHtml(m[3]), m.index, m.index + m[0].length));
+				out.push(mark(m[1] === 'journal' ? journalHtml(m[3]) : m[1] === 'letter' ? letterHtml(m[3], m[2], nLetter++) : m[1] === 'quote' ? quoteHtml(m[3]) : m[1] === 'essay' ? essayHtml(m[3], m[2]) : m[1] === 'typed' ? typedHtml(m[3]) : m[1] === 'note' ? noteHtml(m[3], m[2]) : m[1] === 'newspaper' ? newspaperHtml(m[3], m[2]) : m[1] === 'pen' ? penHtml(m[3], m[2]) : m[1] === 'ticket' ? ticketHtml(m[3], m[2]) : m[1] === 'morse' ? morseHtml(m[3], m[2]) : m[1] === 'memo' ? memoHtml(m[3], m[2]) : m[1] === 'sketch' || m[1] === 'watercolour' ? sketchHtml(m[3], m[1] === 'watercolour') : m[1] === 'engraved' ? engravedHtml(m[3]) : m[1] === 'painting' ? paintingHtml(m[3]) : m[1] === 'settlement' ? settlementHtml(m[3]) : m[1] === 'floorplan' ? floorplanHtml(m[3], m[2]) : m[1] === 'brochure' ? brochureHtml(m[3], m[2]) : telegramHtml(m[3]), m.index, m.index + m[0].length));
 				last = m.index + m[0].length;
 			}
 			plain(body.slice(last), last);
