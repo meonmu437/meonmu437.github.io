@@ -3197,7 +3197,7 @@ html:has(.album-zoom[open]) { overflow:hidden; }
 		// 제목 앞에 붙는 번호: 숫자면 '17. ', 말이면 '창간호 · '
 		function tag(n) { var l = label(n); return /^\d+$/.test(l) ? l + '. ' : l + ' · '; }
 		function bi(en, ko) { return (en ? '<span class="en-t">' + esc(en) + '</span>' : '') + '<span class="ko-t">' + esc(ko) + '</span>'; }
-		var coverOpen = { 19: true, 20: true, 21: true }; // 표지 목차: 처음엔 접힘. 알리스터 · 아리아(19–21)는 원고가 없어도 장 제목이 다 보이게 펼쳐 둔다
+		var coverOpen = {}; // 표지 목차: 처음엔 접힘
 		function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 		function readSet() { try { return JSON.parse(store.get('wh-read') || '[]'); } catch (e) { return []; } }
 
