@@ -148,12 +148,13 @@
     let k = 0;
     const next = () => {
       const li = items[k];
+      const before = k ? items[k - 1].getBoundingClientRect().top : 0;
       li.classList.add('in');
       list.scrollTop = list.scrollHeight;
-      const push = li.offsetHeight + 6;
+      const push = k ? before - items[k - 1].getBoundingClientRect().top : 0; // 반올림 없이 실제로 밀린 만큼
       const move = { duration: 480, easing: 'cubic-bezier(.2, .8, .25, 1)' };
       items.slice(0, k).forEach((old) => old.animate([{ transform: `translateY(${push}px)` }, { transform: 'none' }], move));
-      li.animate([{ transform: 'translateY(24px) scale(.94)', opacity: 0 }, { transform: 'none', opacity: 1 }], move);
+      li.animate([{ transform: 'translateY(24px)', opacity: 0 }, { transform: 'none', opacity: 1 }], move);
       k += 1;
       if (k < items.length) setTimeout(next, k === items.length - 1 ? 1200 : 900);
       else setTimeout(tell, 700);
