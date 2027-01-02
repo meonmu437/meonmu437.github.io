@@ -176,10 +176,23 @@ h2:has(+ .sub) { margin-bottom: .15rem; }
 .chat { background: #dde3d8; color: #1f2623; border-radius: 1rem; overflow: hidden; }
 .chat header { display: flex; align-items: center; gap: .7rem; padding: .7rem 1.1rem; }
 .chat header { background: #c9d2c5; } .chat header span { margin-left: auto; font-size: .87rem; }
-.chat ul { display: grid; gap: .45rem; padding: 1rem 1.1rem 1.1rem; }
+.chat ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: .45rem; padding: 1rem 1.1rem 1.1rem; }
 .chat li { justify-self: start; max-width: 85%; } .chat li b { display: block; margin: .25rem 0 .15rem .2rem; font-size: .85rem; font-weight: 500; line-height: 1.5; color: #46534c; }
 .chat li p { width: fit-content; padding: .5rem .85rem; border-radius: .2rem 1rem 1rem 1rem; background: #fff; line-height: 1.6; }
 .chat .me { justify-self: end; } .chat .me p { border-radius: 1rem .2rem 1rem 1rem; background: var(--brick); color: #fff6ea; }
+/* 소방서 단톡방: 헬멧 방패가 프로필 사진. 흰색은 지휘관, 빨간색은 사다리차대, 검은색은 펌프차대 */
+.shield path { fill: #a5211f; stroke: #23211e; stroke-width: 2.5; } .shield text { fill: #fff; font: 400 24px var(--anton); text-anchor: middle; } .chief path { fill: #fffdf6; } .chief text { fill: #23211e; } .engine path { fill: #23211e; }
+.chat .crew { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; padding: 1rem .8rem .9rem; border-bottom: 1px solid #b4c0ae; text-align: center; line-height: 1.45; } .chat .crew li { justify-self: stretch; max-width: none; } .crew svg { width: 2.9rem; margin: 0 auto; } .chat .crew b { margin: .3rem 0 .1rem; font-size: .95rem; font-weight: 700; color: inherit; } .crew span { display: block; font-size: .83rem; color: #46534c; }
+.by-crew { position: relative; padding-left: 2.7rem; } .by-crew > svg { position: absolute; left: 0; top: .3rem; width: 2.1rem; }
+/* 메시지에 첨부된 것들: 위치, 링크, 사진, 음성, 송금, 반응 */
+.chat .big { padding: 0; background: none; font-size: 2.3rem; line-height: 1.3; }
+.react { display: block; position: relative; width: fit-content; margin: -.45rem .5rem 0 auto; padding: 0 .5rem; border: 2px solid #dde3d8; border-radius: 1rem; background: #fff; font-size: .82rem; line-height: 1.6; }
+.m-card { width: 15rem; max-width: 100%; overflow: hidden; border-radius: .2rem 1rem 1rem 1rem; background: #fff; } .chat .m-card p { width: auto; padding: .55rem .85rem .65rem; border-radius: 0; background: none; font-size: .88rem; line-height: 1.5; color: #4b544f; } .m-card strong { display: block; font-size: .98rem; color: #1f2623; }
+.m-map svg { width: 100%; height: 7.5rem; } .m-map .land { fill: #e9e6da; } .m-map .park { fill: #b9d6a8; } .m-map .road { fill: none; stroke: #fff; stroke-width: 9; } .m-map .main { fill: none; stroke: #f5cf6b; stroke-width: 12; } .m-map .pin { fill: #d23a2c; } .m-map.off svg { filter: grayscale(1) opacity(.55); }
+.thumb { position: relative; } .thumb img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 20%; } .thumb i { position: absolute; inset: 0; margin: auto; width: 2.8rem; height: 2.8rem; border-radius: 50%; background: rgba(0, 0, 0, .65); } .thumb i::after, .m-voice i::after { content: ''; position: absolute; left: 54%; top: 50%; border: solid transparent; border-width: .5rem 0 .5rem .8rem; border-left-color: #fff; translate: -50% -50%; }
+.m-pic svg { width: 100%; height: auto; }
+.m-voice { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) auto; gap: 0 .6rem; align-items: center; padding: .7rem .85rem 0; } .m-voice i { position: relative; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: #33544a; } .m-voice span { display: flex; align-items: center; gap: 2px; height: 1.8rem; } .m-voice u { flex: 1; border-radius: 2px; background: #6f8579; } .m-voice em { font-style: normal; font-size: .85rem; } .chat .m-voice p { grid-column: 1 / -1; padding-inline: 0; }
+.m-pay { padding-top: .8rem; border-top: .4rem solid #2f8a58; } .m-pay > strong { padding: 0 .85rem; font: 400 1.9rem/1.2 var(--anton); } .chat .m-pay p { padding-top: .2rem; } .m-pay span { display: block; }
 .draft { margin: 0 .8rem .9rem; padding: .55rem .9rem .65rem; border: 1px dashed #6f8579; border-radius: .8rem; line-height: 1.6; } .draft span { display: block; font-size: .83rem; line-height: 1.6; color: #46534c; }
 
 /* 플로리안의 휴대폰 */
@@ -272,6 +285,15 @@ h2.d-note { margin: 0 0 1.4rem; padding: .8rem 2rem 1rem; font-size: 3rem; line-
 .d-boss { max-width: 21rem; margin: 1.3rem 0 0 1.5rem; rotate: 1.5deg; font-family: 'Song Myung', serif; font-size: 1.25rem; } .d-boss b { display: block; margin-top: .3rem; font-weight: 400; font-size: 1.1rem; text-align: right; }
 .d-phone { border: .5rem solid #101314; border-radius: 1.8rem; overflow: hidden; rotate: 2deg; box-shadow: 0 .4rem .9rem rgba(20, 10, 4, .35); } .d-phone .chat { border-radius: 0; } .d-phone .me p { background: #35548a; }
 
+/* 테오의 핫라인: 경찰 명함에 테오가 볼펜으로 적어 둔 메모 */
+.d-hot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 1.6rem; margin-top: 1.4rem; } .d-hot h3 { padding: .5rem 1.4rem .7rem; font: 400 2.2rem/1.2 'Poor Story', var(--body); rotate: -2deg; } .d-pact { flex: 1 1 20rem; max-width: 34rem; background: #f3b9a4; font-size: 1.25rem; rotate: .6deg; }
+.d-hot ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; width: 100%; }
+.d-hot li { padding: 0 1.2rem 1.2rem; background: #f7f5ec; color: #1d2022; box-shadow: 0 .4rem .9rem rgba(20, 10, 4, .35); rotate: -1deg; } .d-hot li:nth-child(2) { rotate: .8deg; } .d-hot li:nth-child(3) { rotate: -.5deg; }
+.c-org { margin: 0 -1.2rem .9rem; padding: .35rem 1.2rem; background: #24384f; color: #f7f5ec; font: 400 1.1rem/1.4 var(--anton); }
+.d-hot h4 { margin: 0; font: 400 1.5rem/1.3 var(--head); } .d-hot h4 span { display: inline-block; font: 500 .9rem/1.4 var(--body); color: #55585a; }
+.c-role { font-weight: 700; line-height: 1.5; color: #24507c; } .c-role small { display: block; font-weight: 400; font-size: .9rem; color: #55585a; }
+.c-memo { margin-top: .8rem; padding-top: .8rem; border-top: 1px dashed #9a9c94; color: #23449a; font: 400 1.25rem/1.4 'Poor Story', var(--body); } .c-memo blockquote { margin: .6rem 0; padding-left: .8rem; border-left: 3px solid #23449a; } .c-memo blockquote + p { color: #a4301f; }
+
 /* 소방관의 대사: 출동 무전 기록 */
 .radio { background: #20282a; color: #ebe8dd; }
 .radio header { display: flex; align-items: center; gap: .9rem; padding: .55rem 1.2rem; background: #12181a; font-size: .9rem; color: #b8c0b8; }
@@ -338,6 +360,7 @@ h2.d-note { margin: 0 0 1.4rem; padding: .8rem 2rem 1rem; font-size: 3rem; line-
 @media (min-width: 621px) and (max-width: 60em) {
   .d-wall .wrap { gap: 2.4rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); } .d-top .wrap { grid-template-columns: 12rem minmax(0, 1fr); } .d-phone { grid-column: 1 / -1; width: 20rem; margin-inline: auto; }
 }
+@media (max-width: 800px) { .d-hot ul { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 620px) {
   h2 { font-size: 1.9rem; } h3 { font-size: 1.35rem; }
   section.col { padding-block: 3.4rem; } .sightings, .dawn { padding-bottom: 2.2rem; } #profile { padding-top: 0; }
